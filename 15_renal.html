@@ -1,0 +1,2158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>15. 腎・泌尿器疾患｜臨床医学マスター</title>
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-light: #f0f9ff;
+      --primary-border: #bae6fd;
+      --success: #16a34a;
+      --success-light: #dcfce7;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --warning: #d97706;
+      --warning-light: #fef3c7;
+      --up-col: #dc2626;
+      --up-light: #fef2f2;
+      --up-border: #fca5a5;
+      --down-col: #0284c7;
+      --down-light: #f0f9ff;
+      --down-border: #7dd3fc;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: 12px 14px 28px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* トップナビ（ポータル・基礎アプリ連携） */
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-decoration: none;
+      padding: 6px 11px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+    }
+
+    .nav-pill.base-link {
+      background: var(--warning-light);
+      border-color: #fcd34d;
+      color: #92400e;
+    }
+
+    /* ヘッダー */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .header-title-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      margin: 0;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+
+    .header-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .sound-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 7px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .sound-btn:active { background: #e2e8f0; }
+
+    /* 画面切り替え */
+    .screen {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .screen.active { display: flex; }
+
+    /* 共通カード・ボタン */
+    .section-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+
+    .section-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin: 0 0 10px 0;
+    }
+
+    .primary-btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 15px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      width: 100%;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.28);
+      transition: transform 0.1s, background-color 0.15s;
+    }
+
+    .primary-btn:active {
+      transform: scale(0.98);
+      background: var(--primary-dark);
+    }
+
+    .weak-btn {
+      background: var(--warning-light);
+      color: var(--warning);
+      border: 2px solid var(--warning);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .secondary-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .secondary-btn:active { background: #f1f5f9; }
+
+    /* スマホ向け 2×2 モード切替タブ */
+    .game-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      background: #e2e8f0;
+      padding: 5px;
+      border-radius: 14px;
+    }
+
+    .game-tab-btn {
+      background: transparent;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 6px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.18s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      text-align: center;
+    }
+
+    .game-tab-btn.active {
+      background: var(--card);
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .game-tab-sub {
+      font-size: 0.68rem;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tab-panel.active { display: flex; }
+
+    /* 単元・モード選択ボタン */
+    .unit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .select-btn {
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 8px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+
+    .select-btn.selected {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .select-btn .sub {
+      display: block;
+      font-size: 0.69rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .mode-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mode-btn {
+      text-align: left;
+      padding: 12px 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .best-record {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* ルール・鉄則ボックス */
+    .collect-intro-box {
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 0.83rem;
+      color: #0c4a6e;
+      line-height: 1.6;
+    }
+
+    .collect-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .chip-pill {
+      background: #ffffff;
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    .rule-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .rule-card {
+      border-radius: 11px;
+      padding: 11px 12px;
+      font-size: 0.8rem;
+      line-height: 1.55;
+    }
+
+    .rule-card.up {
+      background: var(--up-light);
+      border: 1.5px solid var(--up-border);
+      color: #991b1b;
+    }
+
+    .rule-card.down {
+      background: var(--down-light);
+      border: 1.5px solid var(--down-border);
+      color: #075985;
+    }
+
+    .rule-head {
+      font-size: 0.86rem;
+      font-weight: 900;
+      margin-bottom: 3px;
+    }
+
+    /* 共通ステータスバー */
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card);
+      padding: 10px 13px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      border: 1px solid #e2e8f0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .combo-badge { color: var(--warning); }
+    .miss-badge { color: var(--danger); }
+
+    /* ==========================================
+       モード1：スピード・マッチング画面
+       ========================================== */
+    .board {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 9px;
+      flex: 1;
+      align-content: start;
+    }
+
+    .column {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .col-header {
+      font-size: 0.73rem;
+      text-align: center;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.1s, background-color 0.15s, border-color 0.15s, opacity 0.25s;
+      user-select: none;
+      word-break: break-word;
+      line-height: 1.3;
+    }
+
+    .card.answer-card {
+      font-size: 0.75rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .card.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+      transform: scale(1.02);
+    }
+
+    .card.correct {
+      border-color: var(--success);
+      background: var(--success-light);
+      color: var(--success);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .card.wrong {
+      border-color: var(--danger);
+      background: var(--danger-light);
+      color: var(--danger);
+      animation: shake 0.35s;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    .hint-toast {
+      min-height: 58px;
+      background: var(--danger-light);
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.79rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      opacity: 0;
+      transition: opacity 0.2s;
+      line-height: 1.4;
+    }
+
+    .hint-toast.show { opacity: 1; }
+
+    /* ==========================================
+       モード2：3つ集めチャレンジ画面
+       ========================================== */
+    .organ-banner {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 15px 14px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.25);
+    }
+
+    .organ-target-prompt {
+      font-size: 0.96rem;
+      font-weight: 900;
+      line-height: 1.45;
+      margin: 2px 0 8px 0;
+    }
+
+    .organ-target-name {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 3px 11px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      margin-bottom: 4px;
+    }
+
+    .select-counter-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 3px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .collect-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      flex: 1;
+      align-content: start;
+    }
+
+    .collect-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 10px;
+      min-height: 86px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+      user-select: none;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .collect-card:active { transform: scale(0.97); }
+    .collect-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.18);
+    }
+    .collect-card.correct {
+      border-color: var(--success);
+      background: var(--success-light);
+      color: var(--success);
+    }
+    .collect-card.wrong {
+      border-color: var(--danger);
+      background: var(--danger-light);
+      color: var(--danger);
+      animation: shake 0.38s;
+    }
+
+    .collect-feedback {
+      min-height: 66px;
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      line-height: 1.45;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .collect-feedback.show-ok {
+      opacity: 1;
+      background: var(--success-light);
+      border: 1px solid #86efac;
+      color: #166534;
+    }
+
+    .collect-feedback.show-ng {
+      opacity: 1;
+      background: var(--danger-light);
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+    }
+
+    /* ==========================================
+       モード3：慢性腎不全で上昇↑ vs 低下↓ 仕分け
+       ========================================== */
+    .sort-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .sort-question-card {
+      background: var(--card);
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 26px 16px;
+      min-height: 160px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    .sort-question-card.flash-ok { background: var(--success-light); border-color: var(--success); }
+    .sort-question-card.flash-ng { background: var(--danger-light); border-color: var(--danger); animation: shake 0.36s; }
+
+    .sort-main-text {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .sort-sub-badge {
+      display: inline-block;
+      background: #f1f5f9;
+      color: var(--muted);
+      border: 1px solid #e2e8f0;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+
+    .sort-choice-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .sort-choice-btn {
+      border-radius: 14px;
+      padding: 16px 8px;
+      min-height: 96px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .sort-choice-btn:active { transform: scale(0.97); }
+    .sort-choice-btn.btn-up {
+      background: var(--up-light);
+      border: 2.5px solid var(--up-col);
+      color: #991b1b;
+    }
+    .sort-choice-btn.btn-down {
+      background: var(--down-light);
+      border: 2.5px solid var(--down-col);
+      color: #075985;
+    }
+
+    .sort-choice-main { font-size: 1.02rem; font-weight: 900; }
+    .sort-choice-sub { font-size: 0.7rem; font-weight: 700; opacity: 0.9; }
+
+    /* ==========================================
+       モード4：国試過去問（図版なし厳選）
+       ========================================== */
+    .filter-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-chip {
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      border-radius: 20px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .q-badge {
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 2px 9px;
+      border-radius: 20px;
+      font-weight: 800;
+    }
+
+    .q-text {
+      font-size: 0.92rem;
+      font-weight: 800;
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+
+    .quiz-choices {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .quiz-choice-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 13px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      line-height: 1.4;
+    }
+
+    .quiz-choice-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .quiz-choice-btn.correct {
+      border-color: var(--success);
+      background: var(--success-light);
+      color: #166534;
+    }
+
+    .quiz-choice-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-light);
+      color: #991b1b;
+    }
+
+    .quiz-exp {
+      display: none;
+      border-radius: 12px;
+      padding: 12px 13px;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      margin-top: 10px;
+    }
+
+    .quiz-exp.show-ok {
+      display: block;
+      background: var(--success-light);
+      border: 1px solid #86efac;
+      color: #166534;
+    }
+
+    .quiz-exp.show-ng {
+      display: block;
+      background: var(--danger-light);
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+    }
+
+    /* ==========================================
+       共通リザルト画面
+       ========================================== */
+    .result-hero {
+      text-align: center;
+      padding: 18px 14px;
+      background: var(--card);
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .new-record-badge {
+      display: inline-block;
+      background: var(--warning-light);
+      color: var(--warning);
+      border: 1px solid #fcd34d;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 11px;
+      border-radius: 20px;
+      margin-bottom: 6px;
+    }
+
+    .rank-badge {
+      display: inline-block;
+      font-size: 3rem;
+      font-weight: 900;
+      line-height: 1.05;
+      margin: 4px 0;
+    }
+
+    .rank-badge.S { color: #d97706; }
+    .rank-badge.A { color: #0284c7; }
+    .rank-badge.B { color: #16a34a; }
+
+    .stats-row {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #f1f5f9;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .stats-row strong {
+      display: block;
+      font-size: 1rem;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .topic-box {
+      background: var(--primary-light);
+      border: 2px dashed var(--primary);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .topic-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .topic-target {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .toggle-answer-btn {
+      background: #ffffff;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .topic-answer {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--primary-border);
+      font-size: 0.82rem;
+      line-height: 1.55;
+    }
+
+    .topic-answer.open { display: block; }
+
+    .miss-item {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 10px 0;
+      font-size: 0.82rem;
+    }
+
+    .miss-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .miss-name { font-weight: 800; font-size: 0.92rem; color: var(--danger); margin-bottom: 3px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- ポータル＆基礎アプリ連携バー -->
+    <div class="top-nav">
+      <a class="nav-pill" href="index.html">◀ ポータルへ</a>
+      <a class="nav-pill base-link" href="https://maohsince1966-source.github.io/urination_defecation/" target="_blank" rel="noopener">🚽 基礎：排尿・排便マスター</a>
+    </div>
+
+    <!-- 共通ヘッダー -->
+    <header>
+      <div class="header-title-wrap">
+        <h1>15. 腎・泌尿器疾患マスター</h1>
+        <span class="header-sub">OT 2〜4年次 臨床医学（内部障害）</span>
+      </div>
+      <button id="soundToggle" class="sound-btn" type="button">🔊 音 ON</button>
+    </header>
+
+    <!-- ==========================================
+         1. スタート画面
+         ========================================== -->
+    <section id="startScreen" class="screen active">
+      <!-- スマホ向け 2×2 モード切替タブ -->
+      <div class="game-tabs">
+        <button id="tabMatchBtn" class="game-tab-btn active" type="button">
+          <span>⚡ マッチング</span>
+          <span class="game-tab-sub">2枚ペア作り</span>
+        </button>
+        <button id="tabCollectBtn" class="game-tab-btn" type="button">
+          <span>🎯 3つ集め</span>
+          <span class="game-tab-sub">ミス即リトライ</span>
+        </button>
+        <button id="tabSortBtn" class="game-tab-btn" type="button">
+          <span>📈 腎不全↑↓</span>
+          <span class="game-tab-sub">検査値2択仕分け</span>
+        </button>
+        <button id="tabQuizBtn" class="game-tab-btn" type="button">
+          <span>📝 国試過去問</span>
+          <span class="game-tab-sub">図版なし厳選</span>
+        </button>
+      </div>
+
+      <!-- パネル1：スピード・マッチング -->
+      <div id="panelMatch" class="tab-panel active">
+        <div class="section-card">
+          <p class="section-title">1. 単元を選ぶ（全16項目）</p>
+          <div id="unitGrid" class="unit-grid"></div>
+        </div>
+
+        <div class="section-card">
+          <p class="section-title">2. 難易度を選ぶ</p>
+          <div class="mode-list">
+            <button class="select-btn mode-btn selected" type="button" data-mode="basic">
+              <span><strong>初級</strong>：疾患・用語 ↔ 基本定義・症状</span>
+              <span class="sub">2年・基礎確認</span>
+            </button>
+            <button class="select-btn mode-btn" type="button" data-mode="exam">
+              <span><strong>中級</strong>：疾患・用語 ↔ 検査所見・病態</span>
+              <span class="sub">3年・臨床接続</span>
+            </button>
+            <button class="select-btn mode-btn" type="button" data-mode="clinical">
+              <span><strong>上級</strong>：疾患・用語 ↔ 国試・OT臨床ポイント</span>
+              <span class="sub">4年・国試対策</span>
+            </button>
+          </div>
+        </div>
+
+        <button id="startMatchBtn" class="primary-btn" type="button">スタート！</button>
+        <button id="weakBtn" class="weak-btn" type="button" style="display:none;">
+          🔥 弱点だけ復習（<span id="weakCount">0</span>項目）
+        </button>
+        <div id="matchBestRecord" class="best-record"></div>
+      </div>
+
+      <!-- パネル2：3つ集めチャレンジ -->
+      <div id="panelCollect" class="tab-panel">
+        <div class="section-card">
+          <p class="section-title">🎯 ルール説明</p>
+          <div class="collect-intro-box">
+            お題に当てはまる選択肢を、6枚のカードの中から<strong>3つ</strong>タップします。<br>
+            3枚目をタップした瞬間に自動判定！<strong>1回でも間違えると第1問からやり直し</strong>になる実力試しチャレンジです。
+            <div class="collect-chips">
+              <span class="chip-pill">慢性腎不全の所見</span>
+              <span class="chip-pill">急性腎不全の分類</span>
+              <span class="chip-pill">血液透析の管理</span>
+              <span class="chip-pill">急性糸球体腎炎</span>
+              <span class="chip-pill">尿路感染・結石</span>
+            </div>
+          </div>
+        </div>
+
+        <button id="startCollectBtn" class="primary-btn" type="button">3つ集めチャレンジ開始！（全5問）</button>
+        <div id="collectBestRecord" class="best-record"></div>
+      </div>
+
+      <!-- パネル3：慢性腎不全で上昇↑ vs 低下↓ 仕分け -->
+      <div id="panelSort" class="tab-panel">
+        <div class="section-card">
+          <p class="section-title">📖 国試の鉄則：慢性腎不全（CKD）の検査変化</p>
+          <div class="rule-stack">
+            <div class="rule-card up">
+              <div class="rule-head">📈 上昇・増加するもの（排泄できない）</div>
+              老廃物（<strong>BUN・Cr・尿酸</strong>）、電解質（<strong>K・P・Mg</strong>）、体液貯留による<strong>血圧</strong>、糸球体透過性亢進による<strong>蛋白尿</strong>。
+            </div>
+            <div class="rule-card down">
+              <div class="rule-head">📉 低下・減少するもの（作れない・漏れる）</div>
+              <strong>GFR（糸球体濾過率）</strong>、<strong>エリスロポエチン・Hb（貧血）</strong>、<strong>活性型ビタミンD・血清Ca</strong>、<strong>血液pH（アシドーシス）</strong>、<strong>血清アルブミン</strong>。
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <p class="section-title">コースを選ぶ</p>
+          <div class="unit-grid">
+            <button class="select-btn sort-course-btn selected" type="button" data-course="10">
+              サクッと10問<span class="sub">ランダム出題</span>
+            </button>
+            <button class="select-btn sort-course-btn" type="button" data-course="14">
+              全14問コンプリート<span class="sub">検査値変化を網羅</span>
+            </button>
+          </div>
+        </div>
+
+        <button id="startSortBtn" class="primary-btn" type="button">高速2択仕分けスタート！</button>
+        <div id="sortBestRecord" class="best-record"></div>
+      </div>
+
+      <!-- パネル4：国試過去問（図版なし厳選） -->
+      <div id="panelQuiz" class="tab-panel">
+        <div class="section-card">
+          <p class="section-title">出題フィルタ（図版問題除外済み）</p>
+          <div class="filter-chips" id="quizFilterChips">
+            <button class="filter-chip active" type="button" data-filter="all">すべて（10問）</button>
+            <button class="filter-chip" type="button" data-filter="1">★☆☆ 基礎</button>
+            <button class="filter-chip" type="button" data-filter="2">★★☆ 標準</button>
+            <button class="filter-chip" type="button" data-filter="wrong">ミスした問題</button>
+          </div>
+        </div>
+        <button id="startQuizBtn" class="primary-btn" type="button">国試過去問を解く！</button>
+        <div id="quizProgressInfo" class="best-record"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         2. モード1 プレイ画面（スピード・マッチング）
+         ========================================== -->
+    <section id="matchPlayScreen" class="screen">
+      <div class="status-bar">
+        <span>⏱ <span id="matchTimer">0.0</span>秒</span>
+        <span>残り <span id="matchRemaining">0</span>ペア</span>
+        <span class="combo-badge">🔥 <span id="matchCombo">0</span>連続</span>
+      </div>
+
+      <div class="board">
+        <div class="column">
+          <div class="col-header">疾患・用語</div>
+          <div id="leftCol" class="column"></div>
+        </div>
+        <div class="column">
+          <div id="rightColHeader" class="col-header">基本定義・症状</div>
+          <div id="rightCol" class="column"></div>
+        </div>
+      </div>
+
+      <div id="hintToast" class="hint-toast"></div>
+      <button id="quitMatchBtn" class="secondary-btn" type="button">タイトルに戻る</button>
+    </section>
+
+    <!-- ==========================================
+         3. モード2 プレイ画面（3つ集めチャレンジ）
+         ========================================== -->
+    <section id="collectPlayScreen" class="screen">
+      <div class="status-bar">
+        <span>⏱ <span id="collectTimer">0.0</span>秒</span>
+        <span id="collectProgress">第1問 / 全5問</span>
+        <span class="miss-badge">ミス <span id="collectMiss">0</span>回</span>
+      </div>
+
+      <div class="organ-banner">
+        <div class="organ-target-prompt">
+          <span id="collectTargetTitle" class="organ-target-name">お題</span><br>
+          に当てはまるものを3つ選ぼう！
+        </div>
+        <span id="collectSelectCount" class="select-counter-pill">選択中: 0 / 3</span>
+      </div>
+
+      <div id="collectGrid" class="collect-grid"></div>
+      <div id="collectFeedback" class="collect-feedback"></div>
+      <button id="quitCollectBtn" class="secondary-btn" type="button">タイトルに戻る</button>
+    </section>
+
+    <!-- ==========================================
+         4. モード3 プレイ画面（上昇↑ vs 低下↓ 2択仕分け）
+         ========================================== -->
+    <section id="sortPlayScreen" class="screen">
+      <div class="status-bar">
+        <span>⏱ <span id="sortTimer">0.0</span>秒</span>
+        <span id="sortProgress">第1問 / 全10問</span>
+        <span class="combo-badge">🔥 <span id="sortCombo">0</span>連続</span>
+      </div>
+
+      <div class="sort-stage">
+        <div id="sortQuestionCard" class="sort-question-card">
+          <div id="sortMainText" class="sort-main-text">項目名</div>
+          <span id="sortSubBadge" class="sort-sub-badge">慢性腎不全での変化</span>
+        </div>
+
+        <div class="sort-choice-row">
+          <button id="sortUpBtn" class="sort-choice-btn btn-up" type="button">
+            <span class="sort-choice-main">📈 上昇・増加</span>
+            <span class="sort-choice-sub">溜まる・高くなる</span>
+          </button>
+          <button id="sortDownBtn" class="sort-choice-btn btn-down" type="button">
+            <span class="sort-choice-main">📉 低下・減少</span>
+            <span class="sort-choice-sub">減る・低くなる</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="sortFeedback" class="collect-feedback"></div>
+      <button id="quitSortBtn" class="secondary-btn" type="button">タイトルに戻る</button>
+    </section>
+
+    <!-- ==========================================
+         5. モード4 プレイ画面（国試過去問）
+         ========================================== -->
+    <section id="quizPlayScreen" class="screen">
+      <div class="section-card">
+        <div class="q-meta">
+          <span id="qNumber">問題 1 / 10</span>
+          <span id="qBadge" class="q-badge">★☆☆</span>
+        </div>
+        <div id="qText" class="q-text"></div>
+        <div id="qChoices" class="quiz-choices"></div>
+        <button id="qSubmitBtn" class="primary-btn" type="button">解答する</button>
+        <div id="qExp" class="quiz-exp"></div>
+        <button id="qNextBtn" class="primary-btn" type="button" style="display:none; margin-top:10px;">次の問題へ ▶</button>
+      </div>
+      <button id="quitQuizBtn" class="secondary-btn" type="button">タイトルに戻る</button>
+    </section>
+
+    <!-- ==========================================
+         6. 共通リザルト画面
+         ========================================== -->
+    <section id="resultScreen" class="screen">
+      <div class="result-hero">
+        <div id="newRecordBadge" class="new-record-badge" style="display:none;">🎉 ベストタイム更新！</div>
+        <div style="font-size:0.82rem; font-weight:700; color:var(--muted);">クリアランク</div>
+        <div id="rankBadge" class="rank-badge S">S</div>
+        <div id="resultSub" style="font-size:0.85rem; font-weight:800;"></div>
+        <div class="stats-row">
+          <div>クリアタイム<strong id="finalTime">0.0秒</strong></div>
+          <div>ミス回数<strong id="finalMiss">0回</strong></div>
+          <div><span id="finalThirdLabel">最大連続</span><strong id="finalThirdValue">0回</strong></div>
+        </div>
+      </div>
+
+      <div class="topic-box">
+        <div class="topic-label">👥 グループ学習「ひとこと解説お題」</div>
+        <div id="topicTarget" class="topic-target"></div>
+        <div style="font-size:0.81rem;">この疾患・用語の<strong>病態・検査所見・OTの臨床ポイント（リスク管理／排泄支援）</strong>を、1分で説明してみよう！</div>
+        <button id="toggleTopicAnswer" class="toggle-answer-btn" type="button">解答・ヒントを見る</button>
+        <div id="topicAnswer" class="topic-answer"></div>
+      </div>
+
+      <div id="missSection" class="section-card" style="display:none;">
+        <p class="section-title">今回ミスした項目一覧</p>
+        <div id="missList"></div>
+      </div>
+
+      <button id="retryBtn" class="primary-btn" type="button">もう一度チャレンジ</button>
+      <button id="backHomeBtn" class="secondary-btn" type="button">タイトルに戻る</button>
+    </section>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. データ定義エリア（15. 腎・泌尿器疾患）
+     * =========================================================================
+     */
+    const STORAGE_WEAK_KEY = "ot_clin15_renal_weak_v1";
+    const STORAGE_BEST_KEY = "ot_clin15_renal_best_v1";
+    const STORAGE_QUIZ_KEY = "ot_clin15_renal_quiz_v1";
+
+    // モード1：マッチング用マスターデータ（全16項目）
+    const ITEMS = [
+      // 単元1：腎不全・透析（6項目）
+      {
+        id: "k01", unit: "腎不全・透析", name: "急性腎不全（腎前・腎・腎後）",
+        basic: "日〜週単位で腎機能が急低下（乏尿・浮腫・尿毒症）",
+        exam: "腎前性＝脱水/出血/心不全、腎後性＝結石/腫瘍/前立腺肥大",
+        clinical: "高K血症で心電図にテント状T波・PQ/QRS延長→心停止リスク"
+      },
+      {
+        id: "k02", unit: "腎不全・透析", name: "慢性腎不全（CKD）",
+        basic: "数か月〜数年で不可逆的に進行、原因1位は糖尿病性腎症",
+        exam: "蛋白尿・高血圧・代謝性アシドーシス・低Ca血症・腎性貧血",
+        clinical: "食事は食塩・蛋白・水分制限。ビタミンD活性化障害で骨軟化症"
+      },
+      {
+        id: "k03", unit: "腎不全・透析", name: "糖尿病性腎症",
+        basic: "糖尿病3大細小血管合併症の1つ、新規透析導入の最多原因",
+        exam: "初期は微量アルブミン尿→進行すると蛋白尿・糸球体硬化",
+        clinical: "血尿は特徴的ではない。糖尿病罹患後5〜15年を経て発症"
+      },
+      {
+        id: "k04", unit: "腎不全・透析", name: "尿毒症",
+        basic: "末期腎不全に伴う重篤な全身臓器障害（放置で致死的）",
+        exam: "GFR 5〜10%以下、BUN 100以上、Cr 10以上、高K血症・アシドーシス",
+        clinical: "意識障害・けいれん・出血傾向・心停止リスク。早急な透析が必要"
+      },
+      {
+        id: "k05", unit: "腎不全・透析", name: "血液透析とOTリスク管理",
+        basic: "末期腎不全患者の大多数が施行、導入原因1位は糖尿病性腎症",
+        exam: "エリスロポエチン不足でHb大きく低下。BUN・Cr・尿酸は高値",
+        clinical: "シャント側上肢での血圧測定・圧迫は禁忌！透析中の運動は禁忌でない"
+      },
+      {
+        id: "k06", unit: "腎不全・透析", name: "不均衡症候群",
+        basic: "透析導入初期の急速な除水・溶質除去による脳浮腫症状",
+        exam: "Na・Kバランス不良や脳内浸透圧差により頭痛・嘔気・下肢つり",
+        clinical: "透析患者の合併症として末梢神経障害（restless legs等）も重要"
+      },
+
+      // 単元2：腎炎・尿路疾患（5項目）
+      {
+        id: "k07", unit: "腎炎・尿路疾患", name: "急性糸球体腎炎",
+        basic: "A群β溶連菌の咽頭感染後に起こる小児・青年に多い腎炎",
+        exam: "4主症状：血尿・蛋白尿・浮腫・高血圧。ASO値上昇・GFR低下",
+        clinical: "小児は6か月以内にほぼ治癒するが、成人例は半数が慢性化"
+      },
+      {
+        id: "k08", unit: "腎炎・尿路疾患", name: "慢性糸球体腎炎",
+        basic: "びまん性に糸球体が障害され慢性経過、IgA腎症が最多",
+        exam: "蛋白尿・血尿・尿円柱・高血圧・浮腫、BUN/Cr上昇",
+        clinical: "食塩・蛋白質を制限し、糖質・脂肪で必要カロリーを確保"
+      },
+      {
+        id: "k09", unit: "腎炎・尿路疾患", name: "急性腎盂腎炎",
+        basic: "大腸菌などの細菌が上行性に腎盂へ感染、50歳までは女性に多い",
+        exam: "悪寒戦慄・高熱・悪心嘔吐・頻尿・排尿痛・白血球/CRP上昇",
+        clinical: "背部のCVA叩打痛（肋骨脊椎角部）が陽性。膀胱炎は発熱なし"
+      },
+      {
+        id: "k10", unit: "腎炎・尿路疾患", name: "尿路結石症",
+        basic: "尿路の結石による閉塞、成分はシュウ酸Caが最多（男性に多い）",
+        exam: "側腹部疝痛（下腹部・陰嚢へ放散）・血尿・水腎症",
+        clinical: "20〜40代男性に多い（男女比2.5:1）。予後良好だが再発しやすい"
+      },
+      {
+        id: "k11", unit: "腎炎・尿路疾患", name: "腎硬化症",
+        basic: "長期の高血圧により腎血管に動脈硬化をきたす腎障害",
+        exam: "慢性腎不全・透析導入原因の第3位（糖尿病性腎症・慢性腎炎に次ぐ）",
+        clinical: "高血圧管理が進行予防の要。尿路結石が原因ではない"
+      },
+
+      // 単元3：排尿異常・尿失禁（5項目）
+      {
+        id: "k12", unit: "排尿異常・尿失禁", name: "尿量異常（無尿・乏尿・多尿）",
+        basic: "正常尿量は約1.5L/日。無尿100mL以下、乏尿400mL以下",
+        exam: "多尿は3,000mL/日以上（尿崩症・糖尿病・心因性多飲）",
+        clinical: "頻尿は8回/日以上。高齢者は尿濃縮力低下で夜間頻尿が多い"
+      },
+      {
+        id: "k13", unit: "排尿異常・尿失禁", name: "尿閉と導尿",
+        basic: "腎で尿は作られ膀胱に貯留しているが排尿できない状態",
+        exam: "原因：前立腺肥大症・尿路結石・神経因性膀胱など",
+        clinical: "排尿関連用具は尿道カテーテル（導尿）が適切。集尿器は排尿可能な人向け"
+      },
+      {
+        id: "k14", unit: "排尿異常・尿失禁", name: "腹圧性尿失禁",
+        basic: "咳・くしゃみ・荷物持ち上げ・走行など腹圧上昇時に漏れる",
+        exam: "骨盤底筋群の緩み・尿道括約筋機能低下が原因（中高年女性に多い）",
+        clinical: "骨盤底筋体操（ケーゲル体操）がリハビリテーションの第一選択"
+      },
+      {
+        id: "k15", unit: "排尿異常・尿失禁", name: "切迫性・反射性尿失禁",
+        basic: "切迫性＝強い尿意で間に合わない、反射性＝脊損等で反射的に出る",
+        exam: "切迫性は過活動膀胱・脳卒中・高齢者に多く、反射性は上位脊損",
+        clinical: "溢流性尿失禁は前立腺肥大等で残尿が溢れ少しずつ漏れるタイプ"
+      },
+      {
+        id: "k16", unit: "排尿異常・尿失禁", name: "機能性尿失禁",
+        basic: "排尿機能自体は正常だが、身体障害や認知症でトイレに間に合わない",
+        exam: "移動障害・更衣動作の遅れ・トイレの場所がわからない等が要因",
+        clinical: "OTの環境調整（ポータブルトイレ・着脱しやすい衣類・動線整備）が有効"
+      }
+    ];
+
+    // モード2：3つ集めチャレンジ（全5問・6枚から3枚・1回ミスで最初から）
+    const COLLECT_THEMES = [
+      {
+        id: "c01",
+        title: "【慢性腎不全（CKD）】でみられる所見",
+        correct: ["蛋白尿・高血圧", "代謝性アシドーシス", "低カルシウム血症"],
+        dummy: ["アルカローシス", "多血症（Hb上昇）", "エリスロポエチン産生亢進"],
+        exp: "CKDでは蛋白尿・高血圧・代謝性アシドーシス・低Ca血症・腎性貧血（エリスロポエチン低下）が生じます。"
+      },
+      {
+        id: "c02",
+        title: "【腎前性急性腎不全】の原因となるもの",
+        correct: ["高度の脱水", "大量出血", "心原性ショック・心不全"],
+        dummy: ["前立腺肥大症", "尿路結石による閉塞", "骨盤内腫瘍の圧迫"],
+        exp: "腎前性は腎血流の急激な低下（脱水・出血・ショック）が原因。前立腺肥大や結石は「腎後性」です。"
+      },
+      {
+        id: "c03",
+        title: "【血液透析患者】にみられる病態・特徴",
+        correct: ["導入原因1位は糖尿病性腎症", "腎性貧血（Hb低下）", "不均衡症候群・骨軟化症"],
+        dummy: ["多血症", "シャント側で血圧測定", "腹膜透析より割合が少ない"],
+        exp: "血液透析患者はエリスロポエチン不足による貧血や骨軟化症・出血傾向・不均衡症候群を呈します。シャント側での血圧測定は禁忌です。"
+      },
+      {
+        id: "c04",
+        title: "【急性糸球体腎炎】の典型的所見",
+        correct: ["溶連菌感染後に発症", "血尿・蛋白尿", "浮腫・高血圧・ASO上昇"],
+        dummy: ["CVA叩打痛と高熱が主体", "大腸菌の上行性感染", "シュウ酸Ca結晶が原因"],
+        exp: "急性糸球体腎炎はA群β溶連菌感染後の小児に多く、血尿・蛋白尿・浮腫・高血圧とASO上昇が特徴です。"
+      },
+      {
+        id: "c05",
+        title: "【急性腎盂腎炎】の特徴",
+        correct: ["大腸菌の上行性感染", "悪寒戦慄・高熱", "CVA叩打痛が陽性"],
+        dummy: ["発熱を伴わない", "男性に圧倒的に多い", "動脈硬化が主な原因"],
+        exp: "腎盂腎炎は尿道が短い女性に多く、大腸菌の上行性感染により高熱・悪寒戦慄・CVA叩打痛をきたします（膀胱炎は発熱なし）。"
+      }
+    ];
+
+    // モード3：慢性腎不全で上昇↑ vs 低下↓ 高速2択仕分け（全14問）
+    const SORT_ITEMS = [
+      { id: "s01", text: "血中尿素窒素（BUN）", sub: "窒素代謝産物", type: "上昇", exp: "腎臓から蛋白代謝産物を排泄できず高窒素血症（BUN↑）となる。" },
+      { id: "s02", text: "血清クレアチニン（Cr）", sub: "腎機能指標", type: "上昇", exp: "糸球体濾過低下により排泄されず上昇する（末期で10mg/dL以上）。" },
+      { id: "s03", text: "血清カリウム（K）", sub: "電解質", type: "上昇", exp: "K排泄障害により高K血症となり、致死的不整脈・心停止の危険がある。" },
+      { id: "s04", text: "血清リン（P）", sub: "電解質", type: "上昇", exp: "リン排泄低下により高P血症となり、血中Caと結合して低Ca血症を助長。" },
+      { id: "s05", text: "血清尿酸値", sub: "代謝産物", type: "上昇", exp: "通常は腎臓から排泄されるため、腎機能低下で高尿酸血症となる。" },
+      { id: "s06", text: "血圧", sub: "循環動態", type: "上昇", exp: "水・Naの排泄障害による細胞外液増加とRAA系亢進で高血圧となる。" },
+      { id: "s07", text: "尿中蛋白（蛋白尿）", sub: "尿検査", type: "上昇", exp: "糸球体基底膜の障害・透過性亢進により蛋白質が尿中へ漏れ出る。" },
+      { id: "s08", text: "糸球体濾過率（GFR）", sub: "腎機能指標", type: "低下", exp: "ネフロン数の減少によりGFRは著明に低下する（尿毒症で5〜10%以下）。" },
+      { id: "s09", text: "ヘモグロビン（Hb）", sub: "血液検査", type: "低下", exp: "エリスロポエチン産生低下により腎性貧血となりHbは大きく低下する。" },
+      { id: "s10", text: "エリスロポエチン産生", sub: "腎内分泌機能", type: "低下", exp: "腎臓の間質細胞からの造血ホルモン産生が低下する。" },
+      { id: "s11", text: "血清カルシウム（Ca）", sub: "電解質", type: "低下", exp: "ビタミンD活性化障害による腸管Ca吸収低下と高P血症により低Ca血症となる。" },
+      { id: "s12", text: "活性型ビタミンD", sub: "腎内分泌機能", type: "低下", exp: "腎臓での最終活性化が障害され、骨軟化症・骨粗鬆症をきたす。" },
+      { id: "s13", text: "血液pH（酸塩基平衡）", sub: "血液ガス", type: "低下", exp: "体内の余分な酸を尿中へ排泄できず、代謝性アシドーシス（pH低下）となる。" },
+      { id: "s14", text: "血清アルブミン（Alb）", sub: "血液検査", type: "低下", exp: "尿中への蛋白喪失や低栄養により低アルブミン血症となり浮腫を助長する。" }
+    ];
+
+    // モード4：国試過去問（第43〜61回から図版なし厳選10問）
+    const QUIZ_DATA = [
+      {
+        id: "q61_am92", year: "第61回 午前 92", difficulty: 1, multiSelect: false,
+        question: "慢性腎臓病の臨床所見はどれか。",
+        choices: ["1. 蛋白尿", "2. 低血圧", "3. アルカローシス", "4. 高カルシウム血症", "5. エリスロポエチンの産生亢進"],
+        answers: [0],
+        explanation: "慢性腎臓病（CKD）では糸球体障害により蛋白尿が出現します。また、高血圧、代謝性アシドーシス、低カルシウム血症、エリスロポエチン産生低下（腎性貧血）をきたします。"
+      },
+      {
+        id: "q60_am37", year: "第60回 午前 37", difficulty: 1, multiSelect: false,
+        question: "血液透析で正しいのはどれか。",
+        choices: [
+          "1. カルシウム摂取を禁止する。",
+          "2. 透析中の運動は禁忌である。",
+          "3. シャント側上肢で血圧測定する。",
+          "4. エリスロポエチン産生は亢進する。",
+          "5. 導入原因の第1位は糖尿病性腎症である。"
+        ],
+        answers: [4],
+        explanation: "新規透析導入の原疾患第1位は糖尿病性腎症です。シャント側上肢での血圧測定・圧迫は閉塞の危険があるため禁忌、透析中の適切な運動療法は推奨されています。"
+      },
+      {
+        id: "q60_pm94", year: "第60回 午後 94", difficulty: 1, multiSelect: false,
+        question: "尿毒症で正しいのはどれか。",
+        choices: [
+          "1. 腎不全の初期にみられる。",
+          "2. 代謝性アシドーシスを示す。",
+          "3. 低カリウム血症を生じやすい。",
+          "4. 透析患者の死亡原因で最も多い。",
+          "5. 血清クレアチニン濃度は低下する。"
+        ],
+        answers: [1],
+        explanation: "尿毒症は末期腎不全の重篤な病態で、代謝性アシドーシス・高カリウム血症・血清クレアチニン上昇を示します。透析患者の死因は感染症・心不全が多いです。"
+      },
+      {
+        id: "q59_am77", year: "第59回 午前 77", difficulty: 1, multiSelect: false,
+        question: "咳をしたときに生じる尿失禁はどれか。",
+        choices: ["1. 溢流性", "2. 機能性", "3. 切迫性", "4. 反射性", "5. 腹圧性"],
+        answers: [4],
+        explanation: "咳・くしゃみ・荷物持ち上げなど腹圧上昇時に生じるのは腹圧性尿失禁です。溢流性は前立腺肥大等、機能性は身体・認知機能低下、切迫性は強い尿意、反射性は脊損等で生じます。"
+      },
+      {
+        id: "q58_pm35", year: "第58回 午後 35", difficulty: 1, multiSelect: false,
+        question: "透析患者の血液生化学検査で正常値より大きく低下するのはどれか。",
+        choices: ["1. CRP", "2. 血清尿酸", "3. 血中尿素窒素", "4. ヘモグロビン", "5. 血清クレアチニン"],
+        answers: [3],
+        explanation: "透析患者は腎臓でのエリスロポエチン産生低下により腎性貧血となり、ヘモグロビンが大きく低下します。BUN・血清Cr・血清尿酸はいずれも高値となりやすいです。"
+      },
+      {
+        id: "q58_pm93", year: "第58回 午後 93", difficulty: 1, multiSelect: false,
+        question: "腎疾患と原因の組合せで正しいのはどれか。",
+        choices: [
+          "1. 腎硬化症 － 尿路結石",
+          "2. 慢性腎不全 － 糖尿病",
+          "3. 急性腎盂腎炎 － 動脈硬化",
+          "4. 腎後性急性腎不全 － 心不全",
+          "5. 腎前性急性腎不全 － 前立腺肥大"
+        ],
+        answers: [1],
+        explanation: "糖尿病性腎症は慢性腎不全の最多原因です。腎硬化症は高血圧、急性腎盂腎炎は細菌感染、腎後性は尿路閉塞（前立腺肥大等）、腎前性は腎血流低下（心不全・脱水等）が原因です。"
+      },
+      {
+        id: "q57_pm92", year: "第57回 午後 92", difficulty: 1, multiSelect: true,
+        question: "糖尿病性腎症で正しいのはどれか。2つ選べ。",
+        choices: [
+          "1. 血尿が特徴的である。",
+          "2. 糸球体の硬化が起こる。",
+          "3. 低血糖発作が原因となる。",
+          "4. 糖尿病の初期からみられる。",
+          "5. 透析導入の原因疾患として最も多い。"
+        ],
+        answers: [1, 4],
+        explanation: "糖尿病性腎症は高血糖の持続（罹患5年以上）により糸球体硬化が進行し、微量アルブミン尿〜蛋白尿を呈します。新規透析導入の原因疾患として第1位です。"
+      },
+      {
+        id: "q55_am37", year: "第55回 午前 37", difficulty: 1, multiSelect: false,
+        question: "尿閉患者が使用する排尿関連用具で最も適切なのはどれか。",
+        choices: [
+          "1. コンドーム型集尿器",
+          "2. 自動吸引式集尿器",
+          "3. ポータブルトイレ",
+          "4. 尿道カテーテル",
+          "5. おむつ"
+        ],
+        answers: [3],
+        explanation: "尿閉は膀胱内に尿が貯留しているのに自力で排出できない状態であるため、尿道カテーテルを挿入して導尿することが適切です。他の用具は排尿自体は可能な人が対象です。"
+      },
+      {
+        id: "q53_am92", year: "第53回 午前 92", difficulty: 1, multiSelect: true,
+        question: "腎不全における透析療法について正しいのはどれか。2つ選べ。",
+        choices: [
+          "1. 透析対象者数は年々増加傾向にある。",
+          "2. 血液透析よりも腹膜透析の割合が多い。",
+          "3. 昼間透析よりも夜間透析の割合が多い。",
+          "4. 透析導入の原因疾患は糖尿病性腎症が最も多い。",
+          "5. 透析対象者の死亡原因として肝不全が最も多い。"
+        ],
+        answers: [0, 3],
+        explanation: "我が国の透析患者は増加傾向にあり、導入原因1位は糖尿病性腎症です。大半が血液透析（昼間透析）であり、死因の上位は感染症・心不全・悪性腫瘍です。"
+      },
+      {
+        id: "q43_pm76", year: "第43回 午後 76", difficulty: 2, multiSelect: false,
+        question: "慢性腎不全による血液透析患者の病態で適切でないのはどれか。",
+        choices: ["1. 多血症", "2. 骨軟化症", "3. 出血傾向", "4. 不均衡症候群", "5. 末梢神経障害"],
+        answers: [0],
+        explanation: "慢性腎不全・透析患者ではエリスロポエチン不足などにより「貧血（腎性貧血）」をきたすため、多血症は誤りです。骨軟化症・出血傾向・不均衡症候群・末梢神経障害はいずれもみられます。"
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * 2. サウンド・ストレージ・ユーティリティ
+     * =========================================================================
+     */
+    let soundOn = true;
+    let audioCtx = null;
+
+    function playSound(type) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const tone = (freq, dur, wave, vol, delay = 0) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = wave;
+          osc.frequency.setValueAtTime(freq, now + delay);
+          gain.gain.setValueAtTime(vol, now + delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + delay + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + delay);
+          osc.stop(now + delay + dur);
+        };
+        if (type === "tap") tone(540, 0.05, "sine", 0.06);
+        else if (type === "ok") { tone(659.25, 0.1, "sine", 0.12, 0); tone(880, 0.18, "sine", 0.13, 0.07); }
+        else if (type === "ng") { tone(210, 0.16, "sawtooth", 0.1, 0); tone(165, 0.2, "sawtooth", 0.1, 0.09); }
+        else if (type === "clear") {
+          tone(523.25, 0.11, "sine", 0.12, 0); tone(659.25, 0.11, "sine", 0.12, 0.09);
+          tone(783.99, 0.11, "sine", 0.12, 0.18); tone(1046.5, 0.34, "sine", 0.14, 0.27);
+        }
+      } catch (e) {}
+    }
+
+    const getJSON = (k, def) => { try { return JSON.parse(localStorage.getItem(k)) || def; } catch { return def; } };
+    const setJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+    function getWeakIds() { return getJSON(STORAGE_WEAK_KEY, []); }
+    function addWeakId(id) { const l = getWeakIds(); if (!l.includes(id)) { l.push(id); setJSON(STORAGE_WEAK_KEY, l); } }
+    function removeWeakId(id) { setJSON(STORAGE_WEAK_KEY, getWeakIds().filter(x => x !== id)); }
+
+    function updateBestTime(key, sec) {
+      const data = getJSON(STORAGE_BEST_KEY, {});
+      if (typeof data[key] !== "number" || sec < data[key]) {
+        data[key] = sec;
+        data.lastStudied = new Date().toISOString().slice(0, 10);
+        setJSON(STORAGE_BEST_KEY, data);
+        return true;
+      }
+      return false;
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    /**
+     * =========================================================================
+     * 3. 画面状態管理
+     * =========================================================================
+     */
+    let activeGameTab = "match";
+    let selectedUnit = "腎不全・透析";
+    let selectedMode = "basic";
+    let selectedSortCourse = "10";
+    let selectedQuizFilter = "all";
+    let lastPlayedType = "match";
+
+    let timerInterval = null;
+    let startTime = 0;
+    let elapsedSec = 0;
+
+    let matchState = {};
+    let collectState = {};
+    let sortState = { nextTimer: null };
+    let quizState = {};
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function stopTimer() {
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+      if (sortState.nextTimer) { clearTimeout(sortState.nextTimer); sortState.nextTimer = null; }
+    }
+
+    /**
+     * =========================================================================
+     * 4. スタート画面描画
+     * =========================================================================
+     */
+    function renderStartScreen() {
+      ["match", "collect", "sort", "quiz"].forEach(t => {
+        const cap = t.charAt(0).toUpperCase() + t.slice(1);
+        document.getElementById("tab" + cap + "Btn").classList.toggle("active", activeGameTab === t);
+        document.getElementById("panel" + cap).classList.toggle("active", activeGameTab === t);
+      });
+
+      const unitOptions = [
+        { id: "腎不全・透析", label: "腎不全・透析", sub: "6項目" },
+        { id: "腎炎・尿路疾患", label: "腎炎・尿路疾患", sub: "5項目" },
+        { id: "排尿異常・尿失禁", label: "排尿異常・尿失禁", sub: "5項目" },
+        { id: "ALL", label: "全単元ランダム", sub: "10項目出題" }
+      ];
+
+      const unitGrid = document.getElementById("unitGrid");
+      unitGrid.innerHTML = "";
+      unitOptions.forEach(u => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "select-btn" + (selectedUnit === u.id ? " selected" : "");
+        btn.innerHTML = `${u.label}<span class="sub">${u.sub}</span>`;
+        btn.onclick = () => { playSound("tap"); selectedUnit = u.id; renderStartScreen(); };
+        unitGrid.appendChild(btn);
+      });
+
+      const weakIds = getWeakIds().filter(id => ITEMS.some(x => x.id === id));
+      const weakBtn = document.getElementById("weakBtn");
+      weakBtn.style.display = weakIds.length > 0 ? "block" : "none";
+      document.getElementById("weakCount").textContent = String(weakIds.length);
+
+      const bests = getJSON(STORAGE_BEST_KEY, {});
+      const mBest = bests[`match_${selectedUnit}_${selectedMode}`];
+      document.getElementById("matchBestRecord").textContent =
+        typeof mBest === "number" ? `この条件のベストタイム：${mBest.toFixed(1)}秒` : "まだクリア記録がありません";
+
+      const cBest = bests["collect_5"];
+      document.getElementById("collectBestRecord").textContent =
+        typeof cBest === "number" ? `3つ集めチャレンジ ベストタイム：${cBest.toFixed(1)}秒` : "まだクリア記録がありません";
+
+      const sBest = bests[`sort_${selectedSortCourse}`];
+      document.getElementById("sortBestRecord").textContent =
+        typeof sBest === "number" ? `このコースのベストタイム：${sBest.toFixed(1)}秒` : "まだクリア記録がありません";
+
+      const qProg = getJSON(STORAGE_QUIZ_KEY, { solved: [], wrong: [] });
+      document.getElementById("quizProgressInfo").textContent =
+        `正解済み：${qProg.solved.length} / ${QUIZ_DATA.length}問（要復習：${qProg.wrong.length}問）`;
+    }
+
+    /**
+     * =========================================================================
+     * 5. モード1：スピード・マッチング
+     * =========================================================================
+     */
+    function startMatchGame(isWeakMode = false) {
+      playSound("tap");
+      lastPlayedType = isWeakMode ? "weak" : "match";
+
+      let targetList = [];
+      if (isWeakMode) {
+        const weakIds = getWeakIds();
+        targetList = ITEMS.filter(x => weakIds.includes(x.id));
+        if (!targetList.length) { renderStartScreen(); return; }
+      } else if (selectedUnit === "ALL") {
+        targetList = shuffle(ITEMS).slice(0, 10);
+      } else {
+        targetList = ITEMS.filter(x => x.unit === selectedUnit);
+      }
+
+      matchState = {
+        isWeakMode, playedList: [...targetList], queue: shuffle(targetList),
+        currentBatch: [], selectedLeft: null, selectedRight: null,
+        matchedInBatch: 0, missCount: 0, combo: 0, maxCombo: 0,
+        missedSet: new Set(), hintTimer: null
+      };
+
+      const headerMap = { basic: "基本定義・症状", exam: "検査所見・病態", clinical: "国試・OT臨床ポイント" };
+      document.getElementById("rightColHeader").textContent = headerMap[selectedMode];
+      document.getElementById("matchCombo").textContent = "0";
+      document.getElementById("hintToast").classList.remove("show");
+      showScreen("matchPlayScreen");
+
+      stopTimer();
+      startTime = performance.now();
+      document.getElementById("matchTimer").textContent = "0.0";
+      timerInterval = setInterval(() => {
+        elapsedSec = (performance.now() - startTime) / 1000;
+        document.getElementById("matchTimer").textContent = elapsedSec.toFixed(1);
+      }, 100);
+
+      nextMatchBatch();
+    }
+
+    function nextMatchBatch() {
+      if (matchState.queue.length === 0) { finishMatchGame(); return; }
+      const batch = matchState.queue.slice(0, 5);
+      matchState.queue = matchState.queue.slice(5);
+      matchState.currentBatch = batch;
+      matchState.matchedInBatch = 0;
+      matchState.selectedLeft = null;
+      matchState.selectedRight = null;
+      updateMatchRemaining();
+
+      const leftCol = document.getElementById("leftCol");
+      const rightCol = document.getElementById("rightCol");
+      leftCol.innerHTML = ""; rightCol.innerHTML = "";
+
+      shuffle(batch).forEach(item => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.textContent = item.name;
+        card.dataset.id = item.id;
+        card.onclick = () => selectMatchCard("left", card, item);
+        leftCol.appendChild(card);
+      });
+
+      shuffle(batch).forEach(item => {
+        const card = document.createElement("div");
+        card.className = "card answer-card";
+        card.textContent = item[selectedMode];
+        card.dataset.id = item.id;
+        card.onclick = () => selectMatchCard("right", card, item);
+        rightCol.appendChild(card);
+      });
+    }
+
+    function updateMatchRemaining() {
+      document.getElementById("matchRemaining").textContent =
+        String(matchState.queue.length + (matchState.currentBatch.length - matchState.matchedInBatch));
+    }
+
+    function selectMatchCard(side, el, item) {
+      if (el.classList.contains("correct")) return;
+      playSound("tap");
+      if (side === "left") {
+        if (matchState.selectedLeft) matchState.selectedLeft.el.classList.remove("selected");
+        matchState.selectedLeft = { el, item };
+        el.classList.add("selected");
+      } else {
+        if (matchState.selectedRight) matchState.selectedRight.el.classList.remove("selected");
+        matchState.selectedRight = { el, item };
+        el.classList.add("selected");
+      }
+      if (matchState.selectedLeft && matchState.selectedRight) checkMatchPair();
+    }
+
+    function checkMatchPair() {
+      const l = matchState.selectedLeft;
+      const r = matchState.selectedRight;
+      matchState.selectedLeft = null; matchState.selectedRight = null;
+
+      if (l.el.dataset.id === r.el.dataset.id) {
+        playSound("ok");
+        l.el.classList.remove("selected"); r.el.classList.remove("selected");
+        l.el.classList.add("correct"); r.el.classList.add("correct");
+        matchState.combo++;
+        matchState.maxCombo = Math.max(matchState.maxCombo, matchState.combo);
+        document.getElementById("matchCombo").textContent = String(matchState.combo);
+        if (matchState.isWeakMode && !matchState.missedSet.has(l.item.id)) removeWeakId(l.item.id);
+        matchState.matchedInBatch++;
+        updateMatchRemaining();
+        if (matchState.matchedInBatch === matchState.currentBatch.length) setTimeout(nextMatchBatch, 300);
+      } else {
+        playSound("ng");
+        matchState.missCount++; matchState.combo = 0;
+        document.getElementById("matchCombo").textContent = "0";
+        matchState.missedSet.add(l.item.id);
+        addWeakId(l.item.id);
+        l.el.classList.remove("selected"); r.el.classList.remove("selected");
+        l.el.classList.add("wrong"); r.el.classList.add("wrong");
+        setTimeout(() => { l.el.classList.remove("wrong"); r.el.classList.remove("wrong"); }, 380);
+
+        const toast = document.getElementById("hintToast");
+        toast.textContent = `💡 ${l.item.name}：${l.item.clinical}`;
+        toast.classList.add("show");
+        if (matchState.hintTimer) clearTimeout(matchState.hintTimer);
+        matchState.hintTimer = setTimeout(() => toast.classList.remove("show"), 3600);
+      }
+    }
+
+    function finishMatchGame() {
+      stopTimer();
+      elapsedSec = (performance.now() - startTime) / 1000;
+      playSound("clear");
+      const isNewRecord = !matchState.isWeakMode && updateBestTime(`match_${selectedUnit}_${selectedMode}`, elapsedSec);
+      const missedList = matchState.playedList.filter(x => matchState.missedSet.has(x.id));
+      renderResultScreen({
+        timeSec: elapsedSec, misses: matchState.missCount, isNewRecord,
+        thirdLabel: "最大連続", thirdValue: `${matchState.maxCombo}回`,
+        missedList, topicPool: missedList.length ? missedList : matchState.playedList
+      });
+    }
+
+    /**
+     * =========================================================================
+     * 6. モード2：3つ集めチャレンジ（6枚→3枚・1回ミスで第1問から）
+     * =========================================================================
+     */
+    function startCollectGame() {
+      playSound("tap");
+      lastPlayedType = "collect";
+      collectState = { order: shuffle(COLLECT_THEMES), idx: 0, cards: [], selected: new Set(), missCount: 0, isLocked: false };
+      document.getElementById("collectMiss").textContent = "0";
+      showScreen("collectPlayScreen");
+
+      stopTimer();
+      startTime = performance.now();
+      document.getElementById("collectTimer").textContent = "0.0";
+      timerInterval = setInterval(() => {
+        elapsedSec = (performance.now() - startTime) / 1000;
+        document.getElementById("collectTimer").textContent = elapsedSec.toFixed(1);
+      }, 100);
+
+      loadCollectQuestion();
+    }
+
+    function loadCollectQuestion() {
+      const theme = collectState.order[collectState.idx];
+      collectState.selected = new Set();
+      collectState.isLocked = false;
+      collectState.cards = shuffle([
+        ...theme.correct.map((t, i) => ({ id: "ok_" + i, text: t, ok: true })),
+        ...theme.dummy.map((t, i) => ({ id: "ng_" + i, text: t, ok: false }))
+      ]);
+
+      document.getElementById("collectProgress").textContent = `第${collectState.idx + 1}問 / 全${COLLECT_THEMES.length}問`;
+      document.getElementById("collectTargetTitle").textContent = theme.title;
+      document.getElementById("collectSelectCount").textContent = "選択中: 0 / 3";
+      const fb = document.getElementById("collectFeedback");
+      fb.className = "collect-feedback"; fb.textContent = "";
+      renderCollectCards();
+    }
+
+    function renderCollectCards() {
+      const grid = document.getElementById("collectGrid");
+      grid.innerHTML = "";
+      collectState.cards.forEach(c => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "collect-card" + (collectState.selected.has(c.id) ? " selected" : "");
+        btn.dataset.id = c.id;
+        btn.textContent = c.text;
+        btn.onclick = () => {
+          if (collectState.isLocked) return;
+          playSound("tap");
+          if (collectState.selected.has(c.id)) collectState.selected.delete(c.id);
+          else if (collectState.selected.size < 3) collectState.selected.add(c.id);
+          document.getElementById("collectSelectCount").textContent = `選択中: ${collectState.selected.size} / 3`;
+          renderCollectCards();
+          if (collectState.selected.size === 3) judgeCollectQuestion();
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function judgeCollectQuestion() {
+      collectState.isLocked = true;
+      const theme = collectState.order[collectState.idx];
+      const chosen = collectState.cards.filter(c => collectState.selected.has(c.id));
+      const wrongs = chosen.filter(c => !c.ok);
+      const fb = document.getElementById("collectFeedback");
+
+      document.querySelectorAll("#collectGrid .collect-card").forEach(el => {
+        if (collectState.selected.has(el.dataset.id)) {
+          el.classList.remove("selected");
+          const cardObj = collectState.cards.find(c => c.id === el.dataset.id);
+          el.classList.add(cardObj.ok ? "correct" : "wrong");
+        }
+      });
+
+      if (wrongs.length === 0) {
+        playSound("ok");
+        fb.className = "collect-feedback show-ok";
+        fb.textContent = `⭕ 正解！${theme.exp}`;
+        setTimeout(() => {
+          collectState.idx++;
+          if (collectState.idx >= collectState.order.length) finishCollectGame();
+          else loadCollectQuestion();
+        }, 900);
+      } else {
+        playSound("ng");
+        collectState.missCount++;
+        document.getElementById("collectMiss").textContent = String(collectState.missCount);
+        fb.className = "collect-feedback show-ng";
+        fb.textContent = `❌ 不正解！「${wrongs[0].text}」は違います。最初からやり直し！`;
+        setTimeout(() => {
+          collectState.order = shuffle(COLLECT_THEMES);
+          collectState.idx = 0;
+          loadCollectQuestion();
+        }, 1800);
+      }
+    }
+
+    function finishCollectGame() {
+      stopTimer();
+      elapsedSec = (performance.now() - startTime) / 1000;
+      playSound("clear");
+      const isNewRecord = updateBestTime("collect_5", elapsedSec);
+      renderResultScreen({
+        timeSec: elapsedSec, misses: collectState.missCount, isNewRecord,
+        thirdLabel: "クリア問題数", thirdValue: "全5問",
+        missedList: [], topicPool: ITEMS
+      });
+    }
+
+    /**
+     * =========================================================================
+     * 7. モード3：慢性腎不全で上昇↑ vs 低下↓ 高速2択仕分け
+     * =========================================================================
+     */
+    function startSortGame() {
+      playSound("tap");
+      lastPlayedType = "sort";
+      const pool = shuffle(SORT_ITEMS);
+      const questions = selectedSortCourse === "10" ? pool.slice(0, 10) : pool;
+
+      sortState = {
+        course: selectedSortCourse, questions, index: 0,
+        missCount: 0, combo: 0, maxCombo: 0, isLocked: false, nextTimer: null
+      };
+      document.getElementById("sortCombo").textContent = "0";
+      showScreen("sortPlayScreen");
+
+      stopTimer();
+      startTime = performance.now();
+      document.getElementById("sortTimer").textContent = "0.0";
+      timerInterval = setInterval(() => {
+        elapsedSec = (performance.now() - startTime) / 1000;
+        document.getElementById("sortTimer").textContent = elapsedSec.toFixed(1);
+      }, 100);
+
+      renderSortQuestion();
+    }
+
+    function renderSortQuestion() {
+      const q = sortState.questions[sortState.index];
+      document.getElementById("sortProgress").textContent = `第${sortState.index + 1}問 / 全${sortState.questions.length}問`;
+      document.getElementById("sortMainText").textContent = q.text;
+      document.getElementById("sortSubBadge").textContent = `慢性腎不全での変化（${q.sub}）`;
+      document.getElementById("sortQuestionCard").classList.remove("flash-ok", "flash-ng");
+      const fb = document.getElementById("sortFeedback");
+      fb.className = "collect-feedback"; fb.textContent = "";
+    }
+
+    function answerSort(choice) {
+      if (sortState.isLocked) return;
+      sortState.isLocked = true;
+      const q = sortState.questions[sortState.index];
+      const card = document.getElementById("sortQuestionCard");
+      const fb = document.getElementById("sortFeedback");
+
+      if (q.type === choice) {
+        playSound("ok");
+        sortState.combo++;
+        sortState.maxCombo = Math.max(sortState.maxCombo, sortState.combo);
+        document.getElementById("sortCombo").textContent = String(sortState.combo);
+        card.classList.add("flash-ok");
+        fb.className = "collect-feedback show-ok";
+        fb.textContent = `⭕ 正解！【${q.type}】${q.exp}`;
+        sortState.nextTimer = setTimeout(advanceSort, 650);
+      } else {
+        playSound("ng");
+        sortState.missCount++; sortState.combo = 0;
+        document.getElementById("sortCombo").textContent = "0";
+        card.classList.add("flash-ng");
+        fb.className = "collect-feedback show-ng";
+        fb.textContent = `❌ 不正解！正解は【${q.type}】${q.exp}`;
+        sortState.nextTimer = setTimeout(advanceSort, 1500);
+      }
+    }
+
+    function advanceSort() {
+      sortState.nextTimer = null;
+      sortState.index++;
+      if (sortState.index >= sortState.questions.length) {
+        stopTimer();
+        elapsedSec = (performance.now() - startTime) / 1000;
+        playSound("clear");
+        const isNewRecord = updateBestTime(`sort_${sortState.course}`, elapsedSec);
+        renderResultScreen({
+          timeSec: elapsedSec, misses: sortState.missCount, isNewRecord,
+          thirdLabel: "最大連続", thirdValue: `${sortState.maxCombo}回`,
+          missedList: [], topicPool: ITEMS
+        });
+      } else {
+        sortState.isLocked = false;
+        renderSortQuestion();
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 8. モード4：国試過去問（図版なし厳選）
+     * =========================================================================
+     */
+    function startQuizGame() {
+      playSound("tap");
+      const qProg = getJSON(STORAGE_QUIZ_KEY, { solved: [], wrong: [] });
+      let pool = QUIZ_DATA;
+      if (selectedQuizFilter === "wrong") pool = QUIZ_DATA.filter(q => qProg.wrong.includes(q.id));
+      else if (selectedQuizFilter !== "all") pool = QUIZ_DATA.filter(q => String(q.difficulty) === selectedQuizFilter);
+
+      if (pool.length === 0) {
+        alert("該当する問題がありません（すべて正解済みです！）。");
+        return;
+      }
+
+      quizState = { pool, idx: 0, selected: new Set(), answered: false };
+      showScreen("quizPlayScreen");
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const q = quizState.pool[quizState.idx];
+      quizState.selected = new Set();
+      quizState.answered = false;
+
+      const stars = q.difficulty === 1 ? "★☆☆" : q.difficulty === 2 ? "★★☆" : "★★★";
+      document.getElementById("qNumber").textContent = `問題 ${quizState.idx + 1} / ${quizState.pool.length}（${q.year}）`;
+      document.getElementById("qBadge").textContent = `${stars}${q.multiSelect ? "・2つ選べ" : ""}`;
+      document.getElementById("qText").textContent = q.question;
+
+      const wrap = document.getElementById("qChoices");
+      wrap.innerHTML = "";
+      q.choices.forEach((ch, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "quiz-choice-btn";
+        btn.textContent = ch;
+        btn.onclick = () => {
+          if (quizState.answered) return;
+          playSound("tap");
+          if (q.multiSelect) {
+            if (quizState.selected.has(idx)) { quizState.selected.delete(idx); btn.classList.remove("selected"); }
+            else if (quizState.selected.size < 2) { quizState.selected.add(idx); btn.classList.add("selected"); }
+          } else {
+            quizState.selected.clear();
+            wrap.querySelectorAll(".quiz-choice-btn").forEach(b => b.classList.remove("selected"));
+            quizState.selected.add(idx);
+            btn.classList.add("selected");
+          }
+        };
+        wrap.appendChild(btn);
+      });
+
+      document.getElementById("qSubmitBtn").style.display = "block";
+      document.getElementById("qNextBtn").style.display = "none";
+      const exp = document.getElementById("qExp");
+      exp.className = "quiz-exp"; exp.innerHTML = "";
+    }
+
+    document.getElementById("qSubmitBtn").onclick = () => {
+      const q = quizState.pool[quizState.idx];
+      const req = q.multiSelect ? 2 : 1;
+      if (quizState.selected.size !== req) {
+        alert(q.multiSelect ? "選択肢を2つ選んでください。" : "選択肢を1つ選んでください。");
+        return;
+      }
+      quizState.answered = true;
+      const selArr = Array.from(quizState.selected).sort((a, b) => a - b);
+      const isOk = JSON.stringify(selArr) === JSON.stringify(q.answers);
+
+      playSound(isOk ? "ok" : "ng");
+      document.querySelectorAll("#qChoices .quiz-choice-btn").forEach((btn, idx) => {
+        btn.classList.remove("selected");
+        if (q.answers.includes(idx)) btn.classList.add("correct");
+        else if (quizState.selected.has(idx)) btn.classList.add("wrong");
+      });
+
+      const qProg = getJSON(STORAGE_QUIZ_KEY, { solved: [], wrong: [] });
+      if (isOk) {
+        if (!qProg.solved.includes(q.id)) qProg.solved.push(q.id);
+        qProg.wrong = qProg.wrong.filter(id => id !== q.id);
+      } else {
+        if (!qProg.wrong.includes(q.id)) qProg.wrong.push(q.id);
+      }
+      setJSON(STORAGE_QUIZ_KEY, qProg);
+
+      const exp = document.getElementById("qExp");
+      exp.className = "quiz-exp " + (isOk ? "show-ok" : "show-ng");
+      exp.innerHTML = `<strong>${isOk ? "⭕ 正解！" : "❌ 不正解"}</strong><br>${q.explanation}`;
+
+      document.getElementById("qSubmitBtn").style.display = "none";
+      const nextBtn = document.getElementById("qNextBtn");
+      nextBtn.style.display = "block";
+      nextBtn.textContent = (quizState.idx + 1 < quizState.pool.length) ? "次の問題へ ▶" : "演習を終了してタイトルへ";
+      nextBtn.onclick = () => {
+        playSound("tap");
+        if (quizState.idx + 1 < quizState.pool.length) { quizState.idx++; renderQuizQuestion(); }
+        else { renderStartScreen(); showScreen("startScreen"); }
+      };
+    };
+
+    /**
+     * =========================================================================
+     * 9. 共通リザルト画面
+     * =========================================================================
+     */
+    function renderResultScreen({ timeSec, misses, isNewRecord, thirdLabel, thirdValue, missedList, topicPool }) {
+      let rank = "B", subText = "粘り強くクリアできました！ミスを見直してリベンジしよう！";
+      if (misses === 0) { rank = "S"; subText = "パーフェクト！腎・泌尿器疾患の理解がバッチリ定着しています！"; }
+      else if (misses <= 2) { rank = "A"; subText = "素晴らしい！あと少しでパーフェクトクリアです！"; }
+
+      document.getElementById("newRecordBadge").style.display = isNewRecord ? "inline-block" : "none";
+      const rankEl = document.getElementById("rankBadge");
+      rankEl.textContent = rank; rankEl.className = `rank-badge ${rank}`;
+      document.getElementById("resultSub").textContent = subText;
+      document.getElementById("finalTime").textContent = `${timeSec.toFixed(1)}秒`;
+      document.getElementById("finalMiss").textContent = `${misses}回`;
+      document.getElementById("finalThirdLabel").textContent = thirdLabel;
+      document.getElementById("finalThirdValue").textContent = thirdValue;
+
+      const topic = topicPool[Math.floor(Math.random() * topicPool.length)];
+      document.getElementById("topicTarget").textContent = `お題：${topic.name}`;
+      const topicAns = document.getElementById("topicAnswer");
+      topicAns.classList.remove("open");
+      topicAns.innerHTML = `
+        <div><strong>基本定義：</strong>${topic.basic}</div>
+        <div><strong>検査・病態：</strong>${topic.exam}</div>
+        <div style="margin-top:4px; color:var(--primary);"><strong>💡 国試・OT臨床ポイント：</strong>${topic.clinical}</div>
+      `;
+
+      const missSec = document.getElementById("missSection");
+      if (missedList.length > 0) {
+        missSec.style.display = "block";
+        document.getElementById("missList").innerHTML = missedList.map(x => `
+          <div class="miss-item">
+            <div class="miss-name">${x.name}</div>
+            <div><strong>特徴：</strong>${x.basic}</div>
+            <div><strong>所見：</strong>${x.exam}</div>
+            <div style="color:var(--muted); margin-top:2px;">💡 ${x.clinical}</div>
+          </div>
+        `).join("");
+      } else {
+        missSec.style.display = "none";
+      }
+
+      showScreen("resultScreen");
+    }
+
+    /**
+     * =========================================================================
+     * 10. イベント登録・初期化
+     * =========================================================================
+     */
+    document.getElementById("soundToggle").onclick = (e) => {
+      soundOn = !soundOn;
+      e.target.textContent = soundOn ? "🔊 音 ON" : "🔇 音 OFF";
+      if (soundOn) playSound("tap");
+    };
+
+    document.getElementById("tabMatchBtn").onclick = () => { playSound("tap"); activeGameTab = "match"; renderStartScreen(); };
+    document.getElementById("tabCollectBtn").onclick = () => { playSound("tap"); activeGameTab = "collect"; renderStartScreen(); };
+    document.getElementById("tabSortBtn").onclick = () => { playSound("tap"); activeGameTab = "sort"; renderStartScreen(); };
+    document.getElementById("tabQuizBtn").onclick = () => { playSound("tap"); activeGameTab = "quiz"; renderStartScreen(); };
+
+    document.querySelectorAll(".mode-btn").forEach(btn => {
+      btn.onclick = () => {
+        playSound("tap");
+        document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        selectedMode = btn.dataset.mode;
+        renderStartScreen();
+      };
+    });
+
+    document.querySelectorAll(".sort-course-btn").forEach(btn => {
+      btn.onclick = () => {
+        playSound("tap");
+        document.querySelectorAll(".sort-course-btn").forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        selectedSortCourse = btn.dataset.course;
+        renderStartScreen();
+      };
+    });
+
+    document.querySelectorAll("#quizFilterChips .filter-chip").forEach(chip => {
+      chip.onclick = () => {
+        playSound("tap");
+        document.querySelectorAll("#quizFilterChips .filter-chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        selectedQuizFilter = chip.dataset.filter;
+      };
+    });
+
+    document.getElementById("startMatchBtn").onclick = () => startMatchGame(false);
+    document.getElementById("weakBtn").onclick = () => startMatchGame(true);
+    document.getElementById("startCollectBtn").onclick = () => startCollectGame();
+    document.getElementById("startSortBtn").onclick = () => startSortGame();
+    document.getElementById("startQuizBtn").onclick = () => startQuizGame();
+
+    document.getElementById("sortUpBtn").onclick = () => answerSort("上昇");
+    document.getElementById("sortDownBtn").onclick = () => answerSort("低下");
+
+    ["quitMatchBtn", "quitCollectBtn", "quitSortBtn", "quitQuizBtn", "backHomeBtn"].forEach(id => {
+      document.getElementById(id).onclick = () => {
+        stopTimer(); playSound("tap"); renderStartScreen(); showScreen("startScreen");
+      };
+    });
+
+    document.getElementById("toggleTopicAnswer").onclick = () => {
+      playSound("tap");
+      document.getElementById("topicAnswer").classList.toggle("open");
+    };
+
+    document.getElementById("retryBtn").onclick = () => {
+      if (lastPlayedType === "collect") startCollectGame();
+      else if (lastPlayedType === "sort") startSortGame();
+      else if (lastPlayedType === "weak") {
+        if (getWeakIds().length === 0) { renderStartScreen(); showScreen("startScreen"); }
+        else startMatchGame(true);
+      } else startMatchGame(false);
+    };
+
+    renderStartScreen();
+  </script>
+</body>
+</html>
