@@ -1,0 +1,2167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>12. 呼吸機能障害｜臨床医学マスター</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #eff6ff;
+      --primary-border: #bfdbfe;
+      --success: #16a34a;
+      --success-light: #dcfce7;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --warning: #d97706;
+      --warning-light: #fef3c7;
+      --obs: #d97706;
+      --obs-light: #fffbeb;
+      --obs-border: #fcd34d;
+      --res: #0284c7;
+      --res-light: #f0f9ff;
+      --res-border: #7dd3fc;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: 12px 14px 28px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* トップナビ（ポータル・基礎アプリ連携） */
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-decoration: none;
+      padding: 6px 11px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+    }
+
+    .nav-pill.base-link {
+      background: var(--warning-light);
+      border-color: #fcd34d;
+      color: #92400e;
+    }
+
+    /* ヘッダー */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .header-title-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin: 0;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+
+    .header-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .sound-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 7px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .sound-btn:active {
+      background: #e2e8f0;
+    }
+
+    /* 画面切り替え */
+    .screen {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    /* 共通カード・ボタン */
+    .section-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+
+    .section-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin: 0 0 10px 0;
+    }
+
+    .primary-btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 15px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      width: 100%;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.28);
+      transition: transform 0.1s, background-color 0.15s;
+    }
+
+    .primary-btn:active {
+      transform: scale(0.98);
+      background: var(--primary-dark);
+    }
+
+    .weak-btn {
+      background: var(--warning-light);
+      color: var(--warning);
+      border: 2px solid var(--warning);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .secondary-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .secondary-btn:active {
+      background: #f1f5f9;
+    }
+
+    /* スタート画面：スマホ最適化 2×2 モードタブ */
+    .game-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      background: #e2e8f0;
+      padding: 5px;
+      border-radius: 14px;
+    }
+
+    .game-tab-btn {
+      background: transparent;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 6px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.18s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      text-align: center;
+    }
+
+    .game-tab-btn.active {
+      background: var(--card);
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .game-tab-sub {
+      font-size: 0.68rem;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tab-panel.active {
+      display: flex;
+    }
+
+    /* 単元・モード選択ボタン */
+    .unit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .select-btn {
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 8px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+
+    .select-btn.selected {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .select-btn .sub {
+      display: block;
+      font-size: 0.69rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .mode-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mode-btn {
+      text-align: left;
+      padding: 12px 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .best-record {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* ルール・鉄則ボックス */
+    .collect-intro-box {
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 0.83rem;
+      color: #1e3a8a;
+      line-height: 1.6;
+    }
+
+    .collect-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .chip-pill {
+      background: #ffffff;
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    .rule-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .rule-card {
+      border-radius: 11px;
+      padding: 11px 12px;
+      font-size: 0.8rem;
+      line-height: 1.55;
+    }
+
+    .rule-card.obs {
+      background: var(--obs-light);
+      border: 1.5px solid var(--obs-border);
+      color: #92400e;
+    }
+
+    .rule-card.res {
+      background: var(--res-light);
+      border: 1.5px solid var(--res-border);
+      color: #075985;
+    }
+
+    .rule-head {
+      font-size: 0.86rem;
+      font-weight: 900;
+      margin-bottom: 3px;
+    }
+
+    /* 共通ステータスバー */
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card);
+      padding: 10px 13px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      border: 1px solid #e2e8f0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .combo-badge { color: var(--warning); }
+    .miss-badge { color: var(--danger); }
+
+    /* ==========================================
+       モード1：スピード・マッチング画面
+       ========================================== */
+    .board {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 9px;
+      flex: 1;
+      align-content: start;
+    }
+
+    .column {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .col-header {
+      font-size: 0.73rem;
+      text-align: center;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.1s, background-color 0.15s, border-color 0.15s, opacity 0.25s;
+      user-select: none;
+      word-break: break-word;
+      line-height: 1.3;
+    }
+
+    .card.answer-card {
+      font-size: 0.75rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .card.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+      transform: scale(1.02);
+    }
+
+    .card.correct {
+      border-color: var(--success);
+      background: var(--success-light);
+      color: var(--success);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .card.wrong {
+      border-color: var(--danger);
+      background: var(--danger-light);
+      color: var(--danger);
+      animation: shake 0.35s;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    .hint-toast {
+      min-height: 58px;
+      background: var(--danger-light);
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.79rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      opacity: 0;
+      transition: opacity 0.2s;
+      line-height: 1.4;
+    }
+
+    .hint-toast.show { opacity: 1; }
+
+    /* ==========================================
+       モード2：3つ集めチャレンジ画面
+       ========================================== */
+    .organ-banner {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 15px 14px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
+    }
+
+    .organ-target-prompt {
+      font-size: 0.96rem;
+      font-weight: 900;
+      line-height: 1.45;
+      margin: 2px 0 8px 0;
+    }
+
+    .organ-target-name {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 3px 11px;
+      border-radius: 8px;
+      font-size: 1.12rem;
+      margin-bottom: 4px;
+    }
+
+    .select-counter-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 3px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .collect-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      flex: 1;
+      align-content: start;
+    }
+
+    .collect-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 10px;
+      min-height: 86px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+      user-select: none;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .collect-card:active { transform: scale(0.97); }
+    .collect-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+    }
+    .collect-card.correct {
+      border-color: var(--success);
+      background: var(--success-light);
+      color: var(--success);
+    }
+    .collect-card.wrong {
+      border-color: var(--danger);
+      background: var(--danger-light);
+      color: var(--danger);
+      animation: shake 0.38s;
+    }
+
+    .collect-feedback {
+      min-height: 66px;
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      line-height: 1.45;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .collect-feedback.show-ok {
+      opacity: 1;
+      background: var(--success-light);
+      border: 1px solid #86efac;
+      color: #166534;
+    }
+
+    .collect-feedback.show-ng {
+      opacity: 1;
+      background: var(--danger-light);
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+    }
+
+    /* ==========================================
+       モード3：閉塞性 vs 拘束性 高速2択仕分け
+       ========================================== */
+    .sort-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .sort-question-card {
+      background: var(--card);
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 26px 16px;
+      min-height: 160px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    .sort-question-card.flash-ok { background: var(--success-light); border-color: var(--success); }
+    .sort-question-card.flash-ng { background: var(--danger-light); border-color: var(--danger); animation: shake 0.36s; }
+
+    .sort-main-text {
+      font-size: 1.22rem;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .sort-sub-badge {
+      display: inline-block;
+      background: #f1f5f9;
+      color: var(--muted);
+      border: 1px solid #e2e8f0;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+
+    .sort-choice-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .sort-choice-btn {
+      border-radius: 14px;
+      padding: 16px 10px;
+      min-height: 96px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .sort-choice-btn:active { transform: scale(0.97); }
+    .sort-choice-btn.btn-obs {
+      background: var(--obs-light);
+      border: 2.5px solid var(--obs);
+      color: #92400e;
+    }
+    .sort-choice-btn.btn-res {
+      background: var(--res-light);
+      border: 2.5px solid var(--res);
+      color: #075985;
+    }
+
+    .sort-choice-main { font-size: 1.02rem; font-weight: 900; }
+    .sort-choice-sub { font-size: 0.72rem; font-weight: 700; opacity: 0.9; }
+
+    /* ==========================================
+       モード4：国試過去問（図版なし厳選）
+       ========================================== */
+    .filter-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-chip {
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      border-radius: 20px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .q-badge {
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 2px 9px;
+      border-radius: 20px;
+      font-weight: 800;
+    }
+
+    .q-text {
+      font-size: 0.92rem;
+      font-weight: 800;
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+
+    .quiz-choices {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .quiz-choice-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 13px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      line-height: 1.4;
+    }
+
+    .quiz-choice-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .quiz-choice-btn.correct {
+      border-color: var(--success);
+      background: var(--success-light);
+      color: #166534;
+    }
+
+    .quiz-choice-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-light);
+      color: #991b1b;
+    }
+
+    .quiz-exp {
+      display: none;
+      border-radius: 12px;
+      padding: 12px 13px;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      margin-top: 10px;
+    }
+
+    .quiz-exp.show-ok {
+      display: block;
+      background: var(--success-light);
+      border: 1px solid #86efac;
+      color: #166534;
+    }
+
+    .quiz-exp.show-ng {
+      display: block;
+      background: var(--danger-light);
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+    }
+
+    /* ==========================================
+       共通リザルト画面
+       ========================================== */
+    .result-hero {
+      text-align: center;
+      padding: 18px 14px;
+      background: var(--card);
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .new-record-badge {
+      display: inline-block;
+      background: var(--warning-light);
+      color: var(--warning);
+      border: 1px solid #fcd34d;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 11px;
+      border-radius: 20px;
+      margin-bottom: 6px;
+    }
+
+    .rank-badge {
+      display: inline-block;
+      font-size: 3rem;
+      font-weight: 900;
+      line-height: 1.05;
+      margin: 4px 0;
+    }
+
+    .rank-badge.S { color: #d97706; }
+    .rank-badge.A { color: #2563eb; }
+    .rank-badge.B { color: #16a34a; }
+
+    .stats-row {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #f1f5f9;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .stats-row strong {
+      display: block;
+      font-size: 1rem;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .topic-box {
+      background: var(--primary-light);
+      border: 2px dashed var(--primary);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .topic-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .topic-target {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .toggle-answer-btn {
+      background: #ffffff;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .topic-answer {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--primary-border);
+      font-size: 0.82rem;
+      line-height: 1.55;
+    }
+
+    .topic-answer.open { display: block; }
+
+    .miss-item {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 10px 0;
+      font-size: 0.82rem;
+    }
+
+    .miss-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .miss-name { font-weight: 800; font-size: 0.92rem; color: var(--danger); margin-bottom: 3px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- ポータル＆基礎アプリ連携バー -->
+    <div class="top-nav">
+      <a class="nav-pill" href="index.html">◀ ポータルへ</a>
+      <a class="nav-pill base-link" href="https://maohsince1966-source.github.io/respiratory_master/" target="_blank" rel="noopener">🫁 基礎：呼吸器マスター</a>
+    </div>
+
+    <!-- 共通ヘッダー -->
+    <header>
+      <div class="header-title-wrap">
+        <h1>12. 呼吸機能障害マスター</h1>
+        <span class="header-sub">OT 2〜4年次 臨床医学（内部障害）</span>
+      </div>
+      <button id="soundToggle" class="sound-btn" type="button">🔊 音 ON</button>
+    </header>
+
+    <!-- ==========================================
+         1. スタート画面
+         ========================================== -->
+    <section id="startScreen" class="screen active">
+      <!-- スマホ向け 2×2 モード切替タブ -->
+      <div class="game-tabs">
+        <button id="tabMatchBtn" class="game-tab-btn active" type="button">
+          <span>⚡ マッチング</span>
+          <span class="game-tab-sub">2枚ペア作り</span>
+        </button>
+        <button id="tabCollectBtn" class="game-tab-btn" type="button">
+          <span>🎯 3つ集め</span>
+          <span class="game-tab-sub">ミス即リトライ</span>
+        </button>
+        <button id="tabSortBtn" class="game-tab-btn" type="button">
+          <span>🌬️ 閉塞・拘束</span>
+          <span class="game-tab-sub">高速2択仕分け</span>
+        </button>
+        <button id="tabQuizBtn" class="game-tab-btn" type="button">
+          <span>📝 国試過去問</span>
+          <span class="game-tab-sub">図版なし厳選</span>
+        </button>
+      </div>
+
+      <!-- パネル1：スピード・マッチング -->
+      <div id="panelMatch" class="tab-panel active">
+        <div class="section-card">
+          <p class="section-title">1. 単元を選ぶ（全16項目）</p>
+          <div id="unitGrid" class="unit-grid"></div>
+        </div>
+
+        <div class="section-card">
+          <p class="section-title">2. 難易度を選ぶ</p>
+          <div class="mode-list">
+            <button class="select-btn mode-btn selected" type="button" data-mode="basic">
+              <span><strong>初級</strong>：用語 ↔ 基本定義・特徴</span>
+              <span class="sub">2年・基礎確認</span>
+            </button>
+            <button class="select-btn mode-btn" type="button" data-mode="exam">
+              <span><strong>中級</strong>：用語 ↔ 検査所見・病態</span>
+              <span class="sub">3年・臨床接続</span>
+            </button>
+            <button class="select-btn mode-btn" type="button" data-mode="clinical">
+              <span><strong>上級</strong>：用語 ↔ 国試・OT臨床ポイント</span>
+              <span class="sub">4年・国試対策</span>
+            </button>
+          </div>
+        </div>
+
+        <button id="startMatchBtn" class="primary-btn" type="button">スタート！</button>
+        <button id="weakBtn" class="weak-btn" type="button" style="display:none;">
+          🔥 弱点だけ復習（<span id="weakCount">0</span>項目）
+        </button>
+        <div id="matchBestRecord" class="best-record"></div>
+      </div>
+
+      <!-- パネル2：3つ集めチャレンジ -->
+      <div id="panelCollect" class="tab-panel">
+        <div class="section-card">
+          <p class="section-title">🎯 ルール説明</p>
+          <div class="collect-intro-box">
+            お題に当てはまる選択肢を、6枚のカードの中から<strong>3つ</strong>タップします。<br>
+            3枚目をタップした瞬間に自動判定！<strong>1回でも間違えると第1問からやり直し</strong>になる実力試しチャレンジです。
+            <div class="collect-chips">
+              <span class="chip-pill">閉塞性換気障害</span>
+              <span class="chip-pill">拘束性換気障害</span>
+              <span class="chip-pill">Ⅱ型呼吸不全</span>
+              <span class="chip-pill">湿性ラ音</span>
+              <span class="chip-pill">COPDのADL指導</span>
+            </div>
+          </div>
+        </div>
+
+        <button id="startCollectBtn" class="primary-btn" type="button">3つ集めチャレンジ開始！（全5問）</button>
+        <div id="collectBestRecord" class="best-record"></div>
+      </div>
+
+      <!-- パネル3：閉塞性 vs 拘束性 仕分け -->
+      <div id="panelSort" class="tab-panel">
+        <div class="section-card">
+          <p class="section-title">📖 国試の鉄則：閉塞性 vs 拘束性</p>
+          <div class="rule-stack">
+            <div class="rule-card obs">
+              <div class="rule-head">🌬️ 閉塞性換気障害（吐きにくい）</div>
+              <strong>1秒率（FEV<sub>1.0</sub>%）70%未満</strong>。気道狭窄・肺胞破壊が主体（COPD・気管支喘息・DPB）。静肺コンプライアンス↑・残気量↑。
+            </div>
+            <div class="rule-card res">
+              <div class="rule-head">🧱 拘束性換気障害（膨らみにくい）</div>
+              <strong>%肺活量（%VC）80%未満</strong>。肺の硬化や胸郭・呼吸筋障害が主体（肺線維症・間質性肺炎・じん肺・筋ジス）。肺コンプライアンス↓。
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <p class="section-title">コースを選ぶ</p>
+          <div class="unit-grid">
+            <button class="select-btn sort-course-btn selected" type="button" data-course="10">
+              サクッと10問<span class="sub">ランダム出題</span>
+            </button>
+            <button class="select-btn sort-course-btn" type="button" data-course="16">
+              全16問コンプリート<span class="sub">疾患＋所見を網羅</span>
+            </button>
+          </div>
+        </div>
+
+        <button id="startSortBtn" class="primary-btn" type="button">高速2択仕分けスタート！</button>
+        <div id="sortBestRecord" class="best-record"></div>
+      </div>
+
+      <!-- パネル4：国試過去問（図版なし厳選） -->
+      <div id="panelQuiz" class="tab-panel">
+        <div class="section-card">
+          <p class="section-title">出題フィルタ（図版問題除外済み）</p>
+          <div class="filter-chips" id="quizFilterChips">
+            <button class="filter-chip active" type="button" data-filter="all">すべて（9問）</button>
+            <button class="filter-chip" type="button" data-filter="1">★☆☆ 基礎</button>
+            <button class="filter-chip" type="button" data-filter="2">★★☆ 標準</button>
+            <button class="filter-chip" type="button" data-filter="wrong">ミスした問題</button>
+          </div>
+        </div>
+        <button id="startQuizBtn" class="primary-btn" type="button">国試過去問を解く！</button>
+        <div id="quizProgressInfo" class="best-record"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         2. モード1 プレイ画面（スピード・マッチング）
+         ========================================== -->
+    <section id="matchPlayScreen" class="screen">
+      <div class="status-bar">
+        <span>⏱ <span id="matchTimer">0.0</span>秒</span>
+        <span>残り <span id="matchRemaining">0</span>ペア</span>
+        <span class="combo-badge">🔥 <span id="matchCombo">0</span>連続</span>
+      </div>
+
+      <div class="board">
+        <div class="column">
+          <div class="col-header">疾患・用語</div>
+          <div id="leftCol" class="column"></div>
+        </div>
+        <div class="column">
+          <div id="rightColHeader" class="col-header">基本定義・特徴</div>
+          <div id="rightCol" class="column"></div>
+        </div>
+      </div>
+
+      <div id="hintToast" class="hint-toast"></div>
+      <button id="quitMatchBtn" class="secondary-btn" type="button">タイトルに戻る</button>
+    </section>
+
+    <!-- ==========================================
+         3. モード2 プレイ画面（3つ集めチャレンジ）
+         ========================================== -->
+    <section id="collectPlayScreen" class="screen">
+      <div class="status-bar">
+        <span>⏱ <span id="collectTimer">0.0</span>秒</span>
+        <span id="collectProgress">第1問 / 全5問</span>
+        <span class="miss-badge">ミス <span id="collectMiss">0</span>回</span>
+      </div>
+
+      <div class="organ-banner">
+        <div class="organ-target-prompt">
+          <span id="collectTargetTitle" class="organ-target-name">お題</span><br>
+          に当てはまるものを3つ選ぼう！
+        </div>
+        <span id="collectSelectCount" class="select-counter-pill">選択中: 0 / 3</span>
+      </div>
+
+      <div id="collectGrid" class="collect-grid"></div>
+      <div id="collectFeedback" class="collect-feedback"></div>
+      <button id="quitCollectBtn" class="secondary-btn" type="button">タイトルに戻る</button>
+    </section>
+
+    <!-- ==========================================
+         4. モード3 プレイ画面（閉塞性・拘束性 2択仕分け）
+         ========================================== -->
+    <section id="sortPlayScreen" class="screen">
+      <div class="status-bar">
+        <span>⏱ <span id="sortTimer">0.0</span>秒</span>
+        <span id="sortProgress">第1問 / 全10問</span>
+        <span class="combo-badge">🔥 <span id="sortCombo">0</span>連続</span>
+      </div>
+
+      <div class="sort-stage">
+        <div id="sortQuestionCard" class="sort-question-card">
+          <div id="sortMainText" class="sort-main-text">項目名</div>
+          <span id="sortSubBadge" class="sort-sub-badge">カテゴリ</span>
+        </div>
+
+        <div class="sort-choice-row">
+          <button id="sortObsBtn" class="sort-choice-btn btn-obs" type="button">
+            <span class="sort-choice-main">🌬️ 閉塞性</span>
+            <span class="sort-choice-sub">1秒率 70%未満</span>
+          </button>
+          <button id="sortResBtn" class="sort-choice-btn btn-res" type="button">
+            <span class="sort-choice-main">🧱 拘束性</span>
+            <span class="sort-choice-sub">%肺活量 80%未満</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="sortFeedback" class="collect-feedback"></div>
+      <button id="quitSortBtn" class="secondary-btn" type="button">タイトルに戻る</button>
+    </section>
+
+    <!-- ==========================================
+         5. モード4 プレイ画面（国試過去問）
+         ========================================== -->
+    <section id="quizPlayScreen" class="screen">
+      <div class="section-card">
+        <div class="q-meta">
+          <span id="qNumber">問題 1 / 9</span>
+          <span id="qBadge" class="q-badge">★☆☆</span>
+        </div>
+        <div id="qText" class="q-text"></div>
+        <div id="qChoices" class="quiz-choices"></div>
+        <button id="qSubmitBtn" class="primary-btn" type="button">解答する</button>
+        <div id="qExp" class="quiz-exp"></div>
+        <button id="qNextBtn" class="primary-btn" type="button" style="display:none; margin-top:10px;">次の問題へ ▶</button>
+      </div>
+      <button id="quitQuizBtn" class="secondary-btn" type="button">タイトルに戻る</button>
+    </section>
+
+    <!-- ==========================================
+         6. 共通リザルト画面
+         ========================================== -->
+    <section id="resultScreen" class="screen">
+      <div class="result-hero">
+        <div id="newRecordBadge" class="new-record-badge" style="display:none;">🎉 ベストタイム更新！</div>
+        <div style="font-size:0.82rem; font-weight:700; color:var(--muted);">クリアランク</div>
+        <div id="rankBadge" class="rank-badge S">S</div>
+        <div id="resultSub" style="font-size:0.85rem; font-weight:800;"></div>
+        <div class="stats-row">
+          <div>クリアタイム<strong id="finalTime">0.0秒</strong></div>
+          <div>ミス回数<strong id="finalMiss">0回</strong></div>
+          <div><span id="finalThirdLabel">最大連続</span><strong id="finalThirdValue">0回</strong></div>
+        </div>
+      </div>
+
+      <div class="topic-box">
+        <div class="topic-label">👥 グループ学習「ひとこと解説お題」</div>
+        <div id="topicTarget" class="topic-target"></div>
+        <div style="font-size:0.81rem;">この疾患・用語の<strong>病態・検査所見・OTの臨床ポイント（リスク管理／ADL指導）</strong>を、1分で説明してみよう！</div>
+        <button id="toggleTopicAnswer" class="toggle-answer-btn" type="button">解答・ヒントを見る</button>
+        <div id="topicAnswer" class="topic-answer"></div>
+      </div>
+
+      <div id="missSection" class="section-card" style="display:none;">
+        <p class="section-title">今回ミスした項目一覧</p>
+        <div id="missList"></div>
+      </div>
+
+      <button id="retryBtn" class="primary-btn" type="button">もう一度チャレンジ</button>
+      <button id="backHomeBtn" class="secondary-btn" type="button">タイトルに戻る</button>
+    </section>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. データ定義エリア（他分野へ横展開する際はここを差し替え）
+     * =========================================================================
+     */
+    const STORAGE_WEAK_KEY = "ot_clin12_resp_weak_v1";
+    const STORAGE_BEST_KEY = "ot_clin12_resp_best_v1";
+    const STORAGE_QUIZ_KEY = "ot_clin12_resp_quiz_v1";
+
+    // モード1：マッチング用マスターデータ（全16項目）
+    const ITEMS = [
+      // 単元1：疾患・病態（6項目）
+      {
+        id: "r01", unit: "疾患・病態", name: "慢性肺気腫（COPD）",
+        basic: "肺胞壁の破壊・気腔拡大、喫煙が最大因",
+        exam: "1秒率低下、静肺コンプライアンス↑、滴状心・横隔膜低位",
+        clinical: "両肺に発症。口すぼめ呼吸・下肢トレ・高カロリー栄養指導"
+      },
+      {
+        id: "r02", unit: "疾患・病態", name: "気管支喘息",
+        basic: "可逆的な気道狭窄と発作性の喘鳴・呼吸困難",
+        exam: "発作時に1秒率低下、呼気時に笛声音（乾性ラ音）",
+        clinical: "長期管理の第一選択は吸入ステロイド。β遮断薬は禁忌"
+      },
+      {
+        id: "r03", unit: "疾患・病態", name: "特発性肺線維症",
+        basic: "肺間質の線維化で肺が硬化、予後不良",
+        exam: "拘束性換気障害（%VC↓）、吸気終末に捻髪音",
+        clinical: "乾性咳嗽・労作時呼吸困難。感染等を契機に急性増悪"
+      },
+      {
+        id: "r04", unit: "疾患・病態", name: "気管支拡張症",
+        basic: "気管支の非可逆的拡張と分泌物貯留",
+        exam: "慢性の湿性咳嗽、膿性痰、血痰・喀血",
+        clinical: "気道クリアランス（体位排痰法など）と感染予防が重要"
+      },
+      {
+        id: "r05", unit: "疾患・病態", name: "過換気症候群",
+        basic: "心理的ストレス等で過呼吸・手足や口のしびれ",
+        exam: "PaCO2低下による呼吸性アルカローシス",
+        clinical: "動悸・めまい・死の恐怖を伴う。ゆっくり吐く呼吸へ誘導"
+      },
+      {
+        id: "r06", unit: "疾患・病態", name: "CO2ナルコーシス",
+        basic: "PaCO2の急激な上昇による意識障害",
+        exam: "高CO2血症による脳脊髄液pH低下（呼吸性アシドーシス）",
+        clinical: "Ⅱ型呼吸不全への高濃度酸素投与で誘発されるため注意"
+      },
+
+      // 単元2：異常呼吸・呼吸音（5項目）
+      {
+        id: "r07", unit: "異常呼吸・呼吸音", name: "Cheyne-Stokes呼吸",
+        basic: "無呼吸→過呼吸→減呼吸→無呼吸を周期反復",
+        exam: "脳卒中などの中枢神経障害やうっ血性心不全で出現",
+        clinical: "15〜40秒の無呼吸サイクル。重篤な脳・心疾患のサイン"
+      },
+      {
+        id: "r08", unit: "異常呼吸・呼吸音", name: "Kussmaul大呼吸",
+        basic: "ゆっくりとした深く規則的な呼吸",
+        exam: "糖尿病性ケトアシドーシス・尿毒症（代謝性アシドーシス）",
+        clinical: "体内の酸（CO2）を呼気から排出するための代償性呼吸"
+      },
+      {
+        id: "r09", unit: "異常呼吸・呼吸音", name: "Biot呼吸",
+        basic: "不規則な無呼吸と速く深い呼吸が突然交互に出現",
+        exam: "髄膜炎や橋・延髄の呼吸中枢障害で出現",
+        clinical: "Cheyne-Stokes呼吸と違い増減の周期性がないのが特徴"
+      },
+      {
+        id: "r10", unit: "異常呼吸・呼吸音", name: "起坐呼吸",
+        basic: "臥位で呼吸困難が悪化し座位で軽減する呼吸",
+        exam: "臥床による静脈還流量増加→肺うっ血の悪化",
+        clinical: "左心不全・気管支喘息発作でみられる。ギャッチアップで軽減"
+      },
+      {
+        id: "r11", unit: "異常呼吸・呼吸音", name: "捻髪音（細かい断続性）",
+        basic: "髪の毛をこするような高調のパリパリ音",
+        exam: "吸気終末時に聴取。間質性肺炎・肺線維症に特徴的",
+        clinical: "水泡音（肺炎・肺水腫）や笛声音（喘息）と鑑別する"
+      },
+
+      // 単元3：呼吸不全・ADL指導（5項目）
+      {
+        id: "r12", unit: "呼吸不全・ADL", name: "Ⅰ型呼吸不全",
+        basic: "PaO2 60Torr未満 かつ PaCO2 45Torr以下",
+        exam: "肺不全（ガス交換障害）。AaDO2が開大する",
+        clinical: "換気血流比不均等・拡散障害が原因。高濃度酸素投与が可能"
+      },
+      {
+        id: "r13", unit: "呼吸不全・ADL", name: "Ⅱ型呼吸不全",
+        basic: "PaO2 60Torr未満 かつ PaCO2 45Torr超",
+        exam: "ポンプ不全（肺胞低換気）。AaDO2は正常",
+        clinical: "CO2ナルコーシス予防のため低濃度酸素から開始する"
+      },
+      {
+        id: "r14", unit: "呼吸不全・ADL", name: "Hugh-Jones / mMRC",
+        basic: "呼吸困難（息切れ）の重症度評価スケール",
+        exam: "HJⅣ度＝50m以上不可、mMRC Grade3＝100mで停止",
+        clinical: "HJⅤ度・mMRC Grade4は外出不可・衣服着脱でも息切れ"
+      },
+      {
+        id: "r15", unit: "呼吸不全・ADL", name: "口すぼめ呼吸",
+        basic: "鼻から吸い、口をすぼめてゆっくり吐く呼吸法",
+        exam: "気道内圧を保ち、呼気時の末梢気道虚脱を防止",
+        clinical: "COPD患者の動作時息切れ軽減に最も基本となるADL指導"
+      },
+      {
+        id: "r16", unit: "呼吸不全・ADL", name: "COPDのADL・環境調整",
+        basic: "呼吸補助筋の負担と体幹前傾を避ける工夫",
+        exam: "上肢挙上・両手洗髪・かぶりシャツは呼吸困難を増悪",
+        clinical: "洗体時は長柄ブラシ使用、前開きシャツ、呼気に合わせて動作"
+      }
+    ];
+
+    // モード2：3つ集めチャレンジ（全5問・6枚から3枚・1回ミスで最初から）
+    const COLLECT_THEMES = [
+      {
+        id: "c01",
+        title: "【閉塞性換気障害】をきたす疾患",
+        correct: ["慢性気管支炎", "慢性肺気腫（COPD）", "気管支喘息"],
+        dummy: ["特発性肺線維症", "間質性肺炎", "胸膜癒着"],
+        exp: "閉塞性換気障害（1秒率70%未満）の代表は慢性気管支炎・肺気腫・気管支喘息です。"
+      },
+      {
+        id: "c02",
+        title: "【拘束性換気障害】をきたす疾患",
+        correct: ["特発性肺線維症", "じん肺", "筋ジストロフィー"],
+        dummy: ["慢性気管支炎", "気管支喘息", "びまん性汎細気管支炎"],
+        exp: "拘束性換気障害（%VC 80%未満）は肺線維症・じん肺・サルコイドーシス・神経筋疾患（筋ジス等）です。"
+      },
+      {
+        id: "c03",
+        title: "【Ⅱ型呼吸不全（ポンプ不全）】の特徴",
+        correct: ["PaCO2 45Torr超", "AaDO2は正常", "低濃度酸素から開始"],
+        dummy: ["AaDO2が開大", "高濃度酸素を投与", "ガス交換不全が主体"],
+        exp: "Ⅱ型呼吸不全は肺胞低換気により高CO2血症を伴い、AaDO2は正常。低濃度酸素から開始します。"
+      },
+      {
+        id: "c04",
+        title: "【肺気腫（COPD）】の典型的所見",
+        correct: ["横隔膜低位", "滴状心（CTR低下）", "静肺コンプライアンス↑"],
+        dummy: ["すりガラス陰影", "肺コンプライアンス↓", "心陰影の拡大"],
+        exp: "肺気腫は肺の過膨張により横隔膜低位・滴状心・静肺コンプライアンス上昇を呈します。"
+      },
+      {
+        id: "c05",
+        title: "COPD患者の【適切なADL指導】",
+        correct: ["動作時の口すぼめ呼吸", "洗体時の長柄ブラシ使用", "呼気に合わせて動作"],
+        dummy: ["両手での洗髪動作", "かぶりシャツの着用", "ベッド上での安静維持"],
+        exp: "両手洗髪やかぶりシャツは呼吸補助筋に負担がかかり不適切。過度な安静も廃用を招きます。"
+      }
+    ];
+
+    // モード3：閉塞性 vs 拘束性 高速2択仕分け（全16問）
+    const SORT_ITEMS = [
+      { id: "s01", text: "慢性肺気腫（COPD）", sub: "疾患名", type: "閉塞性", exp: "肺胞壁破壊・末梢気道狭窄による閉塞性換気障害。" },
+      { id: "s02", text: "気管支喘息", sub: "疾患名", type: "閉塞性", exp: "気道狭窄により発作時の1秒率が低下する閉塞性。" },
+      { id: "s03", text: "慢性気管支炎", sub: "疾患名", type: "閉塞性", exp: "気道の慢性炎症・狭窄による閉塞性換気障害。" },
+      { id: "s04", text: "びまん性汎細気管支炎", sub: "疾患名", type: "閉塞性", exp: "副鼻腔炎合併が多い代表的な閉塞性換気障害。" },
+      { id: "s05", text: "特発性肺線維症", sub: "疾患名", type: "拘束性", exp: "肺間質の線維化で肺が硬くなり膨らみにくい拘束性。" },
+      { id: "s06", text: "間質性肺炎", sub: "疾患名", type: "拘束性", exp: "肺コンプライアンス低下・%VC低下をきたす拘束性。" },
+      { id: "s07", text: "じん肺", sub: "疾患名", type: "拘束性", exp: "粉塵吸入による肺線維化で肺活量が低下する拘束性。" },
+      { id: "s08", text: "Duchenne型筋ジストロフィー", sub: "疾患名", type: "拘束性", exp: "呼吸筋力低下・脊柱変形により肺活量が低下する拘束性。" },
+      { id: "s09", text: "肺結核後遺症・胸膜癒着", sub: "疾患名", type: "拘束性", exp: "胸郭・肺の拡張制限により肺活量が減少する拘束性。" },
+      { id: "s10", text: "サルコイドーシス", sub: "疾患名", type: "拘束性", exp: "肺間質の肉芽腫病変により拘束性換気障害を呈する。" },
+      { id: "s11", text: "1秒率（FEV1.0%）70%未満", sub: "検査基準", type: "閉塞性", exp: "呼出速度の低下＝閉塞性換気障害の診断基準。" },
+      { id: "s12", text: "%肺活量（%VC）80%未満", sub: "検査基準", type: "拘束性", exp: "肺容積の減少＝拘束性換気障害の診断基準。" },
+      { id: "s13", text: "静肺コンプライアンスの上昇", sub: "病態・所見", type: "閉塞性", exp: "肺気腫では肺が軟らかく膨らみやすくなる（コンプライアンス↑）。" },
+      { id: "s14", text: "静肺コンプライアンスの低下", sub: "病態・所見", type: "拘束性", exp: "肺線維症・間質性肺炎では肺が硬くなり膨らみにくい。" },
+      { id: "s15", text: "胸部X線：横隔膜低位・滴状心", sub: "画像所見", type: "閉塞性", exp: "COPD（肺気腫）の肺過膨張による典型所見。" },
+      { id: "s16", text: "胸部X線：すりガラス陰影・捻髪音", sub: "画像・聴診", type: "拘束性", exp: "間質性肺炎・肺線維症に特徴的な所見。" }
+    ];
+
+    // モード4：国試過去問（第42〜61回から図版なし厳選9問）
+    const QUIZ_DATA = [
+      {
+        id: "q61_am11", year: "第61回 午前 11", difficulty: 1, multiSelect: false,
+        question: "65歳の男性。喫煙歴40年。最近、階段を昇ると強い息切れを感じるようになり受診。FEV1：1.2L、%VC：82%、FEV1/FVC：55%、SpO2：95%(安静時)、mMRCスケールはGrade 2であった。この患者に当てはまる疾患で最も適切なのはどれか。",
+        choices: ["1. COPD", "2. 肺線維症", "3. 肺結核後遺症", "4. 原発性肺高血圧症", "5. Duchenne型筋ジストロフィー"],
+        answers: [0],
+        explanation: "長期喫煙歴があり、%VC 82%（正常：80%以上）かつ1秒率55%（低下：70%未満）の閉塞性換気障害を呈しているためCOPDが最も適切です。"
+      },
+      {
+        id: "q61_am12", year: "第61回 午前 12", difficulty: 1, multiSelect: false,
+        question: "（前問と同じCOPD症例）この患者へのADL指導で最も適切なのはどれか。",
+        choices: [
+          "1. 洗髪動作は両手で行う。",
+          "2. 食事の際にはPSBを使用する。",
+          "3. 洗体時にはハンドタオルの使用を勧める。",
+          "4. 動作時の口すぼめ呼吸の実施を指導する。",
+          "5. 呼吸困難を認めればベッド上で過ごすように助言する。"
+        ],
+        answers: [3],
+        explanation: "口すぼめ呼吸は呼気時の気道虚脱を防ぎ呼吸困難を軽減します。両手洗髪は呼吸補助筋への負担が大きく不適切です。"
+      },
+      {
+        id: "q58_pm94", year: "第58回 午後 94", difficulty: 1, multiSelect: false,
+        question: "気管支喘息の治療薬はどれか。",
+        choices: ["1. β遮断薬", "2. アスピリン", "3. ステロイド", "4. フロセミド", "5. マクロライド系抗菌薬"],
+        answers: [2],
+        explanation: "気管支喘息の長期管理薬の第一選択は吸入ステロイド薬です。β遮断薬は気管支収縮を招くため禁忌です。"
+      },
+      {
+        id: "q58_am94", year: "第58回 午後 85", difficulty: 1, multiSelect: false,
+        question: "Ⅱ型呼吸不全について正しいのはどれか。",
+        choices: [
+          "1. PaCO2は45Torr以下である。",
+          "2. 肺胞気－動脈血酸素分圧較差（AaDO2）が開大する。",
+          "3. 主な原因は肺胞低換気である。",
+          "4. 高濃度酸素吸入を直ちに開始する。",
+          "5. PaO2は60Torr以上である。"
+        ],
+        answers: [2],
+        explanation: "Ⅱ型呼吸不全はPaO2 60Torr未満かつPaCO2 45Torr超で、肺胞低換気が主因です。AaDO2は正常で、CO2ナルコーシス予防のため低濃度酸素から開始します。"
+      },
+      {
+        id: "q57_pm77", year: "第57回 午後 77", difficulty: 1, multiSelect: false,
+        question: "呼吸機能検査について正しいのはどれか。",
+        choices: [
+          "1. 呼吸筋力の低下で肺活量は低下する。",
+          "2. 気道抵抗が増加すると1秒率は上昇する。",
+          "3. 肺拡散能の低下では最大呼気流量は低下する。",
+          "4. 肺コンプライアンスが低下すると機能的残気量は増加する。",
+          "5. 換気血流比不均等では肺胞気－動脈血酸素分圧較差が低下する。"
+        ],
+        answers: [0],
+        explanation: "呼吸筋力の低下は拘束性換気障害をきたし肺活量が低下します。気道抵抗増加で1秒率は低下し、換気血流比不均等ではAaDO2は上昇（開大）します。"
+      },
+      {
+        id: "q56_am93", year: "第56回 午前 93", difficulty: 1, multiSelect: false,
+        question: "COPDについて正しいのはどれか。",
+        choices: [
+          "1. 肺癌を合併することは稀である。",
+          "2. 安静時エネルギー消費量が減少している。",
+          "3. 増悪時の補助換気療法は非侵襲的陽圧換気〈NPPV〉が用いられる。",
+          "4. 呼吸リハビリテーションを行っても抑うつ・不安の改善は得られない。",
+          "5. COPD assessment-test〈CAT〉は点数が高いほどQOLが高いことを示す。"
+        ],
+        answers: [2],
+        explanation: "COPD急性増悪時の換気補助としてNPPVが有効です。COPDは肺癌合併率が高く、安静時エネルギー消費量は増大し、CATは点数が低いほどQOLが高いことを示します。"
+      },
+      {
+        id: "q49_pm91", year: "第49回 午後 91", difficulty: 2, multiSelect: false,
+        question: "間質性肺炎の特徴はどれか。",
+        choices: [
+          "1. 単純エックス線写真ですりガラス陰影",
+          "2. 肺コンプライアンスの上昇",
+          "3. 水泡音の聴診",
+          "4. 横隔膜低位",
+          "5. 湿性の咳嗽"
+        ],
+        answers: [0],
+        explanation: "間質性肺炎ではすりガラス陰影・網状影、肺コンプライアンス低下、捻髪音、乾性咳嗽が特徴です。横隔膜低位は肺気腫の所見です。"
+      },
+      {
+        id: "q48_am91", year: "第48回 午前 91", difficulty: 1, multiSelect: true,
+        question: "慢性閉塞性肺疾患で正しいのはどれか。2つ選べ。",
+        choices: [
+          "1. 喫煙は危険因子である",
+          "2. 片肺に発症することが多い",
+          "3. 静肺コンプライアンスが低下する",
+          "4. 肺気腫は肺胞壁の破壊を特徴とする",
+          "5. 肺の換気時の気道抵抗が低下している"
+        ],
+        answers: [0, 3],
+        explanation: "COPDは喫煙が最大の危険因子で両肺に発症します。肺気腫は肺胞壁破壊により静肺コンプライアンスが上昇し、末梢気道狭窄で気道抵抗が上昇します。"
+      },
+      {
+        id: "q47_pm94", year: "第47回 午後 94", difficulty: 1, multiSelect: false,
+        question: "呼吸器疾患で正しいのはどれか。",
+        choices: [
+          "1. 肺線維症は閉塞性肺疾患である",
+          "2. 気管支拡張症では乾性咳嗽がみられる",
+          "3. 気管支喘息の発作時は1秒率が低下する",
+          "4. 過換気症候群では呼吸性アシドーシスになる",
+          "5. CO2ナルコーシスは低CO2血症によって生じる"
+        ],
+        answers: [2],
+        explanation: "気管支喘息は閉塞性肺疾患で発作時に1秒率が低下します。肺線維症は拘束性、過換気症候群は呼吸性アルカローシス、CO2ナルコーシスは高CO2血症が原因です。"
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * 2. サウンド・ストレージ・ユーティリティ（ホルモンアプリ完全継承）
+     * =========================================================================
+     */
+    let soundOn = true;
+    let audioCtx = null;
+
+    function playSound(type) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const tone = (freq, dur, wave, vol, delay = 0) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = wave;
+          osc.frequency.setValueAtTime(freq, now + delay);
+          gain.gain.setValueAtTime(vol, now + delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + delay + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + delay);
+          osc.stop(now + delay + dur);
+        };
+        if (type === "tap") tone(540, 0.05, "sine", 0.06);
+        else if (type === "ok") { tone(659.25, 0.1, "sine", 0.12, 0); tone(880, 0.18, "sine", 0.13, 0.07); }
+        else if (type === "ng") { tone(210, 0.16, "sawtooth", 0.1, 0); tone(165, 0.2, "sawtooth", 0.1, 0.09); }
+        else if (type === "clear") {
+          tone(523.25, 0.11, "sine", 0.12, 0); tone(659.25, 0.11, "sine", 0.12, 0.09);
+          tone(783.99, 0.11, "sine", 0.12, 0.18); tone(1046.5, 0.34, "sine", 0.14, 0.27);
+        }
+      } catch (e) {}
+    }
+
+    const getJSON = (k, def) => { try { return JSON.parse(localStorage.getItem(k)) || def; } catch { return def; } };
+    const setJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+    function getWeakIds() { return getJSON(STORAGE_WEAK_KEY, []); }
+    function addWeakId(id) { const l = getWeakIds(); if (!l.includes(id)) { l.push(id); setJSON(STORAGE_WEAK_KEY, l); } }
+    function removeWeakId(id) { setJSON(STORAGE_WEAK_KEY, getWeakIds().filter(x => x !== id)); }
+
+    function updateBestTime(key, sec) {
+      const data = getJSON(STORAGE_BEST_KEY, {});
+      if (typeof data[key] !== "number" || sec < data[key]) {
+        data[key] = sec;
+        data.lastStudied = new Date().toISOString().slice(0, 10);
+        setJSON(STORAGE_BEST_KEY, data);
+        return true;
+      }
+      return false;
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    /**
+     * =========================================================================
+     * 3. 画面状態管理
+     * =========================================================================
+     */
+    let activeGameTab = "match";
+    let selectedUnit = "疾患・病態";
+    let selectedMode = "basic";
+    let selectedSortCourse = "10";
+    let selectedQuizFilter = "all";
+    let lastPlayedType = "match";
+
+    let timerInterval = null;
+    let startTime = 0;
+    let elapsedSec = 0;
+
+    let matchState = {};
+    let collectState = {};
+    let sortState = { nextTimer: null };
+    let quizState = {};
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function stopTimer() {
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+      if (sortState.nextTimer) { clearTimeout(sortState.nextTimer); sortState.nextTimer = null; }
+    }
+
+    /**
+     * =========================================================================
+     * 4. スタート画面描画
+     * =========================================================================
+     */
+    function renderStartScreen() {
+      ["match", "collect", "sort", "quiz"].forEach(t => {
+        const cap = t.charAt(0).toUpperCase() + t.slice(1);
+        document.getElementById("tab" + cap + "Btn").classList.toggle("active", activeGameTab === t);
+        document.getElementById("panel" + cap).classList.toggle("active", activeGameTab === t);
+      });
+
+      const unitOptions = [
+        { id: "疾患・病態", label: "疾患・病態", sub: "6項目" },
+        { id: "異常呼吸・呼吸音", label: "異常呼吸・呼吸音", sub: "5項目" },
+        { id: "呼吸不全・ADL", label: "呼吸不全・ADL", sub: "5項目" },
+        { id: "ALL", label: "全単元ランダム", sub: "10項目出題" }
+      ];
+
+      const unitGrid = document.getElementById("unitGrid");
+      unitGrid.innerHTML = "";
+      unitOptions.forEach(u => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "select-btn" + (selectedUnit === u.id ? " selected" : "");
+        btn.innerHTML = `${u.label}<span class="sub">${u.sub}</span>`;
+        btn.onclick = () => { playSound("tap"); selectedUnit = u.id; renderStartScreen(); };
+        unitGrid.appendChild(btn);
+      });
+
+      const weakIds = getWeakIds().filter(id => ITEMS.some(x => x.id === id));
+      const weakBtn = document.getElementById("weakBtn");
+      weakBtn.style.display = weakIds.length > 0 ? "block" : "none";
+      document.getElementById("weakCount").textContent = String(weakIds.length);
+
+      const bests = getJSON(STORAGE_BEST_KEY, {});
+      const mBest = bests[`match_${selectedUnit}_${selectedMode}`];
+      document.getElementById("matchBestRecord").textContent =
+        typeof mBest === "number" ? `この条件のベストタイム：${mBest.toFixed(1)}秒` : "まだクリア記録がありません";
+
+      const cBest = bests["collect_5"];
+      document.getElementById("collectBestRecord").textContent =
+        typeof cBest === "number" ? `3つ集めチャレンジ ベストタイム：${cBest.toFixed(1)}秒` : "まだクリア記録がありません";
+
+      const sBest = bests[`sort_${selectedSortCourse}`];
+      document.getElementById("sortBestRecord").textContent =
+        typeof sBest === "number" ? `このコースのベストタイム：${sBest.toFixed(1)}秒` : "まだクリア記録がありません";
+
+      const qProg = getJSON(STORAGE_QUIZ_KEY, { solved: [], wrong: [] });
+      document.getElementById("quizProgressInfo").textContent =
+        `正解済み：${qProg.solved.length} / ${QUIZ_DATA.length}問（要復習：${qProg.wrong.length}問）`;
+    }
+
+    /**
+     * =========================================================================
+     * 5. モード1：スピード・マッチング
+     * =========================================================================
+     */
+    function startMatchGame(isWeakMode = false) {
+      playSound("tap");
+      lastPlayedType = isWeakMode ? "weak" : "match";
+
+      let targetList = [];
+      if (isWeakMode) {
+        const weakIds = getWeakIds();
+        targetList = ITEMS.filter(x => weakIds.includes(x.id));
+        if (!targetList.length) { renderStartScreen(); return; }
+      } else if (selectedUnit === "ALL") {
+        targetList = shuffle(ITEMS).slice(0, 10);
+      } else {
+        targetList = ITEMS.filter(x => x.unit === selectedUnit);
+      }
+
+      matchState = {
+        isWeakMode, playedList: [...targetList], queue: shuffle(targetList),
+        currentBatch: [], selectedLeft: null, selectedRight: null,
+        matchedInBatch: 0, missCount: 0, combo: 0, maxCombo: 0,
+        missedSet: new Set(), hintTimer: null
+      };
+
+      const headerMap = { basic: "基本定義・特徴", exam: "検査所見・病態", clinical: "国試・OT臨床ポイント" };
+      document.getElementById("rightColHeader").textContent = headerMap[selectedMode];
+      document.getElementById("matchCombo").textContent = "0";
+      document.getElementById("hintToast").classList.remove("show");
+      showScreen("matchPlayScreen");
+
+      stopTimer();
+      startTime = performance.now();
+      document.getElementById("matchTimer").textContent = "0.0";
+      timerInterval = setInterval(() => {
+        elapsedSec = (performance.now() - startTime) / 1000;
+        document.getElementById("matchTimer").textContent = elapsedSec.toFixed(1);
+      }, 100);
+
+      nextMatchBatch();
+    }
+
+    function nextMatchBatch() {
+      if (matchState.queue.length === 0) { finishMatchGame(); return; }
+      const batch = matchState.queue.slice(0, 5);
+      matchState.queue = matchState.queue.slice(5);
+      matchState.currentBatch = batch;
+      matchState.matchedInBatch = 0;
+      matchState.selectedLeft = null;
+      matchState.selectedRight = null;
+      updateMatchRemaining();
+
+      const leftCol = document.getElementById("leftCol");
+      const rightCol = document.getElementById("rightCol");
+      leftCol.innerHTML = ""; rightCol.innerHTML = "";
+
+      shuffle(batch).forEach(item => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.textContent = item.name;
+        card.dataset.id = item.id;
+        card.onclick = () => selectMatchCard("left", card, item);
+        leftCol.appendChild(card);
+      });
+
+      shuffle(batch).forEach(item => {
+        const card = document.createElement("div");
+        card.className = "card answer-card";
+        card.textContent = item[selectedMode];
+        card.dataset.id = item.id;
+        card.onclick = () => selectMatchCard("right", card, item);
+        rightCol.appendChild(card);
+      });
+    }
+
+    function updateMatchRemaining() {
+      document.getElementById("matchRemaining").textContent =
+        String(matchState.queue.length + (matchState.currentBatch.length - matchState.matchedInBatch));
+    }
+
+    function selectMatchCard(side, el, item) {
+      if (el.classList.contains("correct")) return;
+      playSound("tap");
+      if (side === "left") {
+        if (matchState.selectedLeft) matchState.selectedLeft.el.classList.remove("selected");
+        matchState.selectedLeft = { el, item };
+        el.classList.add("selected");
+      } else {
+        if (matchState.selectedRight) matchState.selectedRight.el.classList.remove("selected");
+        matchState.selectedRight = { el, item };
+        el.classList.add("selected");
+      }
+      if (matchState.selectedLeft && matchState.selectedRight) checkMatchPair();
+    }
+
+    function checkMatchPair() {
+      const l = matchState.selectedLeft;
+      const r = matchState.selectedRight;
+      matchState.selectedLeft = null; matchState.selectedRight = null;
+
+      if (l.el.dataset.id === r.el.dataset.id) {
+        playSound("ok");
+        l.el.classList.remove("selected"); r.el.classList.remove("selected");
+        l.el.classList.add("correct"); r.el.classList.add("correct");
+        matchState.combo++;
+        matchState.maxCombo = Math.max(matchState.maxCombo, matchState.combo);
+        document.getElementById("matchCombo").textContent = String(matchState.combo);
+        if (matchState.isWeakMode && !matchState.missedSet.has(l.item.id)) removeWeakId(l.item.id);
+        matchState.matchedInBatch++;
+        updateMatchRemaining();
+        if (matchState.matchedInBatch === matchState.currentBatch.length) setTimeout(nextMatchBatch, 300);
+      } else {
+        playSound("ng");
+        matchState.missCount++; matchState.combo = 0;
+        document.getElementById("matchCombo").textContent = "0";
+        matchState.missedSet.add(l.item.id);
+        addWeakId(l.item.id);
+        l.el.classList.remove("selected"); r.el.classList.remove("selected");
+        l.el.classList.add("wrong"); r.el.classList.add("wrong");
+        setTimeout(() => { l.el.classList.remove("wrong"); r.el.classList.remove("wrong"); }, 380);
+
+        const toast = document.getElementById("hintToast");
+        toast.textContent = `💡 ${l.item.name}：${l.item.clinical}`;
+        toast.classList.add("show");
+        if (matchState.hintTimer) clearTimeout(matchState.hintTimer);
+        matchState.hintTimer = setTimeout(() => toast.classList.remove("show"), 3600);
+      }
+    }
+
+    function finishMatchGame() {
+      stopTimer();
+      elapsedSec = (performance.now() - startTime) / 1000;
+      playSound("clear");
+      const isNewRecord = !matchState.isWeakMode && updateBestTime(`match_${selectedUnit}_${selectedMode}`, elapsedSec);
+      const missedList = matchState.playedList.filter(x => matchState.missedSet.has(x.id));
+      renderResultScreen({
+        timeSec: elapsedSec, misses: matchState.missCount, isNewRecord,
+        thirdLabel: "最大連続", thirdValue: `${matchState.maxCombo}回`,
+        missedList, topicPool: missedList.length ? missedList : matchState.playedList
+      });
+    }
+
+    /**
+     * =========================================================================
+     * 6. モード2：3つ集めチャレンジ（6枚→3枚・1回ミスで第1問から）
+     * =========================================================================
+     */
+    function startCollectGame() {
+      playSound("tap");
+      lastPlayedType = "collect";
+      collectState = { order: shuffle(COLLECT_THEMES), idx: 0, cards: [], selected: new Set(), missCount: 0, isLocked: false };
+      document.getElementById("collectMiss").textContent = "0";
+      showScreen("collectPlayScreen");
+
+      stopTimer();
+      startTime = performance.now();
+      document.getElementById("collectTimer").textContent = "0.0";
+      timerInterval = setInterval(() => {
+        elapsedSec = (performance.now() - startTime) / 1000;
+        document.getElementById("collectTimer").textContent = elapsedSec.toFixed(1);
+      }, 100);
+
+      loadCollectQuestion();
+    }
+
+    function loadCollectQuestion() {
+      const theme = collectState.order[collectState.idx];
+      collectState.selected = new Set();
+      collectState.isLocked = false;
+      collectState.cards = shuffle([
+        ...theme.correct.map((t, i) => ({ id: "ok_" + i, text: t, ok: true })),
+        ...theme.dummy.map((t, i) => ({ id: "ng_" + i, text: t, ok: false }))
+      ]);
+
+      document.getElementById("collectProgress").textContent = `第${collectState.idx + 1}問 / 全${COLLECT_THEMES.length}問`;
+      document.getElementById("collectTargetTitle").textContent = theme.title;
+      document.getElementById("collectSelectCount").textContent = "選択中: 0 / 3";
+      const fb = document.getElementById("collectFeedback");
+      fb.className = "collect-feedback"; fb.textContent = "";
+      renderCollectCards();
+    }
+
+    function renderCollectCards() {
+      const grid = document.getElementById("collectGrid");
+      grid.innerHTML = "";
+      collectState.cards.forEach(c => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "collect-card" + (collectState.selected.has(c.id) ? " selected" : "");
+        btn.dataset.id = c.id;
+        btn.textContent = c.text;
+        btn.onclick = () => {
+          if (collectState.isLocked) return;
+          playSound("tap");
+          if (collectState.selected.has(c.id)) collectState.selected.delete(c.id);
+          else if (collectState.selected.size < 3) collectState.selected.add(c.id);
+          document.getElementById("collectSelectCount").textContent = `選択中: ${collectState.selected.size} / 3`;
+          renderCollectCards();
+          if (collectState.selected.size === 3) judgeCollectQuestion();
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function judgeCollectQuestion() {
+      collectState.isLocked = true;
+      const theme = collectState.order[collectState.idx];
+      const chosen = collectState.cards.filter(c => collectState.selected.has(c.id));
+      const wrongs = chosen.filter(c => !c.ok);
+      const fb = document.getElementById("collectFeedback");
+
+      document.querySelectorAll("#collectGrid .collect-card").forEach(el => {
+        if (collectState.selected.has(el.dataset.id)) {
+          el.classList.remove("selected");
+          const cardObj = collectState.cards.find(c => c.id === el.dataset.id);
+          el.classList.add(cardObj.ok ? "correct" : "wrong");
+        }
+      });
+
+      if (wrongs.length === 0) {
+        playSound("ok");
+        fb.className = "collect-feedback show-ok";
+        fb.textContent = `⭕ 正解！${theme.exp}`;
+        setTimeout(() => {
+          collectState.idx++;
+          if (collectState.idx >= collectState.order.length) finishCollectGame();
+          else loadCollectQuestion();
+        }, 900);
+      } else {
+        playSound("ng");
+        collectState.missCount++;
+        document.getElementById("collectMiss").textContent = String(collectState.missCount);
+        fb.className = "collect-feedback show-ng";
+        fb.textContent = `❌ 不正解！「${wrongs[0].text}」は違います。最初からやり直し！`;
+        setTimeout(() => {
+          collectState.order = shuffle(COLLECT_THEMES);
+          collectState.idx = 0;
+          loadCollectQuestion();
+        }, 1800);
+      }
+    }
+
+    function finishCollectGame() {
+      stopTimer();
+      elapsedSec = (performance.now() - startTime) / 1000;
+      playSound("clear");
+      const isNewRecord = updateBestTime("collect_5", elapsedSec);
+      renderResultScreen({
+        timeSec: elapsedSec, misses: collectState.missCount, isNewRecord,
+        thirdLabel: "クリア問題数", thirdValue: "全5問",
+        missedList: [], topicPool: ITEMS
+      });
+    }
+
+    /**
+     * =========================================================================
+     * 7. モード3：閉塞性 vs 拘束性 高速2択仕分け
+     * =========================================================================
+     */
+    function startSortGame() {
+      playSound("tap");
+      lastPlayedType = "sort";
+      const pool = shuffle(SORT_ITEMS);
+      const questions = selectedSortCourse === "10" ? pool.slice(0, 10) : pool;
+
+      sortState = {
+        course: selectedSortCourse, questions, index: 0,
+        missCount: 0, combo: 0, maxCombo: 0, isLocked: false, nextTimer: null
+      };
+      document.getElementById("sortCombo").textContent = "0";
+      showScreen("sortPlayScreen");
+
+      stopTimer();
+      startTime = performance.now();
+      document.getElementById("sortTimer").textContent = "0.0";
+      timerInterval = setInterval(() => {
+        elapsedSec = (performance.now() - startTime) / 1000;
+        document.getElementById("sortTimer").textContent = elapsedSec.toFixed(1);
+      }, 100);
+
+      renderSortQuestion();
+    }
+
+    function renderSortQuestion() {
+      const q = sortState.questions[sortState.index];
+      document.getElementById("sortProgress").textContent = `第${sortState.index + 1}問 / 全${sortState.questions.length}問`;
+      document.getElementById("sortMainText").textContent = q.text;
+      document.getElementById("sortSubBadge").textContent = q.sub;
+      document.getElementById("sortQuestionCard").classList.remove("flash-ok", "flash-ng");
+      const fb = document.getElementById("sortFeedback");
+      fb.className = "collect-feedback"; fb.textContent = "";
+    }
+
+    function answerSort(choice) {
+      if (sortState.isLocked) return;
+      sortState.isLocked = true;
+      const q = sortState.questions[sortState.index];
+      const card = document.getElementById("sortQuestionCard");
+      const fb = document.getElementById("sortFeedback");
+
+      if (q.type === choice) {
+        playSound("ok");
+        sortState.combo++;
+        sortState.maxCombo = Math.max(sortState.maxCombo, sortState.combo);
+        document.getElementById("sortCombo").textContent = String(sortState.combo);
+        card.classList.add("flash-ok");
+        fb.className = "collect-feedback show-ok";
+        fb.textContent = `⭕ 正解！【${q.type}】${q.exp}`;
+        sortState.nextTimer = setTimeout(advanceSort, 650);
+      } else {
+        playSound("ng");
+        sortState.missCount++; sortState.combo = 0;
+        document.getElementById("sortCombo").textContent = "0";
+        card.classList.add("flash-ng");
+        fb.className = "collect-feedback show-ng";
+        fb.textContent = `❌ 不正解！正解は【${q.type}】${q.exp}`;
+        sortState.nextTimer = setTimeout(advanceSort, 1500);
+      }
+    }
+
+    function advanceSort() {
+      sortState.nextTimer = null;
+      sortState.index++;
+      if (sortState.index >= sortState.questions.length) {
+        stopTimer();
+        elapsedSec = (performance.now() - startTime) / 1000;
+        playSound("clear");
+        const isNewRecord = updateBestTime(`sort_${sortState.course}`, elapsedSec);
+        renderResultScreen({
+          timeSec: elapsedSec, misses: sortState.missCount, isNewRecord,
+          thirdLabel: "最大連続", thirdValue: `${sortState.maxCombo}回`,
+          missedList: [], topicPool: ITEMS
+        });
+      } else {
+        sortState.isLocked = false;
+        renderSortQuestion();
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 8. モード4：国試過去問（図版なし厳選）
+     * =========================================================================
+     */
+    function startQuizGame() {
+      playSound("tap");
+      const qProg = getJSON(STORAGE_QUIZ_KEY, { solved: [], wrong: [] });
+      let pool = QUIZ_DATA;
+      if (selectedQuizFilter === "wrong") pool = QUIZ_DATA.filter(q => qProg.wrong.includes(q.id));
+      else if (selectedQuizFilter !== "all") pool = QUIZ_DATA.filter(q => String(q.difficulty) === selectedQuizFilter);
+
+      if (pool.length === 0) {
+        alert("該当する問題がありません（すべて正解済みです！）。");
+        return;
+      }
+
+      quizState = { pool, idx: 0, selected: new Set(), answered: false };
+      showScreen("quizPlayScreen");
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const q = quizState.pool[quizState.idx];
+      quizState.selected = new Set();
+      quizState.answered = false;
+
+      const stars = q.difficulty === 1 ? "★☆☆" : q.difficulty === 2 ? "★★☆" : "★★★";
+      document.getElementById("qNumber").textContent = `問題 ${quizState.idx + 1} / ${quizState.pool.length}（${q.year}）`;
+      document.getElementById("qBadge").textContent = `${stars}${q.multiSelect ? "・2つ選べ" : ""}`;
+      document.getElementById("qText").textContent = q.question;
+
+      const wrap = document.getElementById("qChoices");
+      wrap.innerHTML = "";
+      q.choices.forEach((ch, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "quiz-choice-btn";
+        btn.textContent = ch;
+        btn.onclick = () => {
+          if (quizState.answered) return;
+          playSound("tap");
+          if (q.multiSelect) {
+            if (quizState.selected.has(idx)) { quizState.selected.delete(idx); btn.classList.remove("selected"); }
+            else if (quizState.selected.size < 2) { quizState.selected.add(idx); btn.classList.add("selected"); }
+          } else {
+            quizState.selected.clear();
+            wrap.querySelectorAll(".quiz-choice-btn").forEach(b => b.classList.remove("selected"));
+            quizState.selected.add(idx);
+            btn.classList.add("selected");
+          }
+        };
+        wrap.appendChild(btn);
+      });
+
+      document.getElementById("qSubmitBtn").style.display = "block";
+      document.getElementById("qNextBtn").style.display = "none";
+      const exp = document.getElementById("qExp");
+      exp.className = "quiz-exp"; exp.innerHTML = "";
+    }
+
+    document.getElementById("qSubmitBtn").onclick = () => {
+      const q = quizState.pool[quizState.idx];
+      const req = q.multiSelect ? 2 : 1;
+      if (quizState.selected.size !== req) {
+        alert(q.multiSelect ? "選択肢を2つ選んでください。" : "選択肢を1つ選んでください。");
+        return;
+      }
+      quizState.answered = true;
+      const selArr = Array.from(quizState.selected).sort((a, b) => a - b);
+      const isOk = JSON.stringify(selArr) === JSON.stringify(q.answers);
+
+      playSound(isOk ? "ok" : "ng");
+      document.querySelectorAll("#qChoices .quiz-choice-btn").forEach((btn, idx) => {
+        btn.classList.remove("selected");
+        if (q.answers.includes(idx)) btn.classList.add("correct");
+        else if (quizState.selected.has(idx)) btn.classList.add("wrong");
+      });
+
+      const qProg = getJSON(STORAGE_QUIZ_KEY, { solved: [], wrong: [] });
+      if (isOk) {
+        if (!qProg.solved.includes(q.id)) qProg.solved.push(q.id);
+        qProg.wrong = qProg.wrong.filter(id => id !== q.id);
+      } else {
+        if (!qProg.wrong.includes(q.id)) qProg.wrong.push(q.id);
+      }
+      setJSON(STORAGE_QUIZ_KEY, qProg);
+
+      const exp = document.getElementById("qExp");
+      exp.className = "quiz-exp " + (isOk ? "show-ok" : "show-ng");
+      exp.innerHTML = `<strong>${isOk ? "⭕ 正解！" : "❌ 不正解"}</strong><br>${q.explanation}`;
+
+      document.getElementById("qSubmitBtn").style.display = "none";
+      const nextBtn = document.getElementById("qNextBtn");
+      nextBtn.style.display = "block";
+      nextBtn.textContent = (quizState.idx + 1 < quizState.pool.length) ? "次の問題へ ▶" : "演習を終了してタイトルへ";
+      nextBtn.onclick = () => {
+        playSound("tap");
+        if (quizState.idx + 1 < quizState.pool.length) { quizState.idx++; renderQuizQuestion(); }
+        else { renderStartScreen(); showScreen("startScreen"); }
+      };
+    };
+
+    /**
+     * =========================================================================
+     * 9. 共通リザルト画面
+     * =========================================================================
+     */
+    function renderResultScreen({ timeSec, misses, isNewRecord, thirdLabel, thirdValue, missedList, topicPool }) {
+      let rank = "B", subText = "粘り強くクリアできました！ミスを見直してリベンジしよう！";
+      if (misses === 0) { rank = "S"; subText = "パーフェクト！呼吸機能障害の理解がバッチリ定着しています！"; }
+      else if (misses <= 2) { rank = "A"; subText = "素晴らしい！あと少しでパーフェクトクリアです！"; }
+
+      document.getElementById("newRecordBadge").style.display = isNewRecord ? "inline-block" : "none";
+      const rankEl = document.getElementById("rankBadge");
+      rankEl.textContent = rank; rankEl.className = `rank-badge ${rank}`;
+      document.getElementById("resultSub").textContent = subText;
+      document.getElementById("finalTime").textContent = `${timeSec.toFixed(1)}秒`;
+      document.getElementById("finalMiss").textContent = `${misses}回`;
+      document.getElementById("finalThirdLabel").textContent = thirdLabel;
+      document.getElementById("finalThirdValue").textContent = thirdValue;
+
+      const topic = topicPool[Math.floor(Math.random() * topicPool.length)];
+      document.getElementById("topicTarget").textContent = `お題：${topic.name}`;
+      const topicAns = document.getElementById("topicAnswer");
+      topicAns.classList.remove("open");
+      topicAns.innerHTML = `
+        <div><strong>基本定義：</strong>${topic.basic}</div>
+        <div><strong>検査・病態：</strong>${topic.exam}</div>
+        <div style="margin-top:4px; color:var(--primary);"><strong>💡 国試・OT臨床ポイント：</strong>${topic.clinical}</div>
+      `;
+
+      const missSec = document.getElementById("missSection");
+      if (missedList.length > 0) {
+        missSec.style.display = "block";
+        document.getElementById("missList").innerHTML = missedList.map(x => `
+          <div class="miss-item">
+            <div class="miss-name">${x.name}</div>
+            <div><strong>特徴：</strong>${x.basic}</div>
+            <div><strong>所見：</strong>${x.exam}</div>
+            <div style="color:var(--muted); margin-top:2px;">💡 ${x.clinical}</div>
+          </div>
+        `).join("");
+      } else {
+        missSec.style.display = "none";
+      }
+
+      showScreen("resultScreen");
+    }
+
+    /**
+     * =========================================================================
+     * 10. イベント登録・初期化
+     * =========================================================================
+     */
+    document.getElementById("soundToggle").onclick = (e) => {
+      soundOn = !soundOn;
+      e.target.textContent = soundOn ? "🔊 音 ON" : "🔇 音 OFF";
+      if (soundOn) playSound("tap");
+    };
+
+    document.getElementById("tabMatchBtn").onclick = () => { playSound("tap"); activeGameTab = "match"; renderStartScreen(); };
+    document.getElementById("tabCollectBtn").onclick = () => { playSound("tap"); activeGameTab = "collect"; renderStartScreen(); };
+    document.getElementById("tabSortBtn").onclick = () => { playSound("tap"); activeGameTab = "sort"; renderStartScreen(); };
+    document.getElementById("tabQuizBtn").onclick = () => { playSound("tap"); activeGameTab = "quiz"; renderStartScreen(); };
+
+    document.querySelectorAll(".mode-btn").forEach(btn => {
+      btn.onclick = () => {
+        playSound("tap");
+        document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        selectedMode = btn.dataset.mode;
+        renderStartScreen();
+      };
+    });
+
+    document.querySelectorAll(".sort-course-btn").forEach(btn => {
+      btn.onclick = () => {
+        playSound("tap");
+        document.querySelectorAll(".sort-course-btn").forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        selectedSortCourse = btn.dataset.course;
+        renderStartScreen();
+      };
+    });
+
+    document.querySelectorAll("#quizFilterChips .filter-chip").forEach(chip => {
+      chip.onclick = () => {
+        playSound("tap");
+        document.querySelectorAll("#quizFilterChips .filter-chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        selectedQuizFilter = chip.dataset.filter;
+      };
+    });
+
+    document.getElementById("startMatchBtn").onclick = () => startMatchGame(false);
+    document.getElementById("weakBtn").onclick = () => startMatchGame(true);
+    document.getElementById("startCollectBtn").onclick = () => startCollectGame();
+    document.getElementById("startSortBtn").onclick = () => startSortGame();
+    document.getElementById("startQuizBtn").onclick = () => startQuizGame();
+
+    document.getElementById("sortObsBtn").onclick = () => answerSort("閉塞性");
+    document.getElementById("sortResBtn").onclick = () => answerSort("拘束性");
+
+    ["quitMatchBtn", "quitCollectBtn", "quitSortBtn", "quitQuizBtn", "backHomeBtn"].forEach(id => {
+      document.getElementById(id).onclick = () => {
+        stopTimer(); playSound("tap"); renderStartScreen(); showScreen("startScreen");
+      };
+    });
+
+    document.getElementById("toggleTopicAnswer").onclick = () => {
+      playSound("tap");
+      document.getElementById("topicAnswer").classList.toggle("open");
+    };
+
+    document.getElementById("retryBtn").onclick = () => {
+      if (lastPlayedType === "collect") startCollectGame();
+      else if (lastPlayedType === "sort") startSortGame();
+      else if (lastPlayedType === "weak") {
+        if (getWeakIds().length === 0) { renderStartScreen(); showScreen("startScreen"); }
+        else startMatchGame(true);
+      } else startMatchGame(false);
+    };
+
+    renderStartScreen();
+  </script>
+</body>
+</html>

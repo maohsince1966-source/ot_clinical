@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>臨床医学マスター ポータル｜OT 2〜4年次</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --primary-light: #eff6ff;
+      --primary-border: #bfdbfe;
+      --success: #16a34a;
+      --success-light: #dcfce7;
+      --warning: #d97706;
+      --warning-light: #fef3c7;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: 14px 14px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ヒーローヘッダー */
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 18px 16px;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.24);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: 1.32rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 4px 0 0;
+      font-size: 0.78rem;
+      opacity: 0.92;
+      font-weight: 600;
+    }
+
+    /* 全体サマリー */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .summary-item {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 9px 6px;
+      text-align: center;
+    }
+
+    .summary-num {
+      font-size: 1.15rem;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+
+    .summary-label {
+      font-size: 0.66rem;
+      opacity: 0.9;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    /* 学年・状態フィルタ */
+    .filter-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .filter-bar::-webkit-scrollbar { display: none; }
+
+    .filter-chip {
+      flex: 0 0 auto;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      color: var(--muted);
+      border-radius: 20px;
+      padding: 7px 13px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .filter-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.25);
+    }
+
+    /* カテゴリセクション */
+    .cat-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2px;
+    }
+
+    .cat-title {
+      font-size: 0.88rem;
+      font-weight: 900;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0;
+    }
+
+    .cat-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .cat-count {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    /* アプリカード */
+    .app-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .app-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card);
+      border-radius: 14px;
+      padding: 13px 14px;
+      border: 1.5px solid #e2e8f0;
+      text-decoration: none;
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      transition: transform 0.1s, border-color 0.15s;
+    }
+
+    .app-card.published:active {
+      transform: scale(0.985);
+      border-color: var(--primary);
+    }
+
+    .app-card.draft {
+      opacity: 0.62;
+      background: #f8fafc;
+      pointer-events: none;
+    }
+
+    .app-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .app-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+      background: var(--primary-light);
+    }
+
+    .app-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .app-name {
+      font-size: 0.92rem;
+      font-weight: 800;
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    .app-desc {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    .app-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    .meta-pill {
+      font-size: 0.67rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 12px;
+      background: #f1f5f9;
+      color: var(--muted);
+    }
+
+    .meta-pill.ok {
+      background: var(--success-light);
+      color: #166534;
+    }
+
+    .meta-pill.rec {
+      background: var(--warning-light);
+      color: #92400e;
+    }
+
+    .app-right {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .status-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    .status-pill.open {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .status-pill.soon {
+      background: #e2e8f0;
+      color: var(--muted);
+    }
+
+    /* 図版スペシャル特設カード */
+    .special-card {
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      border: 2px solid #f59e0b;
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-decoration: none;
+      color: #78350f;
+    }
+
+    .special-card.draft {
+      opacity: 0.78;
+      pointer-events: none;
+    }
+
+    /* 基礎科目アプリ開閉ボックス */
+    .base-box {
+      background: var(--card);
+      border-radius: 16px;
+      border: 1.5px solid #e2e8f0;
+      overflow: hidden;
+    }
+
+    .base-toggle {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .base-toggle-sub {
+      display: block;
+      font-size: 0.71rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .base-grid {
+      display: none;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      padding: 0 14px 14px;
+      border-top: 1px solid #f1f5f9;
+      padding-top: 12px;
+    }
+
+    .base-grid.open {
+      display: grid;
+    }
+
+    .base-link-btn {
+      display: block;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 8px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      text-decoration: none;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .base-link-btn:active {
+      background: var(--primary-light);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--muted);
+      padding-top: 8px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- ヒーローヘッダー -->
+    <header class="hero">
+      <div class="hero-badge">作業療法学科 2〜4年次</div>
+      <h1>臨床医学マスター ポータル</h1>
+      <p>2年の基礎定着・3年の臨床接続・4年の国試対策まで</p>
+
+      <div class="summary-grid">
+        <div class="summary-item">
+          <div id="sumPublished" class="summary-num">0 / 20</div>
+          <div class="summary-label">公開中分野</div>
+        </div>
+        <div class="summary-item">
+          <div id="sumSolved" class="summary-num">0問</div>
+          <div class="summary-label">過去問クリア</div>
+        </div>
+        <div class="summary-item">
+          <div id="sumStudied" class="summary-num">0分野</div>
+          <div class="summary-label">学習済み分野</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- フィルタバー -->
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-chip active" type="button" data-filter="all">すべて表示</button>
+      <button class="filter-chip" type="button" data-filter="published">公開中のみ</button>
+      <button class="filter-chip" type="button" data-filter="g2">2年：授業復習</button>
+      <button class="filter-chip" type="button" data-filter="g3">3年：臨床・実習</button>
+      <button class="filter-chip" type="button" data-filter="g4">4年：国試対策</button>
+    </div>
+
+    <!-- 分野一覧コンテナ -->
+    <main id="appContainer" style="display:flex; flex-direction:column; gap:16px;"></main>
+
+    <!-- 特設枠：図版・画像問題スペシャル -->
+    <section>
+      <a id="figureSpecialCard" class="special-card draft" href="99_figure_quiz.html">
+        <div class="app-left">
+          <div class="app-icon" style="background:#fef3c7;">🖼️</div>
+          <div class="app-info">
+            <div class="app-name">別枠：図版・画像問題スペシャル</div>
+            <div class="app-desc">心電図・胸部X線・頭部CT・検査図版などを集約</div>
+          </div>
+        </div>
+        <span class="status-pill soon">準備中</span>
+      </a>
+    </section>
+
+    <!-- 基礎医学アプリ連携（全18種） -->
+    <section class="base-box">
+      <button id="baseToggleBtn" class="base-toggle" type="button">
+        <span>
+          📚 基礎医学アプリで復習する（全18種）
+          <span class="base-toggle-sub">解剖学・生理学・運動学の知識があやふやな時に</span>
+        </span>
+        <span id="baseArrow" style="font-size:0.85rem; color:var(--muted);">▼ 開く</span>
+      </button>
+      <div id="baseGrid" class="base-grid"></div>
+    </section>
+
+    <footer>
+      ※学習記録はこの端末のブラウザに自動保存されます
+    </footer>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. 全20分野の定義（新しい分野が完成したら published: true に変更するだけ）
+     * =========================================================================
+     */
+    const CATEGORIES = [
+      { id: "D", title: "D. 内部障害系（6分野に細分化）", color: "#0f766e" },
+      { id: "C", title: "C. 運動器・神経系", color: "#2563eb" },
+      { id: "B", title: "B. 心理・精神系", color: "#7c3aed" },
+      { id: "A", title: "A. 基礎・総論系", color: "#475569" },
+      { id: "E", title: "E. ライフステージ・横断領域", color: "#d97706" }
+    ];
+
+    const APPS = [
+      // --- D. 内部障害系 ---
+      {
+        no: "12", cat: "D", icon: "🫁", iconBg: "#eff6ff",
+        name: "12. 呼吸機能障害",
+        desc: "COPD・喘息・肺線維症・呼吸不全・ADL指導",
+        file: "12_respiratory.html",
+        published: true,
+        grades: ["g2", "g3", "g4"],
+        bestKey: "ot_clin12_resp_best_v1",
+        quizKey: "ot_clin12_resp_quiz_v1",
+        quizTotal: 9
+      },
+      {
+        no: "13", cat: "D", icon: "❤️", iconBg: "#fff1f2",
+        name: "13. 循環器・心臓機能障害",
+        desc: "左/右心不全・心筋梗塞・不整脈・DVT・心リハ",
+        file: "13_cardiovascular.html",
+        published: true,
+        grades: ["g2", "g3", "g4"],
+        bestKey: "ot_clin13_cardio_best_v1",
+        quizKey: "ot_clin13_cardio_quiz_v1",
+        quizTotal: 10
+      },
+      {
+        no: "14", cat: "D", icon: "🍽️", iconBg: "#fff7ed",
+        name: "14. 消化管・肝胆膵疾患",
+        desc: "潰瘍性大腸炎・クローン病・肝硬変・イレウス・膵炎",
+        file: "14_digestive.html",
+        published: true,
+        grades: ["g2", "g4"],
+        bestKey: "ot_clin14_gi_best_v1",
+        quizKey: "ot_clin14_gi_quiz_v1",
+        quizTotal: 10
+      },
+      {
+        no: "15", cat: "D", icon: "💧", iconBg: "#f0f9ff",
+        name: "15. 腎・泌尿器疾患",
+        desc: "CKD・血液透析・尿毒症・ネフローゼ・排尿障害",
+        file: "15_renal.html",
+        published: false,
+        grades: ["g2", "g3", "g4"],
+        bestKey: "ot_clin15_renal_best_v1",
+        quizKey: "ot_clin15_renal_quiz_v1",
+        quizTotal: 0
+      },
+      {
+        no: "16", cat: "D", icon: "🩸", iconBg: "#fef2f2",
+        name: "16. 血液・自己免疫疾患",
+        desc: "貧血・白血病・多発性骨髄腫・膠原病（SLE等）",
+        file: "16_hematology.html",
+        published: false,
+        grades: ["g2", "g4"],
+        bestKey: "ot_clin16_heme_best_v1",
+        quizKey: "ot_clin16_heme_quiz_v1",
+        quizTotal: 0
+      },
+      {
+        no: "17", cat: "D", icon: "⚖️", iconBg: "#fefce8",
+        name: "17. 内分泌・代謝疾患",
+        desc: "糖尿病（運動療法・低血糖）・甲状腺・副腎疾患",
+        file: "17_endocrine.html",
+        published: false,
+        grades: ["g2", "g3", "g4"],
+        bestKey: "ot_clin17_endo_best_v1",
+        quizKey: "ot_clin17_endo_quiz_v1",
+        quizTotal: 0
+      },
+
+      // --- C. 運動器・神経系 ---
+      {
+        no: "08", cat: "C", icon: "🦴", iconBg: "#eff6ff",
+        name: "08. 骨関節障害①（外傷・関節症）",
+        desc: "変形性関節症・骨折・脱臼・靱帯損傷・スポーツ障害",
+        file: "08_ortho_trauma.html",
+        published: false,
+        grades: ["g2", "g3", "g4"],
+        bestKey: "ot_clin08_ortho1_best_v1",
+        quizKey: "ot_clin08_ortho1_quiz_v1",
+        quizTotal: 0
+      },
+      {
+        no: "09", cat: "C", icon: "🩻", iconBg: "#eff6ff",
+        name: "09. 骨関節障害②（全身・脊椎・切断）",
+        desc: "関節リウマチ・脊椎疾患・骨粗鬆症・切断",
+        file: "09_ortho_spine.html",
+        published: false,
+        grades: ["g2", "g3", "g4"],
+        bestKey: "ot_clin09_ortho2_best_v1",
+        quizKey: "ot_clin09_ortho2_quiz_v1",
+        quizTotal: 0
+      },
+      {
+        no: "10", cat: "C", icon: "🧠", iconBg: "#eef2ff",
+        name: "10. 中枢神経障害",
+        desc: "脳血管障害・パーキンソン病・脊髄小脳変性症・MS",
+        file: "10_cns.html",
+        published: false,
+        grades: ["g2", "g3", "g4"],
+        bestKey: "ot_clin10_cns_best_v1",
+        quizKey: "ot_clin10_cns_quiz_v1",
+        quizTotal: 0
+      },
+      {
+        no: "11", cat: "C", icon: "⚡", iconBg: "#eef2ff",
+        name: "11. 末梢神経・筋障害",
+        desc: "末梢神経麻痺・GBS・筋ジストロフィー・重症筋無力症",
+        file: "11_pns_muscle.html",
+        published: false,
+        grades: ["g2", "g3", "g4"],
+        bestKey: "ot_clin11_pns_best_v1",
+        quizKey: "ot_clin11_pns_quiz_v1",
+        quizTotal: 0
+      },
+
+      // --- B. 心理・精神系 ---
+      {
+        no: "05", cat: "B", icon: "🧩", iconBg: "#f5f3ff",
+        name: "05. 臨床心理学",
+        desc: "防衛機制・心理検査・心理療法・発達理論",
+        file: "05_psychology.html",
+        published: false,
+        grades: ["g2", "g4"],
+        bestKey: "ot_clin05_psych_best_v1",
+        quizKey: "ot_clin05_psych_quiz_v1",
+        quizTotal: 0
+      },
+      {
+        no: "06", cat: "B", icon: "🌿", iconBg: "#f5f3ff",
+        name: "06. 精神障害①（主要疾患）",
+        desc: "統合失調症・気分障害・認知症・器質性精神障害",
+        file: "06_psychiatry1.html",
+        published: false,
+        grades: ["g2", "g3", "g4"],
+        bestKey: "ot_clin06_psy1_best_v1",
+        quizKey: "ot_clin06_psy1_quiz_v1",
+        quizTotal: 0
+      },
+      {
+        no: "07", cat: "B", icon: "🫧", iconBg: "#f5f3ff",
+        name: "07. 精神障害②（神経症・発達・他）",
+        desc: "不安障害・パーソナリティ障害・依存症・てんかん",
+        file: "07_psychiatry2.html",
+        published: false,
+        grades: ["g2", "g3", "g4"],
+        bestKey: "ot_clin07_psy2_best_v1",
+        quizKey: "ot_clin07_psy2_quiz_v1",
+        quizTotal: 0
+      },
+
+      // --- A. 基礎・総論系 ---
+      {
+        no: "01", cat: "A", icon: "🏥", iconBg: "#f1f5f9",
+        name: "01. 医学概論・保健医療福祉",
+        desc: "医療倫理・個人情報・感染対策・社会保障制度",
+        file: "01_medical_intro.html",
+        published: false,
+        grades: ["g2", "g4"],
+        bestKey: "ot_clin01_intro_best_v1",
+        quizKey: "ot_clin01_intro_quiz_v1",
+        quizTotal: 0
+      },
+      {
+        no: "02", cat: "A", icon: "🔬", iconBg: "#f1f5f9",
+        name: "02. 病理学概論",
+        desc: "循環障害（ショック・DIC）・炎症・腫瘍・免疫",
+        file: "02_pathology.html",
+        published: false,
+        grades: ["g2", "g4"],
+        bestKey: "ot_clin02_patho_best_v1",
+        quizKey: "ot_clin02_patho_quiz_v1",
+        quizTotal: 0
+      },
+      {
+        no: "03", cat: "A", icon: "💊", iconBg: "#f1f5f9",
+        name: "03. 臨床医学総論・検査・薬理学",
+        desc: "バイタル・血液検査・画像検査・薬物療法",
+        file: "03_general_pharm.html",
+        published: false,
+        grades: ["g2", "g3", "g4"],
+        bestKey: "ot_clin03_pharm_best_v1",
+        quizKey: "ot_clin03_pharm_quiz_v1",
+        quizTotal: 0
+      },
+      {
+        no: "04", cat: "A", icon: "♿", iconBg: "#f1f5f9",
+        name: "04. リハビリテーション医学・概論",
+        desc: "ADL評価（BI/FIM）・廃用症候群・ICF・クリニカルパス",
+        file: "04_rehab_med.html",
+        published: false,
+        grades: ["g2", "g3", "g4"],
+        bestKey: "ot_clin04_rehab_best_v1",
+        quizKey: "ot_clin04_rehab_quiz_v1",
+        quizTotal: 0
+      },
+
+      // --- E. ライフステージ・横断領域 ---
+      {
+        no: "18", cat: "E", icon: "👶", iconBg: "#fffbeb",
+        name: "18. 小児・発達障害",
+        desc: "脳性麻痺・二分脊椎・正常発達・発達障害",
+        file: "18_pediatrics.html",
+        published: false,
+        grades: ["g2", "g3", "g4"],
+        bestKey: "ot_clin18_ped_best_v1",
+        quizKey: "ot_clin18_ped_quiz_v1",
+        quizTotal: 0
+      },
+      {
+        no: "19", cat: "E", icon: "🧓", iconBg: "#fffbeb",
+        name: "19. 老年期障害",
+        desc: "サルコペニア・フレイル・ロコモ・高齢者の検査変化",
+        file: "19_geriatrics.html",
+        published: false,
+        grades: ["g3", "g4"],
+        bestKey: "ot_clin19_geri_best_v1",
+        quizKey: "ot_clin19_geri_quiz_v1",
+        quizTotal: 0
+      },
+      {
+        no: "20", cat: "E", icon: "🎗️", iconBg: "#fffbeb",
+        name: "20. 慢性疼痛・がん・その他",
+        desc: "CRPS・がんリハ・疼痛管理・熱傷・皮膚/眼疾患",
+        file: "20_pain_cancer.html",
+        published: false,
+        grades: ["g3", "g4"],
+        bestKey: "ot_clin20_pain_best_v1",
+        quizKey: "ot_clin20_pain_quiz_v1",
+        quizTotal: 0
+      }
+    ];
+
+    // 既存の基礎医学アプリ18種（URL.txtより）
+    const BASE_APPS = [
+      { name: "呼吸器マスター", url: "https://maohsince1966-source.github.io/respiratory_master/" },
+      { name: "心臓マスター", url: "https://maohsince1966-source.github.io/heart_master/" },
+      { name: "消化酵素マスター", url: "https://maohsince1966-source.github.io/digestive_enzymes/" },
+      { name: "内分泌・ホルモン", url: "https://maohsince1966-source.github.io/hormone/" },
+      { name: "代謝・METsマスター", url: "https://maohsince1966-source.github.io/metabolism/" },
+      { name: "排尿・排便マスター", url: "https://maohsince1966-source.github.io/urination_defecation/" },
+      { name: "自律神経マスター", url: "https://maohsince1966-source.github.io/autonomic_nerve/" },
+      { name: "脳神経マスター", url: "https://maohsince1966-source.github.io/cranial_nerve/" },
+      { name: "神経伝導路パズル", url: "https://maohsince1966-source.github.io/nerve-matching/" },
+      { name: "デルマトーム", url: "https://maohsince1966-source.github.io/dermatome/" },
+      { name: "筋マッチング", url: "https://maohsince1966-source.github.io/muscle-matching/" },
+      { name: "筋線維・神経線維", url: "https://maohsince1966-source.github.io/muscle_nerve_fiber/" },
+      { name: "摂食・嚥下マスター", url: "https://maohsince1966-source.github.io/swallowing/" },
+      { name: "姿勢制御マスター", url: "https://maohsince1966-source.github.io/posture_control/" },
+      { name: "骨学マスター", url: "https://maohsince1966-source.github.io/osteology/" },
+      { name: "関節マスター", url: "https://maohsince1966-source.github.io/joint_master/" },
+      { name: "歩行マスター", url: "https://maohsince1966-source.github.io/gait/" },
+      { name: "四肢と体幹の運動", url: "https://maohsince1966-source.github.io/kinesiology/" }
+    ];
+
+    const getJSON = (k, def) => { try { return JSON.parse(localStorage.getItem(k)) || def; } catch { return def; } };
+
+    let currentFilter = "all";
+
+    function renderPortal() {
+      // サマリー集計
+      let publishedCount = 0;
+      let totalSolved = 0;
+      let studiedApps = 0;
+
+      APPS.forEach(app => {
+        if (app.published) publishedCount++;
+        const bestData = getJSON(app.bestKey, {});
+        const quizData = getJSON(app.quizKey, { solved: [], wrong: [] });
+        const solvedLen = Array.isArray(quizData.solved) ? quizData.solved.length : 0;
+        totalSolved += solvedLen;
+        if (bestData.lastStudied || solvedLen > 0) studiedApps++;
+      });
+
+      document.getElementById("sumPublished").textContent = `${publishedCount} / ${APPS.length}`;
+      document.getElementById("sumSolved").textContent = `${totalSolved}問`;
+      document.getElementById("sumStudied").textContent = `${studiedApps}分野`;
+
+      // カテゴリ別描画
+      const container = document.getElementById("appContainer");
+      container.innerHTML = "";
+
+      CATEGORIES.forEach(cat => {
+        let list = APPS.filter(a => a.cat === cat.id);
+        if (currentFilter === "published") list = list.filter(a => a.published);
+        else if (currentFilter !== "all") list = list.filter(a => a.grades.includes(currentFilter));
+
+        if (list.length === 0) return;
+
+        const pubInCat = list.filter(a => a.published).length;
+        const sec = document.createElement("section");
+        sec.className = "cat-section";
+        sec.innerHTML = `
+          <div class="cat-header">
+            <h2 class="cat-title"><span class="cat-dot" style="background:${cat.color}"></span>${cat.title}</h2>
+            <span class="cat-count">公開 ${pubInCat}/${list.length}</span>
+          </div>
+        `;
+
+        const appListEl = document.createElement("div");
+        appListEl.className = "app-list";
+
+        list.forEach(app => {
+          const bestData = getJSON(app.bestKey, {});
+          const quizData = getJSON(app.quizKey, { solved: [], wrong: [] });
+          const solvedLen = Array.isArray(quizData.solved) ? quizData.solved.length : 0;
+
+          const card = document.createElement("a");
+          card.className = `app-card ${app.published ? "published" : "draft"}`;
+          card.href = app.published ? app.file : "javascript:void(0)";
+
+          let metaHtml = "";
+          if (app.published) {
+            const qClass = (app.quizTotal > 0 && solvedLen >= app.quizTotal) ? "ok" : "";
+            metaHtml += `<span class="meta-pill ${qClass}">過去問 ${solvedLen}/${app.quizTotal}問</span>`;
+            if (bestData.lastStudied) {
+              metaHtml += `<span class="meta-pill">最終 ${bestData.lastStudied.slice(5).replace("-", "/")}</span>`;
+            }
+          }
+
+          card.innerHTML = `
+            <div class="app-left">
+              <div class="app-icon" style="background:${app.iconBg}">${app.icon}</div>
+              <div class="app-info">
+                <div class="app-name">${app.name}</div>
+                <div class="app-desc">${app.desc}</div>
+                ${metaHtml ? `<div class="app-meta-row">${metaHtml}</div>` : ""}
+              </div>
+            </div>
+            <div class="app-right">
+              <span class="status-pill ${app.published ? "open" : "soon"}">
+                ${app.published ? "学習 ▶" : "準備中"}
+              </span>
+            </div>
+          `;
+          appListEl.appendChild(card);
+        });
+
+        sec.appendChild(appListEl);
+        container.appendChild(sec);
+      });
+    }
+
+    // フィルタ切替
+    document.querySelectorAll("#filterBar .filter-chip").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll("#filterBar .filter-chip").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderPortal();
+      };
+    });
+
+    // 基礎科目アプリ開閉
+    const baseGrid = document.getElementById("baseGrid");
+    BASE_APPS.forEach(b => {
+      const a = document.createElement("a");
+      a.className = "base-link-btn";
+      a.href = b.url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = b.name;
+      baseGrid.appendChild(a);
+    });
+
+    document.getElementById("baseToggleBtn").onclick = () => {
+      const isOpen = baseGrid.classList.toggle("open");
+      document.getElementById("baseArrow").textContent = isOpen ? "▲ 閉じる" : "▼ 開く";
+    };
+
+    renderPortal();
+  </script>
+</body>
+</html>
