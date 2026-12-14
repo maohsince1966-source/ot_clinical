@@ -228,26 +228,43 @@
       document.getElementById("qBadge").textContent = `${stars}${q.multiSelect ? "・2つ選べ" : ""}`;
       document.getElementById("qText").textContent = q.question;
 
+      // .png / .jpg / .jpeg（大文字含む）を順に自動探索して表示
+      const basePath = q.image.replace(/\.(png|jpg|jpeg)$/i, "");
+      const candidates = [
+        basePath + ".png",
+        basePath + ".jpg",
+        basePath + ".jpeg",
+        basePath + ".PNG",
+        basePath + ".JPG"
+      ];
+      let tryIdx = 0;
+
       const figWrap = document.getElementById("figureWrap");
       figWrap.innerHTML = "";
       const box = document.createElement("div");
       box.className = "figure-box";
       const img = document.createElement("img");
       img.className = "figure-img";
-      img.src = q.image;
       img.alt = `${q.year} 図版`;
       img.onclick = () => {
-        document.getElementById("lightboxImg").src = q.image;
+        document.getElementById("lightboxImg").src = img.src;
         document.getElementById("lightbox").classList.add("open");
       };
       img.onerror = () => {
-        figWrap.innerHTML = `
-          <div class="figure-missing">
-            🖼️ 画像ファイルがまだアップロードされていません<br>
-            リポジトリに以下の名前で画像を追加すると自動表示されます：<br>
-            <code>${q.image}</code>
-          </div>`;
+        tryIdx++;
+        if (tryIdx < candidates.length) {
+          img.src = candidates[tryIdx];
+        } else {
+          figWrap.innerHTML = `
+            <div class="figure-missing">
+              🖼️ 画像ファイルがまだアップロードされていません<br>
+              リポジトリに以下の名前（.png または .jpg）で追加すると自動表示されます：<br>
+              <code>${basePath}.png</code> / <code>${basePath}.jpg</code>
+            </div>`;
+        }
       };
+      img.src = candidates[0];
+
       const hint = document.createElement("div");
       hint.className = "zoom-hint";
       hint.textContent = "🔍 画像をタップすると大きく拡大できます";
