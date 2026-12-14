@@ -201,7 +201,6 @@ window.FIGURE_QUIZ_DATA = [
     explanation: "頸椎MRIから損傷高位（C5付近の圧迫）を読み取ります。C2〜4支配の僧帽筋上部線維（肩すくめ）やC4支配の横隔膜は残存しているため2が正解です。"
   },
   {
-    {
     id: "q44_am15", cat: "other", catLabel: "手の図版", year: "第44回 午前 15",
     difficulty: 2, multiSelect: true, image: "images/q44_am15.png",
     question: "52歳の女性。関節リウマチ。SteinbrockerのステージⅢ、クラスⅡである。図のような手の変形がみられる。手指の変形の種類はどれか。2つ選べ。",
