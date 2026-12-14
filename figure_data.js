@@ -209,7 +209,6 @@ window.FIGURE_QUIZ_DATA = [
     answers: [1, 2],
     explanation: "図では母指のIP関節過伸展・MP関節屈曲による「Z変形」と、第2〜5指のMP関節が尺側へ傾く「尺側偏位」が認められます。スワンネック変形やボタンホール変形も関節リウマチに特徴的な変形ですが、この図の所見ではありません。"
   },
-  },
   {
     id: "q53_pm76", cat: "other", catLabel: "胸部X線", year: "第53回 午後 76",
     difficulty: 2, multiSelect: false, image: "images/q53_pm76.png",
