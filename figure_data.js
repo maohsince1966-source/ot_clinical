@@ -201,12 +201,14 @@ window.FIGURE_QUIZ_DATA = [
     explanation: "頸椎MRIから損傷高位（C5付近の圧迫）を読み取ります。C2〜4支配の僧帽筋上部線維（肩すくめ）やC4支配の横隔膜は残存しているため2が正解です。"
   },
   {
-    id: "q56_pm86", cat: "other", catLabel: "手の写真", year: "第56回 午後 86",
-    difficulty: 1, multiSelect: false, image: "images/q56_pm86.png",
-    question: "関節リウマチ患者の手指の写真を示す。矢印で示す変形はどれか。",
-    choices: ["1. 槌指変形", "2. Charcot関節", "3. Bouchard結節", "4. Heberden結節", "5. スワンネック変形"],
-    answers: [4],
-    explanation: "PIP関節の過伸展とDIP関節の屈曲を呈する白鳥の首状の変形は「スワンネック変形」です（逆にPIP屈曲・DIP過伸展はボタン穴変形）。"
+    {
+    id: "q44_am15", cat: "other", catLabel: "手の図版", year: "第44回 午前 15",
+    difficulty: 2, multiSelect: true, image: "images/q44_am15.png",
+    question: "52歳の女性。関節リウマチ。SteinbrockerのステージⅢ、クラスⅡである。図のような手の変形がみられる。手指の変形の種類はどれか。2つ選べ。",
+    choices: ["1. 槌指", "2. Z変形", "3. 尺側偏位", "4. スワンネック変形", "5. ボタンホール変形"],
+    answers: [1, 2],
+    explanation: "図では母指のIP関節過伸展・MP関節屈曲による「Z変形」と、第2〜5指のMP関節が尺側へ傾く「尺側偏位」が認められます。スワンネック変形やボタンホール変形も関節リウマチに特徴的な変形ですが、この図の所見ではありません。"
+  },
   },
   {
     id: "q53_pm76", cat: "other", catLabel: "胸部X線", year: "第53回 午後 76",
