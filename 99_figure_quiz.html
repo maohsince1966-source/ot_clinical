@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, user-scalable=yes">
-  <title>別枠：図版・画像問題スペシャル｜臨床医学マスター</title>
+  <title>画像問題マスター（全462問）｜臨床医学マスター</title>
   <link rel="stylesheet" href="style.css">
   <style>
     :root {
@@ -12,79 +12,200 @@
       --primary-light: #fffbeb;
       --primary-border: #fde68a;
     }
-    .figure-box {
-      background: #0f172a;
-      border-radius: 12px;
-      padding: 8px;
-      margin-bottom: 12px;
-      text-align: center;
+
+    /* 進捗ダッシュボード */
+    .prog-hero {
+      background: linear-gradient(135deg, #b45309, #d97706);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 15px 14px;
+      box-shadow: 0 4px 12px rgba(180, 83, 9, 0.22);
     }
-    .figure-img {
-      max-width: 100%;
-      max-height: 260px;
-      object-fit: contain;
-      border-radius: 8px;
-      display: block;
-      margin: 0 auto;
-      cursor: zoom-in;
+    .prog-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+    .prog-label { font-size: 0.78rem; font-weight: 800; opacity: 0.92; }
+    .prog-rate { font-size: 1.25rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+    .prog-track {
+      width: 100%;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.26);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 11px;
+    }
+    .prog-fill {
+      height: 100%;
+      width: 0%;
       background: #ffffff;
+      border-radius: 99px;
+      transition: width 0.35s ease;
     }
-    .zoom-hint {
-      font-size: 0.72rem;
-      color: #cbd5e1;
-      font-weight: 700;
-      margin-top: 6px;
+    .prog-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
     }
-    .figure-missing {
-      background: #f8fafc;
-      border: 2px dashed #cbd5e1;
+    .prog-stat {
+      background: rgba(255, 255, 255, 0.16);
       border-radius: 10px;
-      padding: 18px 12px;
-      margin-bottom: 12px;
-      color: var(--muted);
-      font-size: 0.8rem;
-      font-weight: 700;
-      line-height: 1.5;
+      padding: 7px 4px;
       text-align: center;
     }
-    .figure-missing code {
-      display: inline-block;
-      margin-top: 6px;
-      background: #e2e8f0;
-      color: #0f172a;
-      padding: 2px 8px;
-      border-radius: 6px;
+    .prog-num { font-size: 0.95rem; font-weight: 900; line-height: 1.2; font-variant-numeric: tabular-nums; }
+    .prog-sub { font-size: 0.63rem; font-weight: 700; opacity: 0.9; margin-top: 1px; }
+
+    /* フィルタ UI */
+    .filter-row-label {
       font-size: 0.76rem;
-    }
-    .lightbox {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.95);
-      z-index: 9999;
-      flex-direction: column;
+      font-weight: 800;
+      color: var(--muted);
+      margin: 10px 0 6px;
+      display: flex;
+      justify-content: space-between;
       align-items: center;
-      justify-content: center;
-      padding: 14px;
     }
-    .lightbox.open { display: flex; }
-    .lightbox img {
-      max-width: 100%;
-      max-height: 82vh;
-      object-fit: contain;
-      border-radius: 8px;
-      background: #ffffff;
-    }
-    .lightbox-close {
-      margin-top: 14px;
-      background: #ffffff;
-      color: #0f172a;
+    .filter-row-label:first-child { margin-top: 0; }
+    .reset-filter-btn {
+      background: transparent;
       border: none;
-      border-radius: 20px;
-      padding: 9px 22px;
-      font-size: 0.86rem;
+      color: var(--primary-dark);
+      font-size: 0.73rem;
       font-weight: 800;
       cursor: pointer;
+      padding: 2px 6px;
+      text-decoration: underline;
+    }
+    .chip-scroll {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-btn {
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 20px;
+      padding: 6px 11px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+    .chip-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .chip-btn.sub-tag.active {
+      background: #0f766e;
+      border-color: #0f766e;
+      color: #ffffff;
+    }
+    .select-control, .search-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 700;
+      outline: none;
+      font-family: inherit;
+    }
+    .select-control:focus, .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15);
+    }
+    .two-col-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .search-wrap {
+      position: relative;
+    }
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: #e2e8f0;
+      color: #475569;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .search-clear.show { display: flex; }
+
+    .start-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .danger-link-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 6px;
+      text-decoration: underline;
+      align-self: center;
+    }
+    .data-error-box {
+      background: #fee2e2;
+      border: 1.5px solid #f87171;
+      color: #991b1b;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
+    /* プレイ画面 */
+    .play-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 8px 11px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .bookmark-btn {
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--muted);
+      border-radius: 20px;
+      padding: 4px 10px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .bookmark-btn.saved {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #b45309;
     }
     .cat-pill-tag {
       display: inline-block;
@@ -94,7 +215,321 @@
       border-radius: 12px;
       background: #fef3c7;
       color: #92400e;
-      margin-right: 4px;
+    }
+    .multi-badge {
+      background: #ffe4e6;
+      color: #be123c;
+      padding: 2px 9px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+    .q-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .q-year-line {
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    /* 図版エリア */
+    .figure-box {
+      background: #0f172a;
+      border-radius: 12px;
+      padding: 8px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .figure-img {
+      max-width: 100%;
+      max-height: 300px;
+      width: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto;
+      cursor: zoom-in;
+      background: #ffffff;
+    }
+    .zoom-hint {
+      font-size: 0.71rem;
+      color: #cbd5e1;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+    .figure-missing {
+      background: #f8fafc;
+      border: 2px dashed #cbd5e1;
+      border-radius: 10px;
+      padding: 16px 12px;
+      margin-bottom: 12px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.55;
+      text-align: center;
+    }
+    .figure-missing code {
+      display: inline-block;
+      margin-top: 5px;
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+    }
+    .figure-loading {
+      background: #f1f5f9;
+      border-radius: 10px;
+      padding: 28px 12px;
+      margin-bottom: 12px;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    /* 選択肢 */
+    .quiz-choice-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      transition: border-color 0.12s, background-color 0.12s;
+    }
+    .quiz-choice-btn:active { transform: scale(0.99); }
+    .choice-num {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: #e2e8f0;
+      color: #334155;
+      font-size: 0.76rem;
+      font-weight: 900;
+      margin-top: 1px;
+    }
+    .quiz-choice-btn.selected .choice-num { background: var(--primary); color: #ffffff; }
+    .quiz-choice-btn.correct .choice-num { background: var(--success); color: #ffffff; }
+    .quiz-choice-btn.wrong .choice-num { background: var(--danger); color: #ffffff; }
+    .choice-body { flex: 1; min-width: 0; word-break: break-word; }
+
+    .mhlw-note {
+      margin-top: 6px;
+      padding: 6px 9px;
+      background: rgba(255, 255, 255, 0.7);
+      border-left: 3px solid var(--primary);
+      border-radius: 4px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #92400e;
+    }
+
+    .play-nav-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .play-foot-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* 問題一覧画面 */
+    .list-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .list-items {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .list-card {
+      background: var(--card);
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: left;
+      width: 100%;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-family: inherit;
+      transition: border-color 0.12s;
+    }
+    .list-card:active { border-color: var(--primary); background: var(--primary-light); }
+    .list-status {
+      flex: 0 0 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 900;
+      background: #f1f5f9;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .list-status.ok { background: var(--success-light); color: #166534; }
+    .list-status.ng { background: var(--danger-light); color: #991b1b; }
+    .list-body { flex: 1; min-width: 0; }
+    .list-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 2px;
+    }
+    .list-field {
+      font-size: 0.67rem;
+      background: #f1f5f9;
+      color: #475569;
+      padding: 1px 6px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+    .list-q {
+      font-size: 0.78rem;
+      color: var(--text);
+      font-weight: 600;
+      line-height: 1.35;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+    .pager-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .pager-btn {
+      padding: 8px 14px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .pager-btn:disabled { opacity: 0.4; cursor: default; }
+    .pager-info { font-size: 0.78rem; font-weight: 800; color: var(--muted); }
+
+    /* リザルト画面 */
+    .res-wrong-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg);
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 7px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .res-wrong-btn:last-child { margin-bottom: 0; }
+    .res-wrong-head {
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: var(--danger);
+      margin-bottom: 2px;
+    }
+    .res-wrong-q {
+      font-size: 0.76rem;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    /* 全画面拡大モーダル（ズーム対応） */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.96);
+      z-index: 9999;
+      flex-direction: column;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .lightbox-stage {
+      flex: 1;
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .lightbox-stage.zoomed {
+      align-items: flex-start;
+      justify-content: flex-start;
+    }
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      background: #ffffff;
+      border-radius: 6px;
+      display: block;
+      transition: width 0.12s ease;
+    }
+    .lightbox-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 14px 18px;
+      flex-shrink: 0;
+    }
+    .lb-btn {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 20px;
+      padding: 8px 14px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .lb-btn.close {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: #ffffff;
     }
   </style>
 </head>
@@ -102,270 +537,1014 @@
   <div class="container">
     <div class="top-nav">
       <a class="nav-pill" href="index.html">◀ ポータルへ</a>
-      <span class="nav-pill base-link">🖼️ 画像タップで拡大</span>
+      <span class="nav-pill base-link">🔍 画像タップで拡大</span>
     </div>
 
     <header>
       <div class="header-title-wrap">
         <h1>図版・画像問題スペシャル</h1>
-        <span class="header-sub">第43〜61回 臨床医学系 全33問網羅</span>
+        <span id="headerSub" class="header-sub">OT国試 第41〜61回 画像問題演習</span>
       </div>
       <button id="soundToggle" class="sound-btn" type="button">🔊 音 ON</button>
     </header>
 
+    <!-- データ読み込みエラー表示 -->
+    <div id="dataError" class="data-error-box" style="display:none;"></div>
+
+    <!-- ==========================================
+         1. スタート画面（進捗・絞り込み・出題設定）
+         ========================================== -->
     <section id="startScreen" class="screen active">
-      <div class="section-card">
-        <p class="section-title">📂 カテゴリで絞り込む（全33問）</p>
-        <div class="filter-chips" id="catFilters">
-          <button class="filter-chip active" type="button" data-cat="all">すべて（33問）</button>
-          <button class="filter-chip" type="button" data-cat="ecg">心電図（10問）</button>
-          <button class="filter-chip" type="button" data-cat="brain">頭部CT・MRI（12問）</button>
-          <button class="filter-chip" type="button" data-cat="other">胸部・脊椎・骨関節ほか（11問）</button>
-          <button class="filter-chip" type="button" data-cat="wrong">ミスした問題</button>
+      <div class="prog-hero">
+        <div class="prog-top">
+          <span class="prog-label">全体の攻略状況</span>
+          <span id="progRate" class="prog-rate">0%</span>
+        </div>
+        <div class="prog-track"><div id="progFill" class="prog-fill"></div></div>
+        <div class="prog-grid">
+          <div class="prog-stat"><div id="statSolved" class="prog-num">0</div><div class="prog-sub">正解済み</div></div>
+          <div class="prog-stat"><div id="statUnsolved" class="prog-num">0</div><div class="prog-sub">未解答</div></div>
+          <div class="prog-stat"><div id="statWrong" class="prog-num">0</div><div class="prog-sub">要復習</div></div>
+          <div class="prog-stat"><div id="statBookmark" class="prog-num">0</div><div class="prog-sub">★付箋</div></div>
         </div>
       </div>
 
       <div class="section-card">
-        <p class="section-title">💡 学習のポイント</p>
-        <div style="font-size:0.82rem; color:var(--text); line-height:1.6;">
-          ・心電図の波形やCT/MRIの細かい病巣を確認したいときは、<strong>画像をタップすると全画面で拡大</strong>できます。<br>
-          ・間違えた問題は自動記録され、「ミスした問題」から何度でも解き直せます。
+        <div class="filter-row-label">
+          <span>① 学習状態で絞り込む</span>
+          <button id="resetFiltersBtn" class="reset-filter-btn" type="button">条件をリセット</button>
+        </div>
+        <div class="chip-scroll" id="statusChips">
+          <button class="chip-btn active" type="button" data-status="all">すべて</button>
+          <button class="chip-btn" type="button" data-status="unsolved">未解答</button>
+          <button class="chip-btn" type="button" data-status="wrong">ミスした問題</button>
+          <button class="chip-btn" type="button" data-status="bookmark">★ 付箋</button>
+        </div>
+
+        <div class="filter-row-label"><span>② 画像タイプで素早く抽出</span></div>
+        <div class="chip-scroll" id="tagChips">
+          <button class="chip-btn sub-tag active" type="button" data-tag="all">指定なし</button>
+          <button class="chip-btn sub-tag" type="button" data-tag="ecg">心電図</button>
+          <button class="chip-btn sub-tag" type="button" data-tag="ctmri">CT・MRI</button>
+          <button class="chip-btn sub-tag" type="button" data-tag="xray">X線</button>
+          <button class="chip-btn sub-tag" type="button" data-tag="rom">ROM</button>
+          <button class="chip-btn sub-tag" type="button" data-tag="mmt">MMT</button>
+        </div>
+
+        <div class="filter-row-label"><span>③ 分野・細分類</span></div>
+        <select id="catSelect" class="select-control"></select>
+        <div id="subCatWrap" style="margin-top:8px; display:none;">
+          <select id="subCatSelect" class="select-control"></select>
+        </div>
+
+        <div class="filter-row-label"><span>④ 実施回</span></div>
+        <select id="examSelect" class="select-control"></select>
+
+        <div class="filter-row-label"><span>⑤ キーワード検索（問題文・解説・ID）</span></div>
+        <div class="search-wrap">
+          <input id="keywordInput" class="search-input" type="text" placeholder="例：心筋梗塞、Parkinson、q58_pm03">
+          <button id="searchClearBtn" class="search-clear" type="button" aria-label="検索をクリア">×</button>
+        </div>
+
+        <div class="filter-row-label"><span>⑥ 出題順と問題数</span></div>
+        <div class="two-col-controls">
+          <select id="orderSelect" class="select-control">
+            <option value="newest">新しい回順</option>
+            <option value="oldest">古い回順</option>
+            <option value="random">ランダム</option>
+          </select>
+          <select id="countSelect" class="select-control">
+            <option value="10">10問</option>
+            <option value="20">20問</option>
+            <option value="30">30問</option>
+            <option value="all" selected>すべて</option>
+          </select>
         </div>
       </div>
 
-      <button id="startBtn" class="primary-btn" type="button">画像問題演習をスタート！</button>
-      <div id="progressInfo" class="best-record"></div>
+      <div class="start-actions">
+        <button id="startBtn" class="primary-btn" type="button">演習をスタート！</button>
+        <button id="openListBtn" class="secondary-btn" type="button">📋 該当問題の一覧から選ぶ</button>
+        <button id="resetProgressBtn" class="danger-link-btn" type="button">学習記録（正解・ミス・付箋）をリセット</button>
+      </div>
     </section>
 
-    <section id="playScreen" class="screen">
+    <!-- ==========================================
+         2. 問題一覧画面
+         ========================================== -->
+    <section id="listScreen" class="screen">
       <div class="section-card">
-        <div class="q-meta">
-          <span id="qNumber"></span>
-          <span id="qBadge" class="q-badge"></span>
+        <div class="list-header-bar">
+          <span id="listCountLabel">該当 0問</span>
+          <button id="listBackBtn" class="pager-btn" type="button">◀ 条件に戻る</button>
         </div>
+      </div>
+      <div id="listItems" class="list-items"></div>
+      <div id="pagerRow" class="pager-row" style="display:none;">
+        <button id="prevPageBtn" class="pager-btn" type="button">◀ 前へ</button>
+        <span id="pagerInfo" class="pager-info">1 / 1</span>
+        <button id="nextPageBtn" class="pager-btn" type="button">次へ ▶</button>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         3. プレイ画面
+         ========================================== -->
+    <section id="playScreen" class="screen">
+      <div class="play-topbar">
+        <span id="qProgress">1 / 10</span>
+        <span id="qSessionScore" style="color:var(--muted);">正解 0</span>
+        <button id="bookmarkBtn" class="bookmark-btn" type="button">☆ 付箋</button>
+      </div>
+
+      <div class="section-card">
+        <div class="q-header-row">
+          <span id="qFieldBadge" class="cat-pill-tag"></span>
+          <span id="qMultiBadge" class="multi-badge" style="display:none;">2つ選べ</span>
+        </div>
+        <div id="qYearLine" class="q-year-line"></div>
+
         <div id="figureWrap"></div>
+
         <div id="qText" class="q-text"></div>
         <div id="qChoices" class="quiz-choices"></div>
+
         <button id="qSubmitBtn" class="primary-btn" type="button">解答する</button>
         <div id="qExp" class="quiz-exp"></div>
-        <button id="qNextBtn" class="primary-btn" type="button" style="display:none; margin-top:10px;">次の問題へ ▶</button>
+
+        <div class="play-nav-row">
+          <button id="qPrevBtn" class="secondary-btn" type="button">◀ 前の問題</button>
+          <button id="qNextBtn" class="primary-btn" type="button" style="padding:12px;">次の問題 ▶</button>
+        </div>
       </div>
-      <button id="quitBtn" class="secondary-btn" type="button">タイトルに戻る</button>
+
+      <div class="play-foot-row">
+        <button id="playToListBtn" class="secondary-btn" type="button">📋 一覧へ</button>
+        <button id="quitBtn" class="secondary-btn" type="button">条件選択に戻る</button>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         4. リザルト画面
+         ========================================== -->
+    <section id="resultScreen" class="screen">
+      <div class="result-hero">
+        <div style="font-size:0.82rem; font-weight:700; color:var(--muted);">セッション結果</div>
+        <div id="rankBadge" class="rank-badge S">S</div>
+        <div id="resultSub" style="font-size:0.86rem; font-weight:800;"></div>
+        <div class="stats-row">
+          <div>正解数<strong id="resScore">0 / 0</strong></div>
+          <div>正答率<strong id="resRate">0%</strong></div>
+          <div>所要時間<strong id="resTime">0秒</strong></div>
+        </div>
+      </div>
+
+      <div id="resWrongSection" class="section-card" style="display:none;">
+        <p class="section-title">今回ミスした問題（タップで復習）</p>
+        <div id="resWrongList"></div>
+      </div>
+
+      <button id="resRetryWrongBtn" class="weak-btn" type="button" style="display:none;">🔥 今回ミスした問題だけ復習する</button>
+      <button id="resRetrySameBtn" class="primary-btn" type="button">同じ条件でもう一度</button>
+      <button id="resHomeBtn" class="secondary-btn" type="button">条件選択に戻る</button>
     </section>
   </div>
 
-  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
-    <img id="lightboxImg" src="" alt="拡大画像">
-    <button id="lightboxClose" class="lightbox-close" type="button">✕ 閉じる</button>
+  <!-- 全画面ズーム対応モーダル -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="画像拡大表示">
+    <div class="lightbox-top">
+      <span id="lightboxTitle"></span>
+      <span id="lightboxScale">100%</span>
+    </div>
+    <div id="lightboxStage" class="lightbox-stage">
+      <img id="lightboxImg" class="lightbox-img" src="" alt="拡大画像">
+    </div>
+    <div class="lightbox-controls">
+      <button id="lbZoomOut" class="lb-btn" type="button">− 縮小</button>
+      <button id="lbZoomReset" class="lb-btn" type="button">100%</button>
+      <button id="lbZoomIn" class="lb-btn" type="button">＋ 拡大</button>
+      <button id="lbClose" class="lb-btn close" type="button">✕ 閉じる</button>
+    </div>
   </div>
 
   <script src="figure_data.js"></script>
   <script>
-    const STORAGE_KEY = "ot_clin99_figure_quiz_v1";
-    const DATA = window.FIGURE_QUIZ_DATA || [];
+    (function () {
+      const STORAGE_KEY = "ot_clin99_figure_quiz_v1";
+      const DATA = Array.isArray(window.FIGURE_QUIZ_DATA) ? window.FIGURE_QUIZ_DATA : null;
 
-    let soundOn = true, audioCtx = null;
-    function playSound(type) {
-      if (!soundOn) return;
-      try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === "suspended") audioCtx.resume();
-        const now = audioCtx.currentTime;
-        const tone = (f, d, w, v, dl = 0) => {
-          const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-          o.type = w; o.frequency.setValueAtTime(f, now + dl);
-          g.gain.setValueAtTime(v, now + dl);
-          g.gain.exponentialRampToValueAtTime(0.001, now + dl + d);
-          o.connect(g); g.connect(audioCtx.destination);
-          o.start(now + dl); o.stop(now + dl + d);
-        };
-        if (type === "tap") tone(540, 0.05, "sine", 0.06);
-        else if (type === "ok") { tone(659.25, 0.1, "sine", 0.12, 0); tone(880, 0.18, "sine", 0.13, 0.07); }
-        else if (type === "ng") { tone(210, 0.16, "sawtooth", 0.1, 0); tone(165, 0.2, "sawtooth", 0.1, 0.09); }
-      } catch {}
-    }
-
-    const getJSON = (k, def) => { try { return JSON.parse(localStorage.getItem(k)) || def; } catch { return def; } };
-    const setJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
-
-    let selectedCat = "all", pool = [], idx = 0, selected = new Set(), answered = false;
-
-    function showScreen(id) {
-      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
-      document.getElementById(id).classList.add("active");
-      window.scrollTo({ top: 0, behavior: "instant" });
-    }
-
-    function updateProgressUI() {
-      const prog = getJSON(STORAGE_KEY, { solved: [], wrong: [] });
-      document.getElementById("progressInfo").textContent =
-        `正解済み：${prog.solved.length} / ${DATA.length}問（要復習：${prog.wrong.length}問）`;
-    }
-
-    function startQuiz() {
-      playSound("tap");
-      const prog = getJSON(STORAGE_KEY, { solved: [], wrong: [] });
-      if (selectedCat === "all") pool = DATA;
-      else if (selectedCat === "wrong") pool = DATA.filter(q => prog.wrong.includes(q.id));
-      else pool = DATA.filter(q => q.cat === selectedCat);
-
-      if (!pool.length) {
-        alert("該当する問題がありません（すべて正解済みです！）。");
+      if (!DATA || DATA.length === 0) {
+        const err = document.getElementById("dataError");
+        err.style.display = "block";
+        err.textContent = "問題データ（figure_data.js）が読み込めませんでした。99_figure_quiz.html と同じ階層に figure_data.js が置かれているか、ファイルに構文エラーがないか確認してください。";
+        document.getElementById("startScreen").classList.remove("active");
         return;
       }
-      idx = 0;
-      showScreen("playScreen");
-      renderQ();
-    }
 
-    function renderQ() {
-      const q = pool[idx];
-      selected = new Set();
-      answered = false;
+      const DATA_BY_ID = Object.create(null);
+      DATA.forEach(q => { DATA_BY_ID[q.id] = q; });
 
-      const stars = q.difficulty === 1 ? "★☆☆" : q.difficulty === 2 ? "★★☆" : "★★★";
-      document.getElementById("qNumber").innerHTML = `<span class="cat-pill-tag">${q.catLabel}</span>問題 ${idx + 1} / ${pool.length}（${q.year}）`;
-      document.getElementById("qBadge").textContent = `${stars}${q.multiSelect ? "・2つ選べ" : ""}`;
-      document.getElementById("qText").textContent = q.question;
+      // 拡張子自動探索候補（jpg と png を優先、大文字・jpegにも対応）
+      const EXT_CANDIDATES = [".jpg", ".png", ".JPG", ".PNG", ".jpeg", ".JPEG"];
+      const resolvedImgCache = Object.create(null);
 
-      // .png / .jpg / .jpeg（大文字含む）を順に自動探索して表示
-      const basePath = q.image.replace(/\.(png|jpg|jpeg)$/i, "");
-      const candidates = [
-        basePath + ".png",
-        basePath + ".jpg",
-        basePath + ".jpeg",
-        basePath + ".PNG",
-        basePath + ".JPG"
-      ];
-      let tryIdx = 0;
+      // ヘッダー副題をデータに合わせて動的表示
+      const exams = [...new Set(DATA.map(q => q.exam))].sort((a, b) => b - a);
+      const minExam = exams[exams.length - 1];
+      const maxExam = exams[0];
+      document.getElementById("headerSub").textContent =
+        `OT国試 第${minExam}〜${maxExam}回 全${DATA.length}問（jpg/png対応）`;
 
-      const figWrap = document.getElementById("figureWrap");
-      figWrap.innerHTML = "";
-      const box = document.createElement("div");
-      box.className = "figure-box";
-      const img = document.createElement("img");
-      img.className = "figure-img";
-      img.alt = `${q.year} 図版`;
-      img.onclick = () => {
-        document.getElementById("lightboxImg").src = img.src;
-        document.getElementById("lightbox").classList.add("open");
-      };
-      img.onerror = () => {
-        tryIdx++;
-        if (tryIdx < candidates.length) {
-          img.src = candidates[tryIdx];
-        } else {
-          figWrap.innerHTML = `
-            <div class="figure-missing">
-              🖼️ 画像ファイルがまだアップロードされていません<br>
-              リポジトリに以下の名前（.png または .jpg）で追加すると自動表示されます：<br>
-              <code>${basePath}.png</code> / <code>${basePath}.jpg</code>
-            </div>`;
+      // サウンド
+      let soundOn = true, audioCtx = null;
+      function playSound(type) {
+        if (!soundOn) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const now = audioCtx.currentTime;
+          const tone = (f, d, w, v, dl = 0) => {
+            const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+            o.type = w; o.frequency.setValueAtTime(f, now + dl);
+            g.gain.setValueAtTime(v, now + dl);
+            g.gain.exponentialRampToValueAtTime(0.001, now + dl + d);
+            o.connect(g); g.connect(audioCtx.destination);
+            o.start(now + dl); o.stop(now + dl + d);
+          };
+          if (type === "tap") tone(540, 0.05, "sine", 0.06);
+          else if (type === "ok") { tone(659.25, 0.1, "sine", 0.12, 0); tone(880, 0.18, "sine", 0.13, 0.07); }
+          else if (type === "ng") { tone(210, 0.16, "sawtooth", 0.1, 0); tone(165, 0.2, "sawtooth", 0.1, 0.09); }
+          else if (type === "clear") {
+            tone(523.25, 0.11, "sine", 0.12, 0); tone(659.25, 0.11, "sine", 0.12, 0.09);
+            tone(783.99, 0.11, "sine", 0.12, 0.18); tone(1046.5, 0.34, "sine", 0.14, 0.27);
+          }
+        } catch {}
+      }
+
+      // ストレージ
+      function loadProg() {
+        try {
+          const p = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+          return {
+            solved: Array.isArray(p.solved) ? p.solved.filter(id => DATA_BY_ID[id]) : [],
+            wrong: Array.isArray(p.wrong) ? p.wrong.filter(id => DATA_BY_ID[id]) : [],
+            bookmarks: Array.isArray(p.bookmarks) ? p.bookmarks.filter(id => DATA_BY_ID[id]) : [],
+            lastStudied: p.lastStudied || ""
+          };
+        } catch {
+          return { solved: [], wrong: [], bookmarks: [], lastStudied: "" };
         }
-      };
-      img.src = candidates[0];
+      }
+      function saveProg(p) {
+        try {
+          p.lastStudied = new Date().toISOString().slice(0, 10);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(p));
+        } catch {}
+      }
 
-      const hint = document.createElement("div");
-      hint.className = "zoom-hint";
-      hint.textContent = "🔍 画像をタップすると大きく拡大できます";
-      box.appendChild(img);
-      box.appendChild(hint);
-      figWrap.appendChild(box);
+      // HTML エスケープ（<AIS> や A > B などの記号をそのまま安全に表示）
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, ch => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[ch]));
+      }
 
-      const wrap = document.getElementById("qChoices");
-      wrap.innerHTML = "";
-      q.choices.forEach((ch, i) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "quiz-choice-btn";
-        btn.textContent = ch;
-        btn.onclick = () => {
-          if (answered) return;
-          playSound("tap");
-          if (q.multiSelect) {
-            if (selected.has(i)) { selected.delete(i); btn.classList.remove("selected"); }
-            else if (selected.size < 2) { selected.add(i); btn.classList.add("selected"); }
-          } else {
-            selected.clear();
-            wrap.querySelectorAll(".quiz-choice-btn").forEach(b => b.classList.remove("selected"));
-            selected.add(i);
+      function shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      // 画像タイプ判定（データ内容に基づく厳密な抽出）
+      function matchesTag(q, tag) {
+        if (tag === "all") return true;
+        if (tag === "ecg") return q.question.includes("心電図");
+        if (tag === "ctmri") return q.question.includes("CT") || q.question.includes("MRI");
+        if (tag === "xray") return q.question.includes("エックス線") || q.question.includes("X線");
+        if (tag === "rom") return q.subCat === "ROM";
+        if (tag === "mmt") return q.subCat === "MMT";
+        return true;
+      }
+
+      // 画面状態
+      const filter = { status: "all", tag: "all", cat: "all", subCat: "all", exam: "all", keyword: "" };
+      let listPage = 0;
+      const LIST_PAGE_SIZE = 40;
+      let listSource = [];
+      let pool = [];
+      let currentIdx = 0;
+      let selected = new Set();
+      let sessionMap = Object.create(null); // id -> { answered, selArr, ok }
+      let sessionStartMs = 0;
+      let returnScreenAfterPlay = "startScreen";
+      let renderToken = 0;
+      let lbScale = 1;
+
+      function showScreen(id) {
+        document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+        document.getElementById(id).classList.add("active");
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+
+      // セレクトボックス初期化
+      function initSelectors() {
+        // タグ件数表示
+        document.querySelectorAll("#tagChips .chip-btn").forEach(btn => {
+          const tag = btn.dataset.tag;
+          if (tag === "all") return;
+          const cnt = DATA.filter(q => matchesTag(q, tag)).length;
+          const baseName = { ecg: "心電図", ctmri: "CT・MRI", xray: "X線", rom: "ROM", mmt: "MMT" }[tag];
+          btn.textContent = `${baseName} (${cnt})`;
+        });
+
+        // 大分類分野
+        const catCounts = {};
+        DATA.forEach(q => { catCounts[q.cat] = (catCounts[q.cat] || 0) + 1; });
+        const catSel = document.getElementById("catSelect");
+        catSel.innerHTML = `<option value="all">すべての分野（${DATA.length}問）</option>`;
+        Object.entries(catCounts)
+          .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "ja"))
+          .forEach(([c, n]) => {
+            const opt = document.createElement("option");
+            opt.value = c;
+            opt.textContent = `${c}（${n}問）`;
+            catSel.appendChild(opt);
+          });
+
+        // 実施回
+        const examSel = document.getElementById("examSelect");
+        examSel.innerHTML = `<option value="all">すべての回（第${minExam}〜${maxExam}回・${DATA.length}問）</option>`;
+        const recent5 = DATA.filter(q => q.exam >= maxExam - 4).length;
+        const recent10 = DATA.filter(q => q.exam >= maxExam - 9).length;
+        const opt5 = document.createElement("option");
+        opt5.value = "recent5";
+        opt5.textContent = `直近5回（第${maxExam - 4}〜${maxExam}回・${recent5}問）`;
+        examSel.appendChild(opt5);
+        const opt10 = document.createElement("option");
+        opt10.value = "recent10";
+        opt10.textContent = `直近10回（第${maxExam - 9}〜${maxExam}回・${recent10}問）`;
+        examSel.appendChild(opt10);
+
+        exams.forEach(ex => {
+          const n = DATA.filter(q => q.exam === ex).length;
+          const opt = document.createElement("option");
+          opt.value = String(ex);
+          opt.textContent = `第${ex}回（${n}問）`;
+          examSel.appendChild(opt);
+        });
+      }
+
+      function updateSubCatSelect() {
+        const wrap = document.getElementById("subCatWrap");
+        const sel = document.getElementById("subCatSelect");
+        if (filter.cat === "all") {
+          wrap.style.display = "none";
+          filter.subCat = "all";
+          return;
+        }
+        const subCounts = {};
+        DATA.filter(q => q.cat === filter.cat && q.subCat).forEach(q => {
+          subCounts[q.subCat] = (subCounts[q.subCat] || 0) + 1;
+        });
+        const keys = Object.keys(subCounts);
+        if (keys.length <= 1) {
+          wrap.style.display = "none";
+          filter.subCat = "all";
+          return;
+        }
+        const totalInCat = DATA.filter(q => q.cat === filter.cat).length;
+        sel.innerHTML = `<option value="all">${filter.cat} のすべて（${totalInCat}問）</option>`;
+        keys.sort((a, b) => subCounts[b] - subCounts[a] || a.localeCompare(b, "ja")).forEach(sc => {
+          const opt = document.createElement("option");
+          opt.value = sc;
+          opt.textContent = `${sc}（${subCounts[sc]}問）`;
+          sel.appendChild(opt);
+        });
+        sel.value = filter.subCat;
+        wrap.style.display = "block";
+      }
+
+      function getFilteredQuestions() {
+        const prog = loadProg();
+        const solvedSet = new Set(prog.solved);
+        const wrongSet = new Set(prog.wrong);
+        const bmSet = new Set(prog.bookmarks);
+        const kwTokens = filter.keyword.trim().toLowerCase().split(/\s+/).filter(Boolean);
+
+        return DATA.filter(q => {
+          if (filter.status === "unsolved" && (solvedSet.has(q.id) || wrongSet.has(q.id))) return false;
+          if (filter.status === "wrong" && !wrongSet.has(q.id)) return false;
+          if (filter.status === "bookmark" && !bmSet.has(q.id)) return false;
+          if (!matchesTag(q, filter.tag)) return false;
+          if (filter.cat !== "all" && q.cat !== filter.cat) return false;
+          if (filter.subCat !== "all" && q.subCat !== filter.subCat) return false;
+          if (filter.exam === "recent5" && q.exam < maxExam - 4) return false;
+          else if (filter.exam === "recent10" && q.exam < maxExam - 9) return false;
+          else if (filter.exam !== "all" && filter.exam !== "recent5" && filter.exam !== "recent10" && String(q.exam) !== filter.exam) return false;
+
+          if (kwTokens.length > 0) {
+            const hay = `${q.id} ${q.year} ${q.field} ${q.question} ${q.choices.join(" ")} ${q.explanation}`.toLowerCase();
+            if (!kwTokens.every(tok => hay.includes(tok))) return false;
+          }
+          return true;
+        });
+      }
+
+      function updateDashboardAndCounts() {
+        const prog = loadProg();
+        const solvedSet = new Set(prog.solved);
+        const wrongSet = new Set(prog.wrong);
+        const unsolvedCount = DATA.filter(q => !solvedSet.has(q.id) && !wrongSet.has(q.id)).length;
+        const pct = Math.round((prog.solved.length / DATA.length) * 100);
+
+        document.getElementById("progRate").textContent = `${pct}%`;
+        document.getElementById("progFill").style.width = `${pct}%`;
+        document.getElementById("statSolved").textContent = `${prog.solved.length}`;
+        document.getElementById("statUnsolved").textContent = `${unsolvedCount}`;
+        document.getElementById("statWrong").textContent = `${prog.wrong.length}`;
+        document.getElementById("statBookmark").textContent = `${prog.bookmarks.length}`;
+
+        const matched = getFilteredQuestions();
+        const countVal = document.getElementById("countSelect").value;
+        const willAsk = countVal === "all" ? matched.length : Math.min(matched.length, Number(countVal));
+        const startBtn = document.getElementById("startBtn");
+        const listBtn = document.getElementById("openListBtn");
+
+        if (matched.length === 0) {
+          startBtn.textContent = "該当する問題がありません";
+          startBtn.disabled = true;
+          startBtn.style.opacity = "0.55";
+          listBtn.disabled = true;
+          listBtn.style.opacity = "0.55";
+          listBtn.textContent = "📋 該当問題の一覧（0問）";
+        } else {
+          startBtn.disabled = false;
+          startBtn.style.opacity = "1";
+          startBtn.textContent = willAsk < matched.length
+            ? `演習スタート（${willAsk}問出題 / 該当${matched.length}問）`
+            : `演習スタート（${matched.length}問）`;
+          listBtn.disabled = false;
+          listBtn.style.opacity = "1";
+          listBtn.textContent = `📋 該当問題の一覧から選ぶ（${matched.length}問）`;
+        }
+      }
+
+      // 問題一覧描画
+      function openListScreen() {
+        const matched = getFilteredQuestions();
+        if (!matched.length) return;
+        const order = document.getElementById("orderSelect").value;
+        listSource = order === "oldest" ? [...matched].reverse() : matched;
+        listPage = 0;
+        renderListPage();
+        showScreen("listScreen");
+      }
+
+      function renderListPage() {
+        const prog = loadProg();
+        const solvedSet = new Set(prog.solved);
+        const wrongSet = new Set(prog.wrong);
+        const bmSet = new Set(prog.bookmarks);
+
+        const totalPages = Math.max(1, Math.ceil(listSource.length / LIST_PAGE_SIZE));
+        if (listPage >= totalPages) listPage = totalPages - 1;
+        const start = listPage * LIST_PAGE_SIZE;
+        const slice = listSource.slice(start, start + LIST_PAGE_SIZE);
+
+        document.getElementById("listCountLabel").textContent =
+          `該当 ${listSource.length}問（${start + 1}〜${start + slice.length}件を表示）`;
+
+        const container = document.getElementById("listItems");
+        container.innerHTML = "";
+        slice.forEach((q, offset) => {
+          const isOk = solvedSet.has(q.id);
+          const isNg = wrongSet.has(q.id);
+          const isBm = bmSet.has(q.id);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "list-card";
+          btn.innerHTML = `
+            <span class="list-status ${isOk ? "ok" : isNg ? "ng" : ""}">${isOk ? "✓" : isNg ? "!" : "・"}</span>
+            <span class="list-body">
+              <span class="list-meta">
+                <span>${esc(q.year)}</span>
+                <span class="list-field">${esc(q.field)}</span>
+                ${q.multiSelect ? `<span class="list-field" style="background:#ffe4e6;color:#be123c;">2つ</span>` : ""}
+                ${isBm ? `<span>★</span>` : ""}
+              </span>
+              <span class="list-q">${esc(q.question)}</span>
+            </span>`;
+          btn.onclick = () => {
+            playSound("tap");
+            startSession(listSource, start + offset, "listScreen");
+          };
+          container.appendChild(btn);
+        });
+
+        const pager = document.getElementById("pagerRow");
+        if (totalPages > 1) {
+          pager.style.display = "flex";
+          document.getElementById("pagerInfo").textContent = `${listPage + 1} / ${totalPages}`;
+          document.getElementById("prevPageBtn").disabled = listPage === 0;
+          document.getElementById("nextPageBtn").disabled = listPage >= totalPages - 1;
+        } else {
+          pager.style.display = "none";
+        }
+      }
+
+      // セッション開始
+      function startSession(questions, startAtIndex, returnTo) {
+        pool = questions;
+        currentIdx = startAtIndex || 0;
+        sessionMap = Object.create(null);
+        sessionStartMs = Date.now();
+        returnScreenAfterPlay = returnTo || "startScreen";
+        showScreen("playScreen");
+        renderQuestion();
+      }
+
+      function startFilteredQuiz() {
+        playSound("tap");
+        const matched = getFilteredQuestions();
+        if (!matched.length) return;
+        const order = document.getElementById("orderSelect").value;
+        let ordered = order === "random" ? shuffle(matched)
+          : order === "oldest" ? [...matched].reverse() : [...matched];
+        const countVal = document.getElementById("countSelect").value;
+        if (countVal !== "all") ordered = ordered.slice(0, Number(countVal));
+        startSession(ordered, 0, "startScreen");
+      }
+
+      // 画像の拡張子自動探索（.jpg / .png / .JPG / .PNG / .jpeg / .JPEG + fallbackImage）
+      function loadFigureImage(q, wrap, token) {
+        wrap.innerHTML = "";
+        const cached = resolvedImgCache[q.id];
+
+        const buildViewer = (src) => {
+          if (token !== renderToken) return;
+          wrap.innerHTML = "";
+          const box = document.createElement("div");
+          box.className = "figure-box";
+          const img = document.createElement("img");
+          img.className = "figure-img";
+          img.alt = `${q.year} 図版`;
+          img.src = src;
+          img.onclick = () => openLightbox(src, `${q.year}（${q.field}）`);
+          const hint = document.createElement("div");
+          hint.className = "zoom-hint";
+          hint.textContent = "🔍 画像をタップすると拡大・ズームできます";
+          box.appendChild(img);
+          box.appendChild(hint);
+          wrap.appendChild(box);
+        };
+
+        if (cached === "MISSING") {
+          showMissing(q, wrap);
+          return;
+        }
+        if (cached) {
+          buildViewer(cached);
+          return;
+        }
+
+        const loading = document.createElement("div");
+        loading.className = "figure-loading";
+        loading.textContent = "🖼️ 画像を読み込み中…";
+        wrap.appendChild(loading);
+
+        const bases = [q.image];
+        if (q.fallbackImage) bases.push(q.fallbackImage);
+        const candidates = [];
+        bases.forEach(b => {
+          const stem = b.replace(/\.(png|jpg|jpeg)$/i, "");
+          EXT_CANDIDATES.forEach(ext => candidates.push(stem + ext));
+        });
+
+        let i = 0;
+        const tryNext = () => {
+          if (token !== renderToken) return;
+          if (i >= candidates.length) {
+            resolvedImgCache[q.id] = "MISSING";
+            showMissing(q, wrap);
+            return;
+          }
+          const url = candidates[i++];
+          const probe = new Image();
+          probe.onload = () => {
+            resolvedImgCache[q.id] = url;
+            buildViewer(url);
+          };
+          probe.onerror = tryNext;
+          probe.src = url;
+        };
+        tryNext();
+      }
+
+      function showMissing(q, wrap) {
+        const stem = q.image.replace(/\.(png|jpg|jpeg)$/i, "");
+        const extra = q.fallbackImage
+          ? `<br>または共通図版 <code>${esc(q.fallbackImage)}.jpg</code> / <code>${esc(q.fallbackImage)}.png</code>`
+          : "";
+        wrap.innerHTML = `
+          <div class="figure-missing">
+            🖼️ 画像ファイルが見つかりませんでした<br>
+            <code>images/</code> フォルダ内に以下を配置してください：<br>
+            <code>${esc(stem)}.jpg</code> / <code>${esc(stem)}.png</code>${extra}
+          </div>`;
+      }
+
+      function updateSessionScoreBar() {
+        let okCount = 0, ansCount = 0;
+        Object.values(sessionMap).forEach(r => {
+          if (r.answered) { ansCount++; if (r.ok) okCount++; }
+        });
+        document.getElementById("qSessionScore").textContent = `正解 ${okCount}/${ansCount}`;
+      }
+
+      function updateSubmitButtonLabel(q, rec) {
+        const btn = document.getElementById("qSubmitBtn");
+        if (rec && rec.answered) {
+          btn.style.display = "none";
+          return;
+        }
+        btn.style.display = "block";
+        btn.textContent = q.multiSelect
+          ? `解答する（${selected.size} / 2 選択中）`
+          : "解答する";
+      }
+
+      function renderQuestion() {
+        renderToken++;
+        const myToken = renderToken;
+        const q = pool[currentIdx];
+        const rec = sessionMap[q.id];
+        selected = rec ? new Set(rec.selArr) : new Set();
+
+        document.getElementById("qProgress").textContent = `${currentIdx + 1} / ${pool.length}`;
+        updateSessionScoreBar();
+
+        const prog = loadProg();
+        const isBm = prog.bookmarks.includes(q.id);
+        const bmBtn = document.getElementById("bookmarkBtn");
+        bmBtn.textContent = isBm ? "★ 付箋済" : "☆ 付箋";
+        bmBtn.classList.toggle("saved", isBm);
+
+        document.getElementById("qFieldBadge").textContent = q.field;
+        document.getElementById("qMultiBadge").style.display = q.multiSelect ? "inline-block" : "none";
+        document.getElementById("qYearLine").textContent = q.year;
+        document.getElementById("qText").textContent = q.question;
+
+        loadFigureImage(q, document.getElementById("figureWrap"), myToken);
+
+        const cWrap = document.getElementById("qChoices");
+        cWrap.innerHTML = "";
+        q.choices.forEach((ch, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "quiz-choice-btn";
+          if (rec && rec.answered) {
+            if (q.answers.includes(idx)) btn.classList.add("correct");
+            else if (rec.selArr.includes(idx)) btn.classList.add("wrong");
+          } else if (selected.has(idx)) {
             btn.classList.add("selected");
           }
+          btn.innerHTML = `<span class="choice-num">${idx + 1}</span><span class="choice-body">${esc(ch)}</span>`;
+          btn.onclick = () => {
+            if (sessionMap[q.id] && sessionMap[q.id].answered) return;
+            playSound("tap");
+            if (q.multiSelect) {
+              if (selected.has(idx)) { selected.delete(idx); btn.classList.remove("selected"); }
+              else if (selected.size < 2) { selected.add(idx); btn.classList.add("selected"); }
+            } else {
+              selected.clear();
+              cWrap.querySelectorAll(".quiz-choice-btn").forEach(b => b.classList.remove("selected"));
+              selected.add(idx);
+              btn.classList.add("selected");
+            }
+            updateSubmitButtonLabel(q, null);
+          };
+          cWrap.appendChild(btn);
+        });
+
+        updateSubmitButtonLabel(q, rec);
+
+        const exp = document.getElementById("qExp");
+        if (rec && rec.answered) {
+          showExplanation(q, rec.ok);
+        } else {
+          exp.className = "quiz-exp";
+          exp.innerHTML = "";
+        }
+
+        document.getElementById("qPrevBtn").disabled = currentIdx === 0;
+        const nextBtn = document.getElementById("qNextBtn");
+        nextBtn.textContent = currentIdx + 1 < pool.length ? "次の問題 ▶" : "結果を見る ▶";
+      }
+
+      function showExplanation(q, isOk) {
+        const exp = document.getElementById("qExp");
+        exp.className = "quiz-exp " + (isOk ? "show-ok" : "show-ng");
+        const ansLabel = q.multiSelect && q.answers.length === 2
+          ? q.answers.map(i => i + 1).join("・")
+          : q.mhlwNote ? q.answers.map(i => i + 1).join("・")
+          : String(q.answers[0] + 1);
+        const noteHtml = q.mhlwNote ? `<div class="mhlw-note">${esc(q.mhlwNote)}</div>` : "";
+        exp.innerHTML =
+          `<strong>${isOk ? "⭕ 正解！" : `❌ 不正解（正解：${esc(ansLabel)}）`}</strong>${noteHtml}<div style="margin-top:6px;">${esc(q.explanation)}</div>`;
+      }
+
+      function submitAnswer() {
+        const q = pool[currentIdx];
+        if (sessionMap[q.id] && sessionMap[q.id].answered) return;
+        const req = q.multiSelect ? 2 : 1;
+        if (selected.size !== req) {
+          alert(q.multiSelect ? "選択肢を2つ選んでください。" : "選択肢を1つ選んでください。");
+          return;
+        }
+        const selArr = Array.from(selected).sort((a, b) => a - b);
+        const isOk = q.multiSelect
+          ? (selArr.length === 2 && selArr.every(i => q.answers.includes(i)))
+          : q.answers.includes(selArr[0]);
+
+        sessionMap[q.id] = { answered: true, selArr, ok: isOk };
+        playSound(isOk ? "ok" : "ng");
+
+        document.querySelectorAll("#qChoices .quiz-choice-btn").forEach((btn, idx) => {
+          btn.classList.remove("selected");
+          if (q.answers.includes(idx)) btn.classList.add("correct");
+          else if (selArr.includes(idx)) btn.classList.add("wrong");
+        });
+
+        const prog = loadProg();
+        if (isOk) {
+          if (!prog.solved.includes(q.id)) prog.solved.push(q.id);
+          prog.wrong = prog.wrong.filter(id => id !== q.id);
+        } else {
+          if (!prog.wrong.includes(q.id)) prog.wrong.push(q.id);
+          prog.solved = prog.solved.filter(id => id !== q.id);
+        }
+        saveProg(prog);
+
+        updateSessionScoreBar();
+        document.getElementById("qSubmitBtn").style.display = "none";
+        showExplanation(q, isOk);
+      }
+
+      function finishSession() {
+        const total = pool.length;
+        let okCount = 0;
+        const wrongItems = [];
+        pool.forEach(q => {
+          const r = sessionMap[q.id];
+          if (r && r.ok) okCount++;
+          else if (r && r.answered && !r.ok) wrongItems.push(q);
+        });
+        const answeredCount = Object.values(sessionMap).filter(r => r.answered).length;
+        const denom = answeredCount > 0 ? answeredCount : total;
+        const rate = Math.round((okCount / denom) * 100);
+        const elapsed = Math.max(1, Math.round((Date.now() - sessionStartMs) / 1000));
+        const timeStr = elapsed >= 60 ? `${Math.floor(elapsed / 60)}分${elapsed % 60}秒` : `${elapsed}秒`;
+
+        let rank = "B", msg = "お疲れさまでした！ミスした問題を見直して定着させよう！";
+        if (rate >= 90) { rank = "S"; msg = "素晴らしい！図版読影がしっかり身についています！"; }
+        else if (rate >= 70) { rank = "A"; msg = "いい調子！あと少しでパーフェクトです！"; }
+
+        playSound("clear");
+        const rb = document.getElementById("rankBadge");
+        rb.textContent = rank;
+        rb.className = `rank-badge ${rank}`;
+        document.getElementById("resultSub").textContent = answeredCount < total
+          ? `${msg}（解答済み ${answeredCount}/${total}問）`
+          : msg;
+        document.getElementById("resScore").textContent = `${okCount} / ${denom}`;
+        document.getElementById("resRate").textContent = `${rate}%`;
+        document.getElementById("resTime").textContent = timeStr;
+
+        const wSec = document.getElementById("resWrongSection");
+        const wList = document.getElementById("resWrongList");
+        const wRetryBtn = document.getElementById("resRetryWrongBtn");
+        if (wrongItems.length > 0) {
+          wSec.style.display = "block";
+          wRetryBtn.style.display = "block";
+          wList.innerHTML = "";
+          wrongItems.forEach(q => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "res-wrong-btn";
+            b.innerHTML = `<div class="res-wrong-head">${esc(q.year)}｜${esc(q.field)}</div><div class="res-wrong-q">${esc(q.question)}</div>`;
+            b.onclick = () => {
+              playSound("tap");
+              startSession(wrongItems, wrongItems.indexOf(q), "resultScreen");
+            };
+            wList.appendChild(b);
+          });
+          wRetryBtn.onclick = () => {
+            playSound("tap");
+            startSession(wrongItems, 0, "startScreen");
+          };
+        } else {
+          wSec.style.display = "none";
+          wRetryBtn.style.display = "none";
+        }
+        showScreen("resultScreen");
+      }
+
+      // ライトボックス制御（拡大縮小対応）
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lightboxImg");
+      const lbStage = document.getElementById("lightboxStage");
+      const lbScaleLabel = document.getElementById("lightboxScale");
+
+      function applyLbZoom() {
+        lbScaleLabel.textContent = `${Math.round(lbScale * 100)}%`;
+        if (lbScale <= 1) {
+          lbStage.classList.remove("zoomed");
+          lbImg.style.width = "";
+          lbImg.style.maxWidth = "100%";
+          lbImg.style.maxHeight = "100%";
+        } else {
+          lbStage.classList.add("zoomed");
+          lbImg.style.maxWidth = "none";
+          lbImg.style.maxHeight = "none";
+          lbImg.style.width = `${Math.round(lbScale * 100)}%`;
+        }
+      }
+      function openLightbox(src, title) {
+        lbImg.src = src;
+        document.getElementById("lightboxTitle").textContent = title;
+        lbScale = 1;
+        applyLbZoom();
+        lb.classList.add("open");
+      }
+      function closeLightbox() { lb.classList.remove("open"); }
+
+      document.getElementById("lbZoomIn").onclick = () => { lbScale = Math.min(4, +(lbScale + 0.5).toFixed(1)); applyLbZoom(); };
+      document.getElementById("lbZoomOut").onclick = () => { lbScale = Math.max(1, +(lbScale - 0.5).toFixed(1)); applyLbZoom(); };
+      document.getElementById("lbZoomReset").onclick = () => { lbScale = 1; applyLbZoom(); };
+      document.getElementById("lbClose").onclick = closeLightbox;
+      lbStage.onclick = (e) => { if (e.target === lbStage) closeLightbox(); };
+
+      // イベント登録
+      document.getElementById("soundToggle").onclick = (e) => {
+        soundOn = !soundOn;
+        e.target.textContent = soundOn ? "🔊 音 ON" : "🔇 音 OFF";
+        if (soundOn) playSound("tap");
+      };
+
+      document.querySelectorAll("#statusChips .chip-btn").forEach(btn => {
+        btn.onclick = () => {
+          playSound("tap");
+          document.querySelectorAll("#statusChips .chip-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          filter.status = btn.dataset.status;
+          updateDashboardAndCounts();
         };
-        wrap.appendChild(btn);
       });
 
-      document.getElementById("qSubmitBtn").style.display = "block";
-      document.getElementById("qNextBtn").style.display = "none";
-      const exp = document.getElementById("qExp");
-      exp.className = "quiz-exp"; exp.innerHTML = "";
-    }
-
-    document.getElementById("qSubmitBtn").onclick = () => {
-      const q = pool[idx];
-      const req = q.multiSelect ? 2 : 1;
-      if (selected.size !== req) {
-        alert(q.multiSelect ? "選択肢を2つ選んでください。" : "選択肢を1つ選んでください。");
-        return;
-      }
-      answered = true;
-      const selArr = Array.from(selected).sort((a, b) => a - b);
-      const isOk = JSON.stringify(selArr) === JSON.stringify(q.answers);
-
-      playSound(isOk ? "ok" : "ng");
-      document.querySelectorAll("#qChoices .quiz-choice-btn").forEach((btn, i) => {
-        btn.classList.remove("selected");
-        if (q.answers.includes(i)) btn.classList.add("correct");
-        else if (selected.has(i)) btn.classList.add("wrong");
+      document.querySelectorAll("#tagChips .chip-btn").forEach(btn => {
+        btn.onclick = () => {
+          playSound("tap");
+          document.querySelectorAll("#tagChips .chip-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          filter.tag = btn.dataset.tag;
+          updateDashboardAndCounts();
+        };
       });
 
-      const prog = getJSON(STORAGE_KEY, { solved: [], wrong: [] });
-      if (isOk) {
-        if (!prog.solved.includes(q.id)) prog.solved.push(q.id);
-        prog.wrong = prog.wrong.filter(id => id !== q.id);
-      } else {
-        if (!prog.wrong.includes(q.id)) prog.wrong.push(q.id);
-      }
-      setJSON(STORAGE_KEY, prog);
-
-      const exp = document.getElementById("qExp");
-      exp.className = "quiz-exp " + (isOk ? "show-ok" : "show-ng");
-      exp.innerHTML = `<strong>${isOk ? "⭕ 正解！" : "❌ 不正解"}</strong><br>${q.explanation}`;
-
-      document.getElementById("qSubmitBtn").style.display = "none";
-      const nb = document.getElementById("qNextBtn");
-      nb.style.display = "block";
-      nb.textContent = idx + 1 < pool.length ? "次の問題へ ▶" : "演習を終了してタイトルへ";
-      nb.onclick = () => {
-        playSound("tap");
-        if (idx + 1 < pool.length) { idx++; renderQ(); }
-        else { updateProgressUI(); showScreen("startScreen"); }
+      document.getElementById("catSelect").onchange = (e) => {
+        filter.cat = e.target.value;
+        filter.subCat = "all";
+        updateSubCatSelect();
+        updateDashboardAndCounts();
       };
-    };
-
-    const lb = document.getElementById("lightbox");
-    document.getElementById("lightboxClose").onclick = () => lb.classList.remove("open");
-    lb.onclick = (e) => { if (e.target === lb) lb.classList.remove("open"); };
-
-    document.getElementById("soundToggle").onclick = (e) => {
-      soundOn = !soundOn;
-      e.target.textContent = soundOn ? "🔊 音 ON" : "🔇 音 OFF";
-      if (soundOn) playSound("tap");
-    };
-
-    document.querySelectorAll("#catFilters .filter-chip").forEach(c => {
-      c.onclick = () => {
-        playSound("tap");
-        document.querySelectorAll("#catFilters .filter-chip").forEach(x => x.classList.remove("active"));
-        c.classList.add("active");
-        selectedCat = c.dataset.cat;
+      document.getElementById("subCatSelect").onchange = (e) => {
+        filter.subCat = e.target.value;
+        updateDashboardAndCounts();
       };
-    });
+      document.getElementById("examSelect").onchange = (e) => {
+        filter.exam = e.target.value;
+        updateDashboardAndCounts();
+      };
+      const kwInput = document.getElementById("keywordInput");
+      const kwClear = document.getElementById("searchClearBtn");
+      kwInput.oninput = () => {
+        filter.keyword = kwInput.value;
+        kwClear.classList.toggle("show", kwInput.value.length > 0);
+        updateDashboardAndCounts();
+      };
+      kwClear.onclick = () => {
+        kwInput.value = "";
+        filter.keyword = "";
+        kwClear.classList.remove("show");
+        updateDashboardAndCounts();
+      };
+      document.getElementById("countSelect").onchange = updateDashboardAndCounts;
 
-    document.getElementById("startBtn").onclick = startQuiz;
-    document.getElementById("quitBtn").onclick = () => { playSound("tap"); updateProgressUI(); showScreen("startScreen"); };
+      document.getElementById("resetFiltersBtn").onclick = () => {
+        playSound("tap");
+        filter.status = "all"; filter.tag = "all"; filter.cat = "all";
+        filter.subCat = "all"; filter.exam = "all"; filter.keyword = "";
+        document.querySelectorAll("#statusChips .chip-btn").forEach(b => b.classList.toggle("active", b.dataset.status === "all"));
+        document.querySelectorAll("#tagChips .chip-btn").forEach(b => b.classList.toggle("active", b.dataset.tag === "all"));
+        document.getElementById("catSelect").value = "all";
+        document.getElementById("subCatWrap").style.display = "none";
+        document.getElementById("examSelect").value = "all";
+        kwInput.value = "";
+        kwClear.classList.remove("show");
+        document.getElementById("countSelect").value = "all";
+        updateDashboardAndCounts();
+      };
 
-    updateProgressUI();
+      document.getElementById("startBtn").onclick = startFilteredQuiz;
+      document.getElementById("openListBtn").onclick = () => { playSound("tap"); openListScreen(); };
+      document.getElementById("listBackBtn").onclick = () => { playSound("tap"); updateDashboardAndCounts(); showScreen("startScreen"); };
+      document.getElementById("prevPageBtn").onclick = () => { if (listPage > 0) { listPage--; renderListPage(); window.scrollTo({ top: 0, behavior: "instant" }); } };
+      document.getElementById("nextPageBtn").onclick = () => { listPage++; renderListPage(); window.scrollTo({ top: 0, behavior: "instant" }); };
+
+      document.getElementById("bookmarkBtn").onclick = () => {
+        playSound("tap");
+        const q = pool[currentIdx];
+        const prog = loadProg();
+        const i = prog.bookmarks.indexOf(q.id);
+        if (i >= 0) prog.bookmarks.splice(i, 1);
+        else prog.bookmarks.push(q.id);
+        saveProg(prog);
+        const isBm = prog.bookmarks.includes(q.id);
+        const bmBtn = document.getElementById("bookmarkBtn");
+        bmBtn.textContent = isBm ? "★ 付箋済" : "☆ 付箋";
+        bmBtn.classList.toggle("saved", isBm);
+      };
+
+      document.getElementById("qSubmitBtn").onclick = submitAnswer;
+      document.getElementById("qPrevBtn").onclick = () => {
+        if (currentIdx > 0) { playSound("tap"); currentIdx--; renderQuestion(); }
+      };
+      document.getElementById("qNextBtn").onclick = () => {
+        playSound("tap");
+        if (currentIdx + 1 < pool.length) { currentIdx++; renderQuestion(); }
+        else finishSession();
+      };
+      document.getElementById("playToListBtn").onclick = () => {
+        playSound("tap");
+        listSource = pool;
+        listPage = Math.floor(currentIdx / LIST_PAGE_SIZE);
+        renderListPage();
+        showScreen("listScreen");
+      };
+      document.getElementById("quitBtn").onclick = () => {
+        playSound("tap");
+        updateDashboardAndCounts();
+        showScreen("startScreen");
+      };
+
+      document.getElementById("resRetrySameBtn").onclick = () => {
+        playSound("tap");
+        startSession(pool, 0, "startScreen");
+      };
+      document.getElementById("resHomeBtn").onclick = () => {
+        playSound("tap");
+        updateDashboardAndCounts();
+        showScreen("startScreen");
+      };
+
+      document.getElementById("resetProgressBtn").onclick = () => {
+        if (!confirm("このアプリに保存されている正解・ミス・付箋の記録をすべて消去しますか？")) return;
+        playSound("tap");
+        try { localStorage.removeItem(STORAGE_KEY); } catch {}
+        updateDashboardAndCounts();
+      };
+
+      // PC向けキーボードショートカット（入力欄フォーカス時は無効）
+      document.addEventListener("keydown", (e) => {
+        if (lb.classList.contains("open")) {
+          if (e.key === "Escape") closeLightbox();
+          return;
+        }
+        const tag = (document.activeElement && document.activeElement.tagName) || "";
+        if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+        if (!document.getElementById("playScreen").classList.contains("active")) return;
+
+        if (e.key >= "1" && e.key <= "5") {
+          const btns = document.querySelectorAll("#qChoices .quiz-choice-btn");
+          const target = btns[Number(e.key) - 1];
+          if (target) target.click();
+        } else if (e.key === "Enter") {
+          const q = pool[currentIdx];
+          if (!sessionMap[q.id] || !sessionMap[q.id].answered) {
+            const req = q.multiSelect ? 2 : 1;
+            if (selected.size === req) submitAnswer();
+          } else {
+            document.getElementById("qNextBtn").click();
+          }
+        }
+      });
+
+      initSelectors();
+      updateDashboardAndCounts();
+    })();
   </script>
 </body>
 </html>
